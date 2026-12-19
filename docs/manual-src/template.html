@@ -41,6 +41,7 @@ b.t,.t{color:var(--term);font-weight:700}
 b.k,strong.k,.k{color:var(--key);font-weight:700}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
+main a{overflow-wrap:anywhere}
 code,kbd{font-family:var(--mono);font-size:.9em;color:var(--code);background:var(--codebg);padding:.08em .35em;border-radius:3px;word-break:break-word}
 pre{font-family:var(--mono);font-size:13.5px;line-height:1.65;color:var(--code);background:var(--codebg);border:1px solid var(--line);border-left:3px solid var(--code);border-radius:4px;padding:12px 14px;margin:10px 0 16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 pre .c{color:var(--muted)}
@@ -251,6 +252,7 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
   table.cards td:first-child{display:block;margin-bottom:4px}
   table.cards td:first-child::before{display:none}
   table.cards.l6 td{grid-template-columns:6.2em 1fr}
+  table.cards td>code{justify-self:start}
 }
 /* 桌機寬螢幕 */
 @media (min-width:1280px){ :root{--toc:270px} }
@@ -287,7 +289,7 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
   <h2 id="home" class="vh">首頁</h2>
   <div class="logo" role="img" aria-label="Interior Design Agent 標誌"></div>
   <div>
-    <div class="eyebrow"><b>AI土建工程應用•操作手冊</b><span>手冊編號 IDA-OM-2026-01</span><span>版次 1.5</span><span>2026 年 12 月</span></div>
+    <div class="eyebrow"><b>AI土建工程應用•操作手冊</b><span>手冊編號 IDA-OM-2026-01</span><span>版次 1.6</span><span>2026 年 12 月</span></div>
     <h1>室內設計 Agent<br>使用說明書</h1>
     <div class="rule"></div>
     <p class="subt">interior-design-agent 外掛：十五項技能的架構、安裝與操作</p>
@@ -446,7 +448,7 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
 
 <h2 id="s5"><span class="n">5</span>操作範例</h2>
 <h3 id="s5-1"><span class="n">5.1</span>新案</h3>
-<p>描述案件基本條件後，總控會先建立專案資料夾，並顯示<b class="t">進度看板</b>，然後由需求技能開始訪談（圖 3）。需求技能每次最多問五題，依缺漏追問。任務書要你明確確認後，才會進入現況階段。</p>
+<p>描述案件基本條件後，總控會先建立專案資料夾，並顯示<b class="t">進度看板</b>，然後由需求技能開始訪談（圖 3）。從需求到交付的完整案例見<a href="#sA">附錄 A</a>。需求技能每次最多問五題，依缺漏追問。任務書要你明確確認後，才會進入現況階段。</p>
 <figure>
   <img src="{{img:f3}}" width="1600" height="990" alt="終端機畫面：新案的進度看板與訪談問題" loading="lazy">
   <figcaption><b>圖 3</b>新案啟動：建立專案、進度看板、第一輪訪談</figcaption>
@@ -728,7 +730,148 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 </tbody></table></div>
 <div class="note"><b class="k">注意</b>安裝與離線功能需要透過 http(s) 開啟（例如 <code>python3 -m http.server</code>，或部署到 GitHub Pages）。直接雙擊 <code>index.html</code> 仍可閱讀，但無法安裝。</div>
 
-<footer><span>AI土建工程應用•操作手冊　IDA-OM-2026-01</span><span>室內設計 Agent 使用說明書　版次 1.5　<a href="https://cschangtw.github.io/Interior_Design_Agent/docs/report/" target="_blank" rel="noopener">技術報告</a>　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
+<h2 id="sA"><span class="n">附錄 A</span>示範案例全流程模擬</h2>
+<p>本附錄以 <code>examples/sample-apartment</code> 模擬一個案子從需求訪談到交付的完整過程。15 個技能依序執行，中途發生一次業主變更（CR-01）。文中的數量與金額都取自該資料夾中的實際檔案，下載外掛後可以自行執行腳本重現（見 A.9 節）。<b class="k">案例為虛擬，單價為估算值，只用來說明流程，不能作為報價依據。</b></p>
+
+<h3 id="sA-1"><span class="n">A.1</span>案例概要</h3>
+<p class="tcap"><b>表 A-1</b>示範案例基本資料</p>
+<div class="tblw"><table>
+<thead><tr><th>項目</th><th>內容</th></tr></thead>
+<tbody>
+<tr><td class="nw">案名</td><td>信義區 28 坪兩房示範案（台北市，虛擬）</td></tr>
+<tr><td class="nw">房屋</td><td>屋齡約 28 年 RC 造中古屋；權狀 28 坪，室內淨面積 58.4 m²（17.7 坪）</td></tr>
+<tr><td class="nw">使用者</td><td>夫妻兩人與一隻貓；先生每週在家工作 3 天；未來可能有小孩</td></tr>
+<tr><td class="nw">主要問題</td><td>衛浴漏水到樓下；舊書房為木作隔間，客廳採光不足；電線老舊</td></tr>
+<tr><td class="nw">預算</td><td>105–125 萬元（含管理費、稅、預備金；不含家電與設計費）</td></tr>
+<tr><td class="nw">時程</td><td>2026-11-02 開始訪談，2026-12-19 發圖交付；預計 2027-01-10 開工</td></tr>
+<tr><td class="nw">結果</td><td>預算 v2 總計 <b class="k">1,145,442 元</b>；變更追加 17,800 元；校審阻擋 0、重要 0、建議 0</td></tr>
+</tbody></table></div>
+
+<h3 id="sA-2"><span class="n">A.2</span>流程總覽</h3>
+<p>表 A-2 依時間列出每一步：使用者說了什麼、哪個技能處理、產出什麼、閘門是否通過。每一步結束時，技能都會在 <code>project.json</code> 寫入一筆交接紀錄，全案共 17 筆。</p>
+<p class="tcap"><b>表 A-2</b>執行步驟</p>
+<div class="tblw"><table class="cards l6">
+<thead><tr><th>日期</th><th>使用者指令</th><th>技能</th><th>主要產出</th><th>閘門</th></tr></thead>
+<tbody>
+<tr><td class="nw">11-02</td><td>「幫我從頭規劃信義區 28 坪的中古屋……」</td><td><code>orchestrator</code>、<code>brief</code></td><td>專案資料夾、任務書 v1</td><td>11-04 業主確認</td></tr>
+<tr><td class="nw">11-05</td><td>「這是丈量尺寸和照片」</td><td><code>survey</code></td><td><code>survey.md</code>、<code>existing.csv</code> 7 項</td><td>尺寸可用</td></tr>
+<tr><td class="nw">11-12</td><td>「給我兩個平面方案比較」</td><td><code>layout</code></td><td>方案 A／B、<code>rooms.csv</code>、<code>plan.json</code></td><td>選定方案 A</td></tr>
+<tr><td class="nw">11-16</td><td>「這個家要什麼感覺？」</td><td><code>concept</code></td><td><code>concept.md</code>、色彩 5 色</td><td>業主確認色彩</td></tr>
+<tr><td class="nw">11-20</td><td>「寫客廳效果圖提示詞」</td><td><code>visualization</code></td><td><code>prompts.md</code></td><td>自檢通過（可選階段）</td></tr>
+<tr><td class="nw">11-24</td><td>「定各空間地牆頂材料」</td><td><code>finishes</code></td><td><code>finishes.csv</code> 20 項</td><td>每面皆有編碼</td></tr>
+<tr><td class="nw">11-26</td><td>「客廳要一個觀影模式」</td><td><code>lighting</code></td><td><code>lighting.csv</code> 6 組、迴路 C1–C6</td><td>每空間有迴路</td></tr>
+<tr><td class="nw">11-28</td><td>「鞋櫃、電視櫃、衣櫃」</td><td><code>joinery</code></td><td><code>joinery.csv</code> 3 件</td><td>尺寸、五金、電源已定</td></tr>
+<tr><td class="nw">12-01</td><td>「排插座、開關、冷氣」</td><td><code>mep</code></td><td><code>mep_points.csv</code> 8 點</td><td>點位全部對應</td></tr>
+<tr><td class="nw">12-03</td><td>「挑沙發、餐桌、床」</td><td><code>ffe</code></td><td><code>ffe.csv</code> 4 項</td><td>尺寸與平面一致</td></tr>
+<tr><td class="nw">12-08</td><td>「出平面圖，給我 DXF」</td><td><code>drawings</code></td><td><code>register.csv</code> 4 張、<code>D-A-103.dxf</code></td><td>目錄完整</td></tr>
+<tr><td class="nw">12-10</td><td>「算總預算」</td><td><code>cost</code></td><td><code>boq_v1</code>：總計 1,124,393</td><td>涵蓋全部編碼</td></tr>
+<tr><td class="nw">12-15</td><td>「主臥衣櫃加寬到 3 米，裡面要充電插座」</td><td><code>joinery</code>、<code>mep</code></td><td>J-03 改 3000；新增 M-E-07</td><td>檢核先擋下，補點位後通過</td></tr>
+<tr><td class="nw">12-16</td><td>「這次變更要追加多少？」</td><td><code>cost</code></td><td><code>boq_v2</code>：+17,800</td><td>變更單 CR-01 開立</td></tr>
+<tr><td class="nw">12-18</td><td>「送審前檢查」</td><td><code>review</code></td><td><code>review_v2.md</code></td><td>無阻擋，可交付</td></tr>
+<tr><td class="nw">12-19</td><td>「整理交付包」</td><td><code>delivery</code></td><td>發圖清單、施工交底、送樣、變更紀錄</td><td>紀錄齊全</td></tr>
+</tbody></table></div>
+
+<h3 id="sA-3"><span class="n">A.3</span>前期：需求與現況</h3>
+<p>使用者只描述了基本條件。需求技能依缺漏分批提問，每輪不超過五題，再把回答整理成任務書。任務書列出 <b class="t">MoSCoW</b> 優先級：衛浴防水重做、主臥收納 4.5 m、獨立工作空間列為「必須」；系統廚具另案處理，列為「不做」。<b class="k">業主確認任務書之前，流程不會進入現況階段</b>（圖 A-1）。</p>
+<figure>
+  <img src="{{img:a1}}" width="1600" height="1104" alt="終端機畫面：需求訪談與任務書閘門" loading="lazy">
+  <figcaption><b>圖 A-1</b>需求訪談：一輪五題、寫出任務書、等待業主確認</figcaption>
+</figure>
+<p>現況技能把丈量結果寫成尺寸表與問題清單，並在 <code>existing.csv</code> 列出 7 項構件的保留或拆除：舊書房木隔間 X-01、衛浴木隔間 X-02、衛浴磁磚與防水層 X-03 拆除；弱電箱 X-04、鋁窗 X-05、冷氣管路孔 X-06、大樑 X-07 保留。大樑下淨高 2,450 mm 這個數字，後來直接限制了天花與櫃體高度。</p>
+
+<h3 id="sA-4"><span class="n">A.4</span>方案：平面、概念、表現</h3>
+<p>平面技能提出兩個方案：A 拆除舊書房隔間、開放客餐廳；B 保留三房。A 讓南向採光進到餐區，代價是少一房、拆除費約增加 8,000 元。業主選 A，取捨理由寫入 <code>project.json</code> 的決策紀錄。選定後建立<b class="t">空間主檔</b>與平面幾何：</p>
+<p class="tcap"><b>表 A-3</b>空間主檔 <code>rooms.csv</code> 與平面圖面積核對</p>
+<div class="tblw"><table>
+<thead><tr><th>編碼</th><th>空間</th><th style="text-align:right">表列面積 m²</th><th style="text-align:right">圖面面積 m²</th><th style="text-align:right">天花／樑下 mm</th></tr></thead>
+<tbody>
+<tr><td><code>R01</code></td><td>玄關</td><td style="text-align:right">3.2</td><td style="text-align:right">3.20</td><td style="text-align:right">2,700／2,450</td></tr>
+<tr><td><code>R02</code></td><td>客餐廳</td><td style="text-align:right">28.5</td><td style="text-align:right">28.69</td><td style="text-align:right">2,700／2,450</td></tr>
+<tr><td><code>R03</code></td><td>主臥</td><td style="text-align:right">13.2</td><td style="text-align:right">13.20</td><td style="text-align:right">2,700／2,500</td></tr>
+<tr><td><code>R04</code></td><td>次臥／書房</td><td style="text-align:right">9.0</td><td style="text-align:right">8.91</td><td style="text-align:right">2,700／2,500</td></tr>
+<tr><td><code>R05</code></td><td>衛浴</td><td style="text-align:right">4.5</td><td style="text-align:right">4.50</td><td style="text-align:right">2,400／2,400</td></tr>
+</tbody></table></div>
+<p>圖面面積由 <code>plan.json</code> 的空間外框計算，與表列相差都在 1% 以內；超過 5% 時檢核程式會列為重要問題。平面圖見第 12 章圖 8。</p>
+<p>概念技能訂出「白天是工作室，晚上是客廳」，色彩依 60／30／10 分配：暖白 C-01 為基底，橡木 C-02 與燕麥 C-03 為輔助，鼠尾草綠 C-04 與霧黑 C-05 點綴，並依空間分配色溫（起居 3000K、臥室 2700K、書房與衛浴 4000K）。表現技能只寫了一個視角的提示詞，畫面中的每個元素都對應到編碼，負面提示排除吊燈與大理石；<b class="k">提示詞裡不出現資料表中沒有的東西</b>。</p>
+
+<h3 id="sA-5"><span class="n">A.5</span>深化設計</h3>
+<p class="tcap"><b>表 A-4</b>深化設計產出摘要</p>
+<div class="tblw"><table class="cards l6">
+<thead><tr><th>技能</th><th>資料表</th><th>內容</th><th>重點</th></tr></thead>
+<tbody>
+<tr><td class="nw">材料</td><td><code>finishes.csv</code></td><td>20 項：5 個空間各有地、牆、頂、踢腳</td><td>有貓，地板用 AC4 超耐磨；衛浴防水至頂、洩水 1/50；隱藏式踢腳方便掃地機器人</td></tr>
+<tr><td class="nw">照明</td><td><code>lighting.csv</code></td><td>6 組：崁燈 20 盞、間接燈帶 12 m；迴路 C1–C6</td><td>客廳情境「日常／觀影／待客」，觀影時崁燈 10%、燈帶 30%</td></tr>
+<tr><td class="nw">定制</td><td><code>joinery.csv</code></td><td>鞋櫃 J-01、電視櫃 J-02、衣櫃 J-03，以「尺」計價</td><td>鞋櫃後方弱電箱留 400×400 檢修板；櫃高 2,400 低於樑下</td></tr>
+<tr><td class="nw">機電</td><td><code>mep_points.csv</code></td><td>8 點：插座、開關、冷氣、給排水</td><td>電視櫃 J-02 的插座 M-E-01 以 linked_code 連結；客廳調光開關控制 C2、C3 兩迴路</td></tr>
+<tr><td class="nw">軟裝</td><td><code>ffe.csv</code></td><td>沙發、餐桌、床架、窗簾</td><td>沙發長 2,200，電梯 1,000×1,400，註明需拆腳搬運</td></tr>
+</tbody></table></div>
+<p>每完成一張表，對應技能都會跑一次 <code>check_project.py</code>。這個階段曾檢出「客廳調光開關只寫了 C2」，因為燈帶 L-03 在 C3 迴路上，所以把開關改為 <code>C2|C3</code> 兩條迴路。</p>
+
+<h3 id="sA-6"><span class="n">A.6</span>出圖與預算 v1</h3>
+<p>圖紙技能建立圖紙目錄（平面配置、地坪、燈具迴路、衣櫃圖），並由統一模型匯出平面圖：</p>
+<pre><span class="c">$</span> python3 scripts/cad_export.py examples/sample-apartment
+已輸出 examples/sample-apartment/10_drawings/cad/
+  D-A-103.dxf / .svg：212 個圖元
+  plan_spec.json：牆 5、開口 9、空間 5</pre>
+<p>預算技能以 35 筆單價計算 v1：小計 950,861 元，加管理費、營業稅、預備金後總計 <b class="k">1,124,393 元</b>，落在任務書的預算範圍內。估算單價佔小計 85.7%，報告中有明確標示。</p>
+
+<h3 id="sA-7"><span class="n">A.7</span>變更 CR-01：主臥衣櫃加寬</h3>
+<p>業主看過衣櫃圖後，發現 2,400 寬的衣櫃吊掛長度只有約 3.6 m，不到任務書要求的 4.5 m，要求加寬到 3,000 並在櫃內加充電插座。處理過程如下：</p>
+<ol class="steps">
+<li>定制技能把 J-03 改為寬 3,000、power＝Y、10 尺，並依<b class="t">依賴表</b>把機電、圖紙、預算標為 stale。</li>
+<li>檢核程式回報阻擋：「J-03 衣櫃 需要電源，但機電點位未連結」（第 5 章圖 4）。</li>
+<li>機電技能新增 M-E-07 櫃內充電插座（高 1,000，迴路 E3），linked_code 指向 J-03；重跑檢核，阻擋歸零。</li>
+<li>預算技能計算 v2 並與 v1 比較：J-03 +16,000、M-E-07 +1,800，<b class="k">直接工程追加 17,800 元</b>（第 5 章圖 5）；含管理費、稅、預備金後，總計由 1,124,393 增為 1,145,442。</li>
+<li>交付技能開立變更單 CR-01（工期 +2 天），12-17 業主簽核；圖紙技能把平面配置圖與衣櫃圖升為 v2，並新增插座開關點位圖 D-A-107。</li>
+</ol>
+
+<h3 id="sA-8"><span class="n">A.8</span>校審與交付</h3>
+<p>校審報告 <code>review_v2.md</code> 彙整檢核結果與人工核對項目，共 5 項，全部已修正或已確認，結論為可交付。人工核對包括：櫃體高度低於樑下、衛浴防水與現況問題相對應、圖面燈具數量與燈具表一致。</p>
+<p>交付技能產出四份文件：</p>
+<ul>
+<li><b class="t">發圖清單</b> <code>transmittal_v2.md</code>：5 張圖、6 份附表、本版變更說明。</li>
+<li><b class="t">施工交底</b> <code>handover_v2.md</code>：依保護、拆除、水電、泥作防水、木作、油漆、系統櫃、燈具、清潔軟裝的順序，列出要看的圖、控制尺寸與驗收標準，例如<b class="k">衛浴試水 48 小時無滲漏</b>、櫃體水平垂直 ±2 mm。</li>
+<li><b class="t">送樣紀錄</b> <code>samples.csv</code>：木地板、書房牆色、衛浴壁磚、衣櫃美耐板、崁燈色溫共 5 項，皆經業主核可。</li>
+<li><b class="t">變更紀錄</b> <code>changes.csv</code>：CR-01 已核可。</li>
+</ul>
+
+<h3 id="sA-9"><span class="n">A.9</span>成果說明</h3>
+<p>全案結束時的進度看板如圖 A-2：14 個階段皆為 done，沒有 stale 階段；變更單已核可。</p>
+<figure>
+  <img src="{{img:a2}}" width="1600" height="1065" alt="終端機畫面：全案完成時的進度看板" loading="lazy">
+  <figcaption><b>圖 A-2</b>全案完成時的進度看板</figcaption>
+</figure>
+<figure>
+  <img src="{{img:a3}}" width="1600" height="1183" alt="示範專案資料夾內容" loading="lazy">
+  <figcaption><b>圖 A-3</b>示範專案資料夾的最終內容（30 個檔案）</figcaption>
+</figure>
+<p class="tcap"><b>表 A-5</b>成果數量</p>
+<div class="tblw"><table>
+<thead><tr><th>類別</th><th>成果</th></tr></thead>
+<tbody>
+<tr><td class="nw">文件</td><td>任務書、現況說明、平面方案、設計概念、表現提示詞、校審報告、發圖清單、施工交底，共 8 份</td></tr>
+<tr><td class="nw">資料表</td><td>空間 5、現況構件 7、色彩 5、材料 20、燈具 6、櫃體 3、機電點位 9、家具軟裝 4、單價 35、送樣 5、變更 1</td></tr>
+<tr><td class="nw">圖面</td><td>圖紙目錄 5 張；平面配置圖 DXF 與 SVG（212 個圖元、14 個圖層）；AutoCAD MCP 規格檔 2 份</td></tr>
+<tr><td class="nw">預算</td><td>v1 總計 1,124,393；v2 總計 1,145,442；直接工程追加 17,800</td></tr>
+<tr><td class="nw">檢核</td><td>最終阻擋 0、重要 0、建議 0；過程中檢出並修正衣櫃缺電源、調光迴路漏列各 1 次</td></tr>
+<tr><td class="nw">紀錄</td><td>決策 5 筆、交接 17 筆、變更 1 筆，全部在 <code>project.json</code></td></tr>
+</tbody></table></div>
+<p>這個案例說明三件事：</p>
+<ul>
+<li>資料只有一份。衣櫃寬度只在 <code>joinery.csv</code> 改了一次，平面圖、預算與圖紙目錄都依它重新產生。</li>
+<li>漏改會被擋下。缺少的插座在出圖前就被檢出，沒有留到施工現場。</li>
+<li>每一筆追加都有來源。17,800 元可以拆到編碼、數量與單價。</li>
+</ul>
+<p>自行重現的方式：</p>
+<pre><span class="c"># 一致性檢查（應為 阻擋 0 / 重要 0 / 建議 0）</span>
+python3 scripts/check_project.py examples/sample-apartment
+<span class="c"># 預算與變更追加減（會覆寫 boq_v2.csv 與 cost_v2.md，內容相同）</span>
+python3 scripts/cost_calc.py examples/sample-apartment --version v2 --compare v1
+<span class="c"># 平面圖 DXF、SVG 與 MCP 規格檔</span>
+python3 scripts/cad_export.py examples/sample-apartment</pre>
+<div class="note"><b class="k">注意</b>示範案的單價、廠商與業主姓名都是虛構的。實際案件請以 <code>init_project.py</code> 建立新專案，不要直接修改示範資料夾。</div>
+
+<footer><span>AI土建工程應用•操作手冊　IDA-OM-2026-01</span><span>室內設計 Agent 使用說明書　版次 1.6　<a href="https://cschangtw.github.io/Interior_Design_Agent/docs/report/" target="_blank" rel="noopener">技術報告</a>　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
 </main>
 </div>
 

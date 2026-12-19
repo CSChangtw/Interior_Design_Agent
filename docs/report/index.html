@@ -35,6 +35,7 @@ b.t,.t{color:var(--term);font-weight:700}
 b.k,strong.k,.k{color:var(--key);font-weight:700}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
+main a{overflow-wrap:anywhere}
 code,kbd{font-family:var(--mono);font-size:.9em;color:var(--code);background:var(--codebg);padding:.08em .35em;border-radius:3px;word-break:break-word}
 pre{font-family:var(--mono);font-size:13.5px;line-height:1.65;color:var(--code);background:var(--codebg);border:1px solid var(--line);border-left:3px solid var(--code);border-radius:4px;padding:12px 14px;margin:10px 0 16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 pre .c{color:var(--muted)}
@@ -229,6 +230,7 @@ ol.refs{padding-left:1.6em;font-size:15px}
 ol.refs li{margin:6px 0;word-break:break-word}
 figure.narrow img{max-width:760px}
 @media print{#printBtn{display:none}}
+@media (max-width:400px){#printBtn{display:none}.hdr .series{min-width:0;overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
 <body>

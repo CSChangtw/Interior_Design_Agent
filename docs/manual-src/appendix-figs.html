@@ -1,0 +1,92 @@
+<!doctype html><meta charset=utf-8><style>
+body{margin:0;background:#fff;font-family:"WenQuanYi Zen Hei",sans-serif}
+.wrap{padding:24px;display:inline-block;background:#efe9dc}
+.term{background:#1f1c19;border-radius:8px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bar{background:#34302b;height:32px;display:flex;align-items:center;padding:0 12px;gap:7px;color:#b9ae9c;font-size:13px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#5c554c;display:inline-block}
+.bar span{margin-left:10px}
+pre{margin:0;padding:18px 22px 22px;color:#e9e1d1;font:14.5px/1.6 "WenQuanYi Zen Hei Mono",monospace;white-space:pre}
+.p{color:#9fc28a} .u{color:#f0d79a} .g{color:#8fb6e8} .r{color:#ff7b5c;font-weight:bold} .y{color:#f0b85a} .b{color:#8fb6e8} .c{color:#8c8172}
+.dwrap{background:#fbf8f1;padding:20px;display:inline-block}
+.dia rect{fill:#fff;stroke:#5b4a3a;stroke-width:1.4}
+.dia .opt rect{fill:#ece6da;stroke-dasharray:5 4}
+.dia .orc rect{fill:#f3ede0;stroke:#2346b0;stroke-width:2}
+.dia .db rect{fill:#f6f1e6;stroke:#7c4a1d;stroke-width:1.6;stroke-dasharray:2 0}
+.dia .t{font:bold 17px "WenQuanYi Zen Hei";text-anchor:middle;fill:#2a2019}
+.dia .s{font:12.5px "WenQuanYi Zen Hei Mono";text-anchor:middle;fill:#6d5d4c}
+.dia .lg{font:13px "WenQuanYi Zen Hei";fill:#6d5d4c}
+.dia .a{fill:none;stroke:#5b4a3a;stroke-width:1.4}
+.dia .d{stroke-dasharray:5 4} .dia .d2{fill:none;stroke:#7c4a1d;stroke-width:1.4;stroke-dasharray:2 4}
+</style>
+<div class=wrap id=a1><div class="term" style="width:900px"><div class="bar"><i></i><i></i><i></i><span>Claude Code｜信義區 28 坪兩房示範案</span></div><pre><span class=u>&gt; 幫我從頭規劃信義區 28 坪的中古屋，兩房，我們夫妻加一隻貓，我每週在家工作三天。</span>
+
+  <span class=g>interior-orchestrator</span>  建立專案 sample-apartment（v1），進入「需求」階段。
+
+  <span class=g>interior-brief</span>  第一輪訪談，請回答以下 5 題：
+  1. 預計工期與入住日？管委會有施工時間限制嗎？
+  2. 衣物量：吊掛大約幾公尺？鞋子幾雙？
+  3. 在家工作需要獨立房間，還是客廳一角即可？
+  4. 預算上限（不含家電與設計費）？
+  5. 有沒有一定要處理的問題，例如漏水、管線老舊？
+
+<span class=u>&gt; 三月底前入住；衣服吊掛大概 4.5 米、鞋 30 雙；要獨立書房；120 萬左右；浴室漏水到樓下。</span>
+
+  <span class=g>interior-brief</span>  已寫入 01_brief/brief.md（任務書 v1）
+     必須：衛浴防水重做、主臥收納 4.5 m、獨立工作空間、全室電線檢查
+     不做：系統廚具（另案）、天花造型
+     預算範圍：<span class=y>1,050,000 – 1,250,000</span>（含管理費、稅、預備金 8%）
+
+  <span class=r>閘門</span>  任務書需經業主確認，才能進入「現況」。請確認或提出修改。
+
+<span class=u>&gt; 確認。</span>
+
+  <span class=g>interior-orchestrator</span>  brief → done。交接給 interior-survey：衛浴漏水為必須處理項目。</pre></div></div>
+<br>
+<div class=wrap id=a2><div class="term" style="width:900px"><div class="bar"><i></i><i></i><i></i><span>Claude Code｜進度看板</span></div><pre><span class=u>&gt; 現在做到哪？</span>
+
+  <span class=g>interior-orchestrator</span>  信義區 28 坪兩房示範案  版本 v2  目前階段：交付
+
+  階段        狀態   完成日       產出
+  需求 brief  <span class=p>done</span>   2026-11-04   brief.md（業主確認）
+  現況 survey <span class=p>done</span>   2026-11-05   survey.md、existing.csv 7 項
+  平面 layout <span class=p>done</span>   2026-11-12   rooms.csv 5 間、plan.json
+  概念        <span class=p>done</span>   2026-11-16   concept.md、palette 5 色
+  表現        <span class=p>done</span>   2026-11-20   prompts.md（R02_V1）
+  材料        <span class=p>done</span>   2026-11-24   finishes.csv 20 項
+  照明        <span class=p>done</span>   2026-11-26   lighting.csv 6 組，迴路 C1–C6
+  定制        <span class=p>done</span>   2026-12-15   joinery.csv 3 件（CR-01 後）
+  機電        <span class=p>done</span>   2026-12-15   mep_points.csv 9 點
+  軟裝        <span class=p>done</span>   2026-12-03   ffe.csv 4 項
+  圖紙        <span class=p>done</span>   2026-12-18   register 5 張、D-A-103.dxf
+  預算        <span class=p>done</span>   2026-12-16   boq_v2 總計 <span class=y>1,145,442</span>
+  校審        <span class=p>done</span>   2026-12-18   review_v2：阻擋 0 / 重要 0 / 建議 0
+  交付        <span class=p>done</span>   2026-12-19   發圖 v2、施工交底、送樣 5 項核可
+
+  變更：CR-01 主臥衣櫃加寬  <span class=r>+17,800</span>  工期 +2 天  核可（王先生 2026-12-17）
+  stale：無</pre></div></div>
+<br>
+<div class=wrap id=a3><div class="term" style="width:900px"><div class="bar"><i></i><i></i><i></i><span>examples/sample-apartment（30 個檔案）</span></div><pre>sample-apartment/
+├── project.json                 <span class=c># 階段、決策 5 筆、變更 1 筆、交接 17 筆</span>
+├── 01_brief/brief.md            <span class=c># 任務書 v1</span>
+├── 02_survey/survey.md          <span class=c># 尺寸、問題清單</span>
+│   └── existing.csv             <span class=c># 保留／拆除 7 項</span>
+├── 03_layout/layout.md          <span class=c># 方案 A／B、淨距、收納</span>
+│   ├── rooms.csv                <span class=c># ★ 空間主檔 R01–R05</span>
+│   └── plan.json                <span class=c># 牆 5、門窗 9、物件 6、點位 14 組</span>
+├── 04_concept/concept.md, palette.csv
+├── 05_visualization/prompts.md
+├── 06_finishes/finishes.csv     <span class=c># F- 20 項</span>
+├── 07_lighting/lighting.csv     <span class=c># L- 6 組：崁燈 20 盞、燈帶 12 m</span>
+├── 08_joinery/joinery.csv       <span class=c># J- 3 件，共 22 尺</span>
+├── 09_mep/mep_points.csv        <span class=c># M- 9 點</span>
+├── 10_drawings/register.csv     <span class=c># D- 5 張</span>
+│   └── cad/D-A-103.dxf, .svg, plan_spec.json, overlay.json
+├── 11_ffe/ffe.csv               <span class=c># FF- 4 項</span>
+├── 12_cost/unit_prices.csv      <span class=c># 單價 35 筆</span>
+│   ├── boq_v1.csv, cost_v1.md   <span class=c># 總計 1,124,393</span>
+│   └── boq_v2.csv, cost_v2.md   <span class=c># 總計 1,145,442（+17,800 直接工程）</span>
+├── 13_review/review_v2.md       <span class=c># 可交付</span>
+└── 14_delivery/
+    ├── transmittal_v2.md, handover_v2.md
+    ├── samples.csv              <span class=c># 送樣 5 項核可</span>
+    └── changes.csv              <span class=c># CR-01 核可</span></pre></div></div>

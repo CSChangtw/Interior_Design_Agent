@@ -3,41 +3,176 @@
   "client": "王先生",
   "address": "台北市（示範）",
   "version": "v2",
-  "stage": "review",
+  "stage": "delivery",
   "stages": {
     "brief": "done",
     "survey": "done",
     "layout": "done",
     "concept": "done",
-    "visualization": "todo",
+    "visualization": "done",
     "finishes": "done",
     "lighting": "done",
     "joinery": "done",
     "mep": "done",
-    "drawings": "todo",
+    "drawings": "done",
     "ffe": "done",
     "cost": "done",
-    "review": "todo",
-    "delivery": "todo"
+    "review": "done",
+    "delivery": "done"
   },
-  "decisions": [],
+  "decisions": [
+    {
+      "date": "2026-11-04",
+      "stage": "brief",
+      "decision": "任務書 v1 定稿",
+      "reason": "業主確認預算 105–125 萬（不含家電與設計費）",
+      "by": "王先生"
+    },
+    {
+      "date": "2026-11-12",
+      "stage": "layout",
+      "decision": "採方案 A：拆除舊書房隔間，開放客餐廳",
+      "reason": "南向採光進入餐區；在家工作改到次臥",
+      "by": "王先生、王太太"
+    },
+    {
+      "date": "2026-11-16",
+      "stage": "concept",
+      "decision": "暖白、橡木、燕麥為主，鼠尾草綠點綴",
+      "reason": "符合偏好，避開亮面石紋與冷白光",
+      "by": "王太太"
+    },
+    {
+      "date": "2026-11-26",
+      "stage": "lighting",
+      "decision": "客廳加 12 m 間接燈帶 L-03",
+      "reason": "觀影情境需要低照度環境光，預算內可容納",
+      "by": "王先生"
+    },
+    {
+      "date": "2026-12-17",
+      "stage": "delivery",
+      "decision": "核可 CR-01",
+      "reason": "衣物吊掛需求 4.5 m，原衣櫃不足",
+      "by": "王先生"
+    }
+  ],
   "changes": [
     {
       "id": "CR-01",
-      "date": "2026-12-19",
+      "date": "2026-12-15",
       "item": "主臥衣櫃 J-03",
       "from": "W2400 無電源",
       "to": "W3000 + 充電插座 M-E-07",
       "cost_delta": 17800,
-      "status": "open"
+      "status": "approved",
+      "approved_by": "王先生",
+      "approved_date": "2026-12-17",
+      "days_delta": 2
     }
   ],
   "handoffs": [
     {
+      "from": "interior-brief",
+      "to": "interior-survey",
+      "date": "2026-11-04",
+      "note": "任務書 v1 定稿；衛浴漏水為必須處理項目"
+    },
+    {
+      "from": "interior-survey",
+      "to": "interior-layout",
+      "date": "2026-11-05",
+      "note": "尺寸可用；舊書房木隔間可拆；大樑下 2,450"
+    },
+    {
+      "from": "interior-layout",
+      "to": "interior-concept",
+      "date": "2026-11-12",
+      "note": "採方案 A；rooms.csv 5 個空間、plan.json 完成"
+    },
+    {
+      "from": "interior-concept",
+      "to": "interior-visualization",
+      "date": "2026-11-16",
+      "note": "palette C-01–C-05；色溫分區"
+    },
+    {
+      "from": "interior-visualization",
+      "to": "interior-finishes",
+      "date": "2026-11-20",
+      "note": "R02_V1 提示詞，自檢通過"
+    },
+    {
+      "from": "interior-finishes",
+      "to": "interior-lighting",
+      "date": "2026-11-24",
+      "note": "20 項材料，每空間地牆頂踢腳齊全"
+    },
+    {
+      "from": "interior-lighting",
+      "to": "interior-joinery",
+      "date": "2026-11-26",
+      "note": "6 組燈具、迴路 C1–C6"
+    },
+    {
       "from": "interior-joinery",
       "to": "interior-mep",
+      "date": "2026-11-28",
+      "note": "J-02 電視櫃需插座與網路"
+    },
+    {
+      "from": "interior-mep",
+      "to": "interior-ffe",
+      "date": "2026-12-01",
+      "note": "8 個點位；檢核曾列出 L-03 燈帶迴路 C3 無開關，已將 M-E-03 改為 C2|C3"
+    },
+    {
+      "from": "interior-ffe",
+      "to": "interior-drawings",
+      "date": "2026-12-03",
+      "note": "FF-01 沙發需拆腳進電梯"
+    },
+    {
+      "from": "interior-drawings",
+      "to": "interior-cost",
+      "date": "2026-12-08",
+      "note": "register 4 張圖，DXF 已匯出"
+    },
+    {
+      "from": "interior-cost",
+      "to": "interior-review",
+      "date": "2026-12-10",
+      "note": "BOQ v1 總計 1,124,393"
+    },
+    {
+      "from": "interior-joinery",
+      "to": "interior-mep",
+      "date": "2026-12-15",
+      "note": "CR-01：J-03 加寬至 3,000，需 1 組櫃內插座"
+    },
+    {
+      "from": "interior-mep",
+      "to": "interior-cost",
+      "date": "2026-12-15",
+      "note": "新增 M-E-07，連結 J-03"
+    },
+    {
+      "from": "interior-cost",
+      "to": "interior-review",
+      "date": "2026-12-16",
+      "note": "BOQ v2 總計 1,145,442；追加 17,800"
+    },
+    {
+      "from": "interior-review",
+      "to": "interior-delivery",
+      "date": "2026-12-18",
+      "note": "阻擋 0 / 重要 0 / 建議 0，可交付"
+    },
+    {
+      "from": "interior-delivery",
+      "to": "interior-orchestrator",
       "date": "2026-12-19",
-      "note": "J-03 需 1 組櫃內插座"
+      "note": "發圖 v2、施工交底、送樣 5 項核可"
     }
   ]
 }

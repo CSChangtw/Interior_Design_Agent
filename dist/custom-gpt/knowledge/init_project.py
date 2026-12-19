@@ -23,7 +23,7 @@ def main():
     for rel, header in TABLES.values():
         p = os.path.join(a.folder, rel)
         if not os.path.exists(p):
-            with open(p, "w", encoding="utf-8") as f:
+            with open(p, "w", encoding="utf-8-sig") as f:  # 含 BOM：Excel 開啟中文不亂碼
                 f.write(header + "\n")
     save_project(a.folder, {
         "name": a.name, "client": a.client, "address": a.address,

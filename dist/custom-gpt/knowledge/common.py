@@ -1,5 +1,12 @@
 """Shared helpers for interior-design-agent scripts (stdlib only)."""
-import csv, json, os
+import csv, json, os, sys
+
+# Windows 繁中主控台（cp950）印不出 ² 等字元時以 ? 代替，不讓腳本中斷
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 STAGES = ["brief", "survey", "layout", "concept", "visualization", "finishes",
           "lighting", "joinery", "mep", "drawings", "ffe", "cost", "review", "delivery"]
@@ -41,8 +48,14 @@ def num(v, default=0.0):
 
 
 def load_project(project):
-    with open(os.path.join(project, "project.json"), encoding="utf-8") as f:
-        return json.load(f)
+    p = os.path.join(project, "project.json")
+    if not os.path.isfile(p):
+        raise SystemExit(f"{project} 不是專案資料夾（找不到 project.json）。請先執行 init_project.py。")
+    try:
+        with open(p, encoding="utf-8-sig") as f:
+            return json.load(f)
+    except ValueError as e:
+        raise SystemExit(f"project.json 格式錯誤：{e}")
 
 
 def save_project(project, data):

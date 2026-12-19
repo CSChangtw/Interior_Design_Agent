@@ -837,7 +837,7 @@ q.addEventListener('input',()=>{
 function go(i){const h=hits[i];if(!h)return;const d=h.e.closest('details');if(d)d.open=true;
  h.e.scrollIntoView({block:'center'});h.e.classList.remove('flash');void h.e.offsetWidth;h.e.classList.add('flash');res.classList.remove('on');$('#sbox').classList.remove('on')}
 res.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(+a.dataset.i)}});
-q.addEventListener('keydown',e=>{const as=[...res.querySelectorAll('a')];
+q.addEventListener('keydown',e=>{const as=[...res.querySelectorAll('a')];if(!as.length)return;
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel_i=(sel_i+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as.forEach((a,i)=>a.classList.toggle('cur',i===sel_i))}
  if(e.key==='Enter'){e.preventDefault();go(sel_i<0?0:sel_i)}});
 document.addEventListener('click',e=>{if(!e.target.closest('#sbox')&&!e.target.closest('#sToggle'))res.classList.remove('on')});

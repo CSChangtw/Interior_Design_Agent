@@ -16,7 +16,7 @@ import argparse, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import read_table, load_project, num
 from plan_geom import (load_plan, polygon_area, label_point, rect, wall_segments,
-                       locate_on_wall, item_size, point_info)
+                       locate_on_wall, item_size, point_info, plan_errors)
 
 # 圖層：名稱、AutoCAD 色號（ACI）、線型、說明
 LAYERS = [
@@ -55,10 +55,11 @@ def _offset_line(a, b, s):
     return (a[0] + n[0] * s, a[1] + n[1] * s), u
 
 
-def _intersect(p, u, q, v):
+def _intersect(p, u, q, v, fallback):
+    """兩條面線的交點；平行（相鄰線段共線）時回傳 fallback。"""
     den = u[0] * v[1] - u[1] * v[0]
     if abs(den) < 1e-9:
-        return p
+        return fallback
     t = ((q[0] - p[0]) * v[1] - (q[1] - p[1]) * v[0]) / den
     return (p[0] + u[0] * t, p[1] + u[1] * t)
 
@@ -67,6 +68,8 @@ def _on_segment(p, a, b, tol=1.0):
     """p 落在線段 a-b 內部（不含端點）。"""
     dx, dy = b[0] - a[0], b[1] - a[1]
     L2 = dx * dx + dy * dy
+    if L2 < 1e-9:
+        return False
     t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2
     if t <= 1e-6 or t >= 1 - 1e-6:
         return False
@@ -88,18 +91,19 @@ def wall_faces(wall, walls):
             p, u = lines[i]
             a, b = segs[i]
             L = math.dist(a, b)
+            end = (p[0] + u[0] * L, p[1] + u[1] * L)
             # 起點
             if i > 0 or closed:
                 q, v = lines[i - 1]
-                s = _intersect(p, u, q, v)
+                s = _intersect(p, u, q, v, p)
             else:
                 s = p
             # 終點
             if i < n - 1 or closed:
                 q, v = lines[(i + 1) % n]
-                e = _intersect(p, u, q, v)
+                e = _intersect(p, u, q, v, end)
             else:
-                e = (p[0] + u[0] * L, p[1] + u[1] * L)
+                e = end
             verts.append((s, e))
         out.append(verts)
     faces = list(zip(out[0], out[1]))
@@ -185,7 +189,7 @@ def build(project, plan, sheet_code, title):
     for o in plan.get("openings", []):
         w = by_id.get(o["wall"])
         loc = locate_on_wall(w, num(o["offset"])) if w else None
-        if loc:
+        if loc and loc[1] + num(o["width"]) <= math.dist(loc[2], loc[3]) + 1:  # 跨轉角的開口不畫（check_project 會列出）
             gaps.setdefault((o["wall"], loc[0]), []).append((loc[1], loc[1] + num(o["width"]), o))
 
     for w in walls:
@@ -232,7 +236,7 @@ def build(project, plan, sheet_code, title):
     # 空間
     for r in plan.get("rooms", []):
         b = r.get("boundary")
-        if not b:
+        if not b or len(b) < 3:
             continue
         info = rooms.get(r["code"], {})
         c = r.get("label_at") or label_point(b)
@@ -279,6 +283,12 @@ def build(project, plan, sheet_code, title):
     # 圖名
     xs = [q[0] for w in walls for q in w["axis"]]
     ys = [q[1] for w in walls for q in w["axis"]]
+    if not xs:  # 沒有牆時以其他圖元定圖名位置
+        for e in S.ents:
+            for q in e.get("points", []) + [e[k] for k in ("center", "at") if k in e]:
+                xs.append(q[0]); ys.append(q[1])
+    if not xs:
+        xs, ys = [0.0], [0.0]
     x0, x1, y0 = min(xs), max(xs), min(ys)
     S.text("A-ANNO-TTLB", ((x0 + x1) / 2, y0 - 900), 250, f"{sheet_code}  {title}  1/{plan.get('scale', 50)}")
     S.text("A-ANNO-TTLB", ((x0 + x1) / 2, y0 - 1250), 140, "由統一模型自動產生（cad_export.py）。示意，非施工圖。")
@@ -429,9 +439,18 @@ def main():
     ap.add_argument("--paper", default="A3", choices=sorted(PAPER))
     a = ap.parse_args()
 
-    plan = load_plan(a.project)
+    try:
+        plan = load_plan(a.project)
+    except (ValueError, OSError) as e:
+        sys.exit(f"plan.json 無法讀取：{e}")
     if plan is None:
         sys.exit("找不到 03_layout/plan.json：請先由 interior-layout 建立平面幾何。")
+    errs = plan_errors(plan)
+    if not errs and not any(w.get("status") != "demolish" for w in plan.get("walls", [])):
+        errs = ["plan.json 沒有任何（非拆除的）牆"]
+    if errs:
+        sys.exit("plan.json 有結構錯誤，無法出圖：\n  - " + "\n  - ".join(errs)
+                 + "\n請修正後再執行；check_project.py 會列出同樣的問題。")
     proj = load_project(a.project)
     out = os.path.join(a.project, "10_drawings", "cad")
     os.makedirs(out, exist_ok=True)

@@ -121,6 +121,75 @@ def locate_on_wall(wall, offset):
 
 # ---------- 讀取與檢核 ----------
 
+def _pt(v):
+    return isinstance(v, (list, tuple)) and len(v) == 2 and all(isinstance(x, (int, float)) for x in v)
+
+
+def plan_errors(plan):
+    """結構錯誤（缺欄位、座標格式錯、零長度線段、編號重複）。有這些錯誤時無法正確出圖。"""
+    err = []
+    if not isinstance(plan, dict):
+        return ["plan.json 最外層必須是物件 {…}"]
+    walls, seen = {}, set()
+    for i, w in enumerate(plan.get("walls", [])):
+        wid = w.get("id")
+        name = f"牆 {wid or '#' + str(i + 1)}"
+        if not wid:
+            err.append(f"{name} 缺少 id")
+        elif wid in seen:
+            err.append(f"牆 id {wid} 重複")
+        seen.add(wid)
+        axis = w.get("axis") or []
+        if len(axis) < 2 or not all(_pt(p) for p in axis):
+            err.append(f"{name} 缺少中心線，或座標不是 [x, y]")
+            continue
+        if num(w.get("thickness")) <= 0:
+            err.append(f"{name} 缺少厚度")
+            continue
+        if any(math.dist(a, b) < 1 for a, b in wall_segments(w)):
+            err.append(f"{name} 有重複的相鄰頂點（零長度線段）")
+            continue
+        if w.get("closed") and len(axis) < 3:
+            err.append(f"{name} 設為封閉但頂點少於 3 個")
+            continue
+        walls[wid] = w
+    seen = set()
+    for i, o in enumerate(plan.get("openings", [])):
+        oid = o.get("id")
+        name = f"開口 {oid or '#' + str(i + 1)}"
+        if not oid:
+            err.append(f"{name} 缺少 id")
+        elif oid in seen:
+            err.append(f"開口 id {oid} 重複")
+        seen.add(oid)
+        if o.get("kind") not in ("door", "window"):
+            err.append(f"{name} 的 kind 須為 door 或 window")
+        if o.get("wall") not in walls:
+            err.append(f"{name} 所在牆 {o.get('wall')} 不存在或有誤")
+        if "offset" not in o or num(o.get("offset"), -1) < 0 or num(o.get("width")) <= 0:
+            err.append(f"{name} 缺少 offset 或 width（須為正數）")
+    for i, r in enumerate(plan.get("rooms", [])):
+        b = r.get("boundary")
+        if not r.get("code"):
+            err.append(f"空間 #{i + 1} 缺少 code")
+        if b is not None and not all(_pt(p) for p in b):
+            err.append(f"空間 {r.get('code')} 的 boundary 座標不是 [x, y]")
+        if r.get("label_at") is not None and not _pt(r["label_at"]):
+            err.append(f"空間 {r.get('code')} 的 label_at 不是 [x, y]")
+    for i, it in enumerate(plan.get("items", [])):
+        if not it.get("code"):
+            err.append(f"物件 #{i + 1} 缺少 code")
+        if not _pt(it.get("at")):
+            err.append(f"物件 {it.get('code')} 的 at 不是 [x, y]")
+    for i, p in enumerate(plan.get("points", [])):
+        if not p.get("code"):
+            err.append(f"點位 #{i + 1} 缺少 code")
+        at = p.get("at")
+        if not isinstance(at, list) or not at or not all(_pt(q) for q in at):
+            err.append(f"點位 {p.get('code')} 的 at 須為 [[x, y], …]")
+    return err
+
+
 def item_size(project, code):
     """回傳 (w, d, 名稱, room_id, 類別)；找不到為 None。"""
     for key in ("joinery", "ffe"):
@@ -149,21 +218,26 @@ def check_plan(project, add):
     if plan is None:
         return False
 
-    rooms = {r["code"]: r for r in read_table(project, "rooms")}
-    walls = {w.get("id"): w for w in plan.get("walls", [])}
+    errs = plan_errors(plan)
+    for e in errs:
+        add("阻擋", "plan", e)
+    if errs:  # 結構有誤時不做後續幾何核對，避免連鎖誤報
+        return True
 
-    for w in plan.get("walls", []):
-        if len(w.get("axis", [])) < 2 or num(w.get("thickness")) <= 0:
-            add("阻擋", "plan", f"牆 {w.get('id')} 缺少中心線或厚度")
+    rooms = {r["code"]: r for r in read_table(project, "rooms")}
+    walls = {w["id"]: w for w in plan.get("walls", [])}
+    if not any(w.get("status") != "demolish" for w in walls.values()):
+        add("重要", "plan", "plan.json 尚未畫任何牆（拆除牆除外），cad_export.py 無法出圖")
 
     for o in plan.get("openings", []):
-        w = walls.get(o.get("wall"))
-        if not w:
-            add("阻擋", "plan", f"開口 {o.get('id')} 所在牆 {o.get('wall')} 不存在")
-            continue
-        loc = locate_on_wall(w, num(o.get("offset")))
-        if loc is None or loc[1] + num(o.get("width")) > math.dist(loc[2], loc[3]) + 1:
-            add("重要", "plan", f"開口 {o.get('id')} 超出牆 {w['id']} 的單一線段（不可跨轉角）")
+        w = walls[o["wall"]]
+        loc = locate_on_wall(w, num(o["offset"]))
+        if loc is None:
+            add("重要", "plan", f"開口 {o['id']} 的 offset {num(o['offset']):.0f} 超過牆 {w['id']} 全長 {wall_length(w):.0f}")
+        elif loc[1] + num(o["width"]) > math.dist(loc[2], loc[3]) + 1:
+            add("重要", "plan", f"開口 {o['id']} 超出牆 {w['id']} 的單一線段（不可跨轉角）")
+        elif w.get("status") == "demolish":
+            add("重要", "plan", f"開口 {o['id']} 位於拆除牆 {w['id']} 上")
 
     placed_rooms = {}
     for r in plan.get("rooms", []):
@@ -187,6 +261,9 @@ def check_plan(project, add):
     placed_items = set()
     for it in plan.get("items", []):
         c = it.get("code")
+        if c in placed_items:
+            add("重要", "plan", f"物件 {c} 在 plan.json 出現兩次")
+            continue
         info = item_size(project, c)
         if not info:
             add("阻擋", "plan", f"plan.json 的物件 {c} 不在 joinery.csv / ffe.csv")
@@ -212,7 +289,7 @@ def check_plan(project, add):
         if not point_info(project, c):
             add("阻擋", "plan", f"plan.json 的點位 {c} 不在 mep_points.csv / lighting.csv")
             continue
-        placed_pts[c] = len(p.get("at", []))
+        placed_pts[c] = placed_pts.get(c, 0) + len(p["at"])
     for r in read_table(project, "lighting"):
         if "帶" in r.get("type", ""):
             continue

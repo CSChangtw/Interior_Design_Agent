@@ -6,7 +6,14 @@
 ######## 檔案：scripts/common.py ########
 
 """Shared helpers for interior-design-agent scripts (stdlib only)."""
-import csv, json, os
+import csv, json, os, sys
+
+# Windows 繁中主控台（cp950）印不出 ² 等字元時以 ? 代替，不讓腳本中斷
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 STAGES = ["brief", "survey", "layout", "concept", "visualization", "finishes",
           "lighting", "joinery", "mep", "drawings", "ffe", "cost", "review", "delivery"]
@@ -48,8 +55,14 @@ def num(v, default=0.0):
 
 
 def load_project(project):
-    with open(os.path.join(project, "project.json"), encoding="utf-8") as f:
-        return json.load(f)
+    p = os.path.join(project, "project.json")
+    if not os.path.isfile(p):
+        raise SystemExit(f"{project} 不是專案資料夾（找不到 project.json）。請先執行 init_project.py。")
+    try:
+        with open(p, encoding="utf-8-sig") as f:
+            return json.load(f)
+    except ValueError as e:
+        raise SystemExit(f"project.json 格式錯誤：{e}")
 
 
 def save_project(project, data):
@@ -182,6 +195,75 @@ def locate_on_wall(wall, offset):
 
 # ---------- 讀取與檢核 ----------
 
+def _pt(v):
+    return isinstance(v, (list, tuple)) and len(v) == 2 and all(isinstance(x, (int, float)) for x in v)
+
+
+def plan_errors(plan):
+    """結構錯誤（缺欄位、座標格式錯、零長度線段、編號重複）。有這些錯誤時無法正確出圖。"""
+    err = []
+    if not isinstance(plan, dict):
+        return ["plan.json 最外層必須是物件 {…}"]
+    walls, seen = {}, set()
+    for i, w in enumerate(plan.get("walls", [])):
+        wid = w.get("id")
+        name = f"牆 {wid or '#' + str(i + 1)}"
+        if not wid:
+            err.append(f"{name} 缺少 id")
+        elif wid in seen:
+            err.append(f"牆 id {wid} 重複")
+        seen.add(wid)
+        axis = w.get("axis") or []
+        if len(axis) < 2 or not all(_pt(p) for p in axis):
+            err.append(f"{name} 缺少中心線，或座標不是 [x, y]")
+            continue
+        if num(w.get("thickness")) <= 0:
+            err.append(f"{name} 缺少厚度")
+            continue
+        if any(math.dist(a, b) < 1 for a, b in wall_segments(w)):
+            err.append(f"{name} 有重複的相鄰頂點（零長度線段）")
+            continue
+        if w.get("closed") and len(axis) < 3:
+            err.append(f"{name} 設為封閉但頂點少於 3 個")
+            continue
+        walls[wid] = w
+    seen = set()
+    for i, o in enumerate(plan.get("openings", [])):
+        oid = o.get("id")
+        name = f"開口 {oid or '#' + str(i + 1)}"
+        if not oid:
+            err.append(f"{name} 缺少 id")
+        elif oid in seen:
+            err.append(f"開口 id {oid} 重複")
+        seen.add(oid)
+        if o.get("kind") not in ("door", "window"):
+            err.append(f"{name} 的 kind 須為 door 或 window")
+        if o.get("wall") not in walls:
+            err.append(f"{name} 所在牆 {o.get('wall')} 不存在或有誤")
+        if "offset" not in o or num(o.get("offset"), -1) < 0 or num(o.get("width")) <= 0:
+            err.append(f"{name} 缺少 offset 或 width（須為正數）")
+    for i, r in enumerate(plan.get("rooms", [])):
+        b = r.get("boundary")
+        if not r.get("code"):
+            err.append(f"空間 #{i + 1} 缺少 code")
+        if b is not None and not all(_pt(p) for p in b):
+            err.append(f"空間 {r.get('code')} 的 boundary 座標不是 [x, y]")
+        if r.get("label_at") is not None and not _pt(r["label_at"]):
+            err.append(f"空間 {r.get('code')} 的 label_at 不是 [x, y]")
+    for i, it in enumerate(plan.get("items", [])):
+        if not it.get("code"):
+            err.append(f"物件 #{i + 1} 缺少 code")
+        if not _pt(it.get("at")):
+            err.append(f"物件 {it.get('code')} 的 at 不是 [x, y]")
+    for i, p in enumerate(plan.get("points", [])):
+        if not p.get("code"):
+            err.append(f"點位 #{i + 1} 缺少 code")
+        at = p.get("at")
+        if not isinstance(at, list) or not at or not all(_pt(q) for q in at):
+            err.append(f"點位 {p.get('code')} 的 at 須為 [[x, y], …]")
+    return err
+
+
 def item_size(project, code):
     """回傳 (w, d, 名稱, room_id, 類別)；找不到為 None。"""
     for key in ("joinery", "ffe"):
@@ -210,21 +292,26 @@ def check_plan(project, add):
     if plan is None:
         return False
 
-    rooms = {r["code"]: r for r in read_table(project, "rooms")}
-    walls = {w.get("id"): w for w in plan.get("walls", [])}
+    errs = plan_errors(plan)
+    for e in errs:
+        add("阻擋", "plan", e)
+    if errs:  # 結構有誤時不做後續幾何核對，避免連鎖誤報
+        return True
 
-    for w in plan.get("walls", []):
-        if len(w.get("axis", [])) < 2 or num(w.get("thickness")) <= 0:
-            add("阻擋", "plan", f"牆 {w.get('id')} 缺少中心線或厚度")
+    rooms = {r["code"]: r for r in read_table(project, "rooms")}
+    walls = {w["id"]: w for w in plan.get("walls", [])}
+    if not any(w.get("status") != "demolish" for w in walls.values()):
+        add("重要", "plan", "plan.json 尚未畫任何牆（拆除牆除外），cad_export.py 無法出圖")
 
     for o in plan.get("openings", []):
-        w = walls.get(o.get("wall"))
-        if not w:
-            add("阻擋", "plan", f"開口 {o.get('id')} 所在牆 {o.get('wall')} 不存在")
-            continue
-        loc = locate_on_wall(w, num(o.get("offset")))
-        if loc is None or loc[1] + num(o.get("width")) > math.dist(loc[2], loc[3]) + 1:
-            add("重要", "plan", f"開口 {o.get('id')} 超出牆 {w['id']} 的單一線段（不可跨轉角）")
+        w = walls[o["wall"]]
+        loc = locate_on_wall(w, num(o["offset"]))
+        if loc is None:
+            add("重要", "plan", f"開口 {o['id']} 的 offset {num(o['offset']):.0f} 超過牆 {w['id']} 全長 {wall_length(w):.0f}")
+        elif loc[1] + num(o["width"]) > math.dist(loc[2], loc[3]) + 1:
+            add("重要", "plan", f"開口 {o['id']} 超出牆 {w['id']} 的單一線段（不可跨轉角）")
+        elif w.get("status") == "demolish":
+            add("重要", "plan", f"開口 {o['id']} 位於拆除牆 {w['id']} 上")
 
     placed_rooms = {}
     for r in plan.get("rooms", []):
@@ -248,6 +335,9 @@ def check_plan(project, add):
     placed_items = set()
     for it in plan.get("items", []):
         c = it.get("code")
+        if c in placed_items:
+            add("重要", "plan", f"物件 {c} 在 plan.json 出現兩次")
+            continue
         info = item_size(project, c)
         if not info:
             add("阻擋", "plan", f"plan.json 的物件 {c} 不在 joinery.csv / ffe.csv")
@@ -273,7 +363,7 @@ def check_plan(project, add):
         if not point_info(project, c):
             add("阻擋", "plan", f"plan.json 的點位 {c} 不在 mep_points.csv / lighting.csv")
             continue
-        placed_pts[c] = len(p.get("at", []))
+        placed_pts[c] = placed_pts.get(c, 0) + len(p["at"])
     for r in read_table(project, "lighting"):
         if "帶" in r.get("type", ""):
             continue
@@ -316,7 +406,7 @@ def main():
     for rel, header in TABLES.values():
         p = os.path.join(a.folder, rel)
         if not os.path.exists(p):
-            with open(p, "w", encoding="utf-8") as f:
+            with open(p, "w", encoding="utf-8-sig") as f:  # 含 BOM：Excel 開啟中文不亂碼
                 f.write(header + "\n")
     save_project(a.folder, {
         "name": a.name, "client": a.client, "address": a.address,
@@ -384,12 +474,33 @@ def build(project):
     return rows, missing
 
 
+def norm_ver(v):
+    """「2」與「v2」視為同一版本，檔名一律用 v2。"""
+    v = str(v).strip()
+    return "v" + v if v.isdigit() else v
+
+
+def by_code(rows):
+    """同一編碼出現多列時（例如同一燈具分在兩個空間）合併金額，避免比較時被覆蓋。"""
+    out = {}
+    for r in rows:
+        c = r.get("code") or ""
+        if not c or c.startswith("="):
+            continue
+        if c in out:
+            out[c] = dict(out[c], amount=num(out[c].get("amount")) + num(r.get("amount")))
+        else:
+            out[c] = dict(r)
+    return out
+
+
+def boq_path(project, version):
+    return os.path.join(project, "12_cost", f"boq_{version}.csv")
+
+
 def read_boq(project, version):
-    p = os.path.join(project, "12_cost", f"boq_{version}.csv")
-    if not os.path.exists(p):
-        sys.exit(f"找不到比較版本：{p}")
-    with open(p, newline="", encoding="utf-8") as f:
-        return {r["code"]: r for r in csv.DictReader(f) if r["code"] and not r["code"].startswith("=")}
+    with open(boq_path(project, version), newline="", encoding="utf-8-sig") as f:
+        return by_code(csv.DictReader(f))
 
 
 def main():
@@ -401,7 +512,15 @@ def main():
     ap.add_argument("--tax", type=float, default=0.05, help="營業稅率")
     ap.add_argument("--contingency", type=float, default=0.08, help="預備金率")
     a = ap.parse_args()
-    ver = a.version or load_project(a.project).get("version", "v1")
+    ver = norm_ver(a.version or load_project(a.project).get("version", "v1"))
+    old = None
+    if a.compare:  # 先讀舊版，再寫新版：避免同名時比到剛覆蓋的檔，或找不到舊版卻已覆寫新版
+        cmp_ver = norm_ver(a.compare)
+        if cmp_ver == ver:
+            sys.exit(f"--compare 與 --version 同為 {ver}：請指定另一個版本。")
+        if not os.path.exists(boq_path(a.project, cmp_ver)):
+            sys.exit(f"找不到比較版本：{boq_path(a.project, cmp_ver)}")
+        old = read_boq(a.project, cmp_ver)
     rows, missing = build(a.project)
 
     subtotal = sum(r["amount"] for r in rows)
@@ -410,9 +529,10 @@ def main():
     cont = round(subtotal * a.contingency)
     total = subtotal + mgmt + tax + cont
 
-    out = os.path.join(a.project, "12_cost", f"boq_{ver}.csv")
+    out = boq_path(a.project, ver)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     fields = list(rows[0].keys()) if rows else ["category", "code", "amount"]
-    with open(out, "w", newline="", encoding="utf-8") as f:
+    with open(out, "w", newline="", encoding="utf-8-sig") as f:  # 含 BOM：Excel 直接開啟不會亂碼
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
@@ -422,7 +542,7 @@ def main():
     by_cat = {}
     for r in rows:
         by_cat[r["category"]] = by_cat.get(r["category"], 0) + r["amount"]
-    est = sum(r["amount"] for r in rows if r["source"] in ("估算", "參考"))
+    est = sum(r["amount"] for r in rows if r["source"].startswith(("估算", "參考")))
     lines = [f"# 預算 {ver}", "", "| 分類 | 金額 (TWD) | 佔比 |", "|---|---:|---:|"]
     for c, v in by_cat.items():
         lines.append(f"| {c} | {v:,.0f} | {v / subtotal * 100 if subtotal else 0:.1f}% |")
@@ -431,12 +551,11 @@ def main():
               f"| **總計** | **{total:,.0f}** | |", "",
               f"估算/參考單價佔小計：{est / subtotal * 100 if subtotal else 0:.1f}%"]
     if missing:
-        lines += ["", f"⚠ 缺單價（未計入）：{', '.join(missing)}"]
+        lines += ["", f"注意：下列編碼缺單價，未計入金額：{', '.join(dict.fromkeys(missing))}"]
 
-    if a.compare:
-        old = read_boq(a.project, a.compare)
-        new = {r["code"]: r for r in rows}
-        lines += ["", f"## 變更追加減 {a.compare} → {ver}", "", "| 編碼 | 項目 | 原金額 | 新金額 | 差額 |", "|---|---|---:|---:|---:|"]
+    if old is not None:
+        new = by_code(rows)
+        lines += ["", f"## 變更追加減 {cmp_ver} → {ver}", "", "| 編碼 | 項目 | 原金額 | 新金額 | 差額 |", "|---|---|---:|---:|---:|"]
         delta_sum = 0
         for code in sorted(set(old) | set(new)):
             o = num(old.get(code, {}).get("amount"))
@@ -478,6 +597,8 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     p = sys.argv[1]
+    if not os.path.isfile(os.path.join(p, "project.json")):
+        sys.exit(f"{p} 不是專案資料夾（找不到 project.json）。請先執行 init_project.py。")
     proj = load_project(p)
     T = {k: read_table(p, k) for k in ["rooms", "finishes", "lighting", "joinery", "mep", "register", "ffe", "prices"]}
 
@@ -507,13 +628,14 @@ def main():
     # 3 每空間地/牆/頂/踢腳 + 照明
     if T["finishes"]:
         for rid, room in rooms.items():
-            surf = {r["surface"] for r in T["finishes"] if r.get("room_id") == rid}
+            surf = {r.get("surface", "") for r in T["finishes"] if r.get("room_id") == rid}
             lack = [s for s in ["floor", "wall", "ceiling", "skirting"] if s not in surf]
             if lack:
                 add("重要", "finishes", f"{rid} {room.get('name','')} 缺：{', '.join(lack)}")
-            for r in T["finishes"]:
-                if r.get("room_id") == rid and num(r.get("area_m2")) <= 0:
-                    add("阻擋", "finishes", f"{r['code']} 數量(area_m2)為 0，無法計價")
+
+    for r in T["finishes"]:  # 不論是否掛在空間下，每列都要有數量
+        if r.get("code") and num(r.get("area_m2")) <= 0:
+            add("阻擋", "finishes", f"{r['code']} 數量(area_m2)為 0，無法計價")
     if T["lighting"]:
         lit = {r.get("room_id") for r in T["lighting"]}
         for rid in rooms:
@@ -534,7 +656,8 @@ def main():
         if r.get("access_panel", "").upper() == "Y" and "檢修" not in r.get("notes", "") + r.get("hardware", ""):
             add("建議", "joinery", f"{r['code']} 有檢修口，建議在 notes 註明尺寸與位置")
     if T["mep"]:
-        for c in sorted({r.get("circuit") for r in T["lighting"] if r.get("circuit")} - circuits_in_mep):
+        lit_circuits = {c.strip() for r in T["lighting"] for c in r.get("circuit", "").split("|") if c.strip()}
+        for c in sorted(lit_circuits - circuits_in_mep):
             add("重要", "mep", f"照明迴路 {c} 在機電點位表中沒有對應開關/迴路")
     for r in T["mep"]:
         for x in r.get("linked_code", "").split("|"):
@@ -554,12 +677,16 @@ def main():
                 add("阻擋", "drawings", f"{r['code']} 引用不存在的編碼 {x.strip()}")
 
     # 7 BOQ 涵蓋
-    priced = {r["code"] for r in T["prices"]}
+    priced = set()
+    for r in T["prices"]:
+        if r.get("code") in priced:
+            add("重要", "cost", f"unit_prices.csv 編碼重複：{r['code']}（只會採用最後一列）")
+        priced.add(r.get("code"))
     mep_sys = {c[4:] for c in priced if c.startswith("MEP-")}
     for key in ["finishes", "lighting", "joinery", "mep", "ffe"]:
         for r in T[key]:
             c = r["code"]
-            if c in priced or (key == "ffe" and r.get("unit_price")) or (key == "mep" and r.get("system") in mep_sys):
+            if not c or c in priced or (key == "ffe" and r.get("unit_price")) or (key == "mep" and r.get("system") in mep_sys):
                 continue
             add("重要", "cost", f"{c} 沒有單價，BOQ 會漏列")
     boqs = sorted(glob.glob(os.path.join(p, "12_cost", "boq_*.csv")))
@@ -586,7 +713,7 @@ def main():
     print(f"阻擋 {n['阻擋']} / 重要 {n['重要']} / 建議 {n['建議']}\n")
     print("| 等級 | 負責技能 | 問題 |\n|---|---|---|")
     for lvl, area, msg in issues:
-        print(f"| {lvl} | interior-{ {'rooms': 'layout', 'plan': 'layout'}.get(area, area) } | {msg} |")
+        print(f"| {lvl} | interior-{ {'rooms': 'layout', 'plan': 'layout', 'register': 'drawings', 'prices': 'cost'}.get(area, area) } | {msg} |")
     if not issues:
         print("| — | — | 未發現問題 |")
     sys.exit(1 if n["阻擋"] else 0)
@@ -616,7 +743,7 @@ import argparse, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import read_table, load_project, num
 from plan_geom import (load_plan, polygon_area, label_point, rect, wall_segments,
-                       locate_on_wall, item_size, point_info)
+                       locate_on_wall, item_size, point_info, plan_errors)
 
 # 圖層：名稱、AutoCAD 色號（ACI）、線型、說明
 LAYERS = [
@@ -655,10 +782,11 @@ def _offset_line(a, b, s):
     return (a[0] + n[0] * s, a[1] + n[1] * s), u
 
 
-def _intersect(p, u, q, v):
+def _intersect(p, u, q, v, fallback):
+    """兩條面線的交點；平行（相鄰線段共線）時回傳 fallback。"""
     den = u[0] * v[1] - u[1] * v[0]
     if abs(den) < 1e-9:
-        return p
+        return fallback
     t = ((q[0] - p[0]) * v[1] - (q[1] - p[1]) * v[0]) / den
     return (p[0] + u[0] * t, p[1] + u[1] * t)
 
@@ -667,6 +795,8 @@ def _on_segment(p, a, b, tol=1.0):
     """p 落在線段 a-b 內部（不含端點）。"""
     dx, dy = b[0] - a[0], b[1] - a[1]
     L2 = dx * dx + dy * dy
+    if L2 < 1e-9:
+        return False
     t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2
     if t <= 1e-6 or t >= 1 - 1e-6:
         return False
@@ -688,18 +818,19 @@ def wall_faces(wall, walls):
             p, u = lines[i]
             a, b = segs[i]
             L = math.dist(a, b)
+            end = (p[0] + u[0] * L, p[1] + u[1] * L)
             # 起點
             if i > 0 or closed:
                 q, v = lines[i - 1]
-                s = _intersect(p, u, q, v)
+                s = _intersect(p, u, q, v, p)
             else:
                 s = p
             # 終點
             if i < n - 1 or closed:
                 q, v = lines[(i + 1) % n]
-                e = _intersect(p, u, q, v)
+                e = _intersect(p, u, q, v, end)
             else:
-                e = (p[0] + u[0] * L, p[1] + u[1] * L)
+                e = end
             verts.append((s, e))
         out.append(verts)
     faces = list(zip(out[0], out[1]))
@@ -785,7 +916,7 @@ def build(project, plan, sheet_code, title):
     for o in plan.get("openings", []):
         w = by_id.get(o["wall"])
         loc = locate_on_wall(w, num(o["offset"])) if w else None
-        if loc:
+        if loc and loc[1] + num(o["width"]) <= math.dist(loc[2], loc[3]) + 1:  # 跨轉角的開口不畫（check_project 會列出）
             gaps.setdefault((o["wall"], loc[0]), []).append((loc[1], loc[1] + num(o["width"]), o))
 
     for w in walls:
@@ -832,7 +963,7 @@ def build(project, plan, sheet_code, title):
     # 空間
     for r in plan.get("rooms", []):
         b = r.get("boundary")
-        if not b:
+        if not b or len(b) < 3:
             continue
         info = rooms.get(r["code"], {})
         c = r.get("label_at") or label_point(b)
@@ -879,6 +1010,12 @@ def build(project, plan, sheet_code, title):
     # 圖名
     xs = [q[0] for w in walls for q in w["axis"]]
     ys = [q[1] for w in walls for q in w["axis"]]
+    if not xs:  # 沒有牆時以其他圖元定圖名位置
+        for e in S.ents:
+            for q in e.get("points", []) + [e[k] for k in ("center", "at") if k in e]:
+                xs.append(q[0]); ys.append(q[1])
+    if not xs:
+        xs, ys = [0.0], [0.0]
     x0, x1, y0 = min(xs), max(xs), min(ys)
     S.text("A-ANNO-TTLB", ((x0 + x1) / 2, y0 - 900), 250, f"{sheet_code}  {title}  1/{plan.get('scale', 50)}")
     S.text("A-ANNO-TTLB", ((x0 + x1) / 2, y0 - 1250), 140, "由統一模型自動產生（cad_export.py）。示意，非施工圖。")
@@ -1029,9 +1166,18 @@ def main():
     ap.add_argument("--paper", default="A3", choices=sorted(PAPER))
     a = ap.parse_args()
 
-    plan = load_plan(a.project)
+    try:
+        plan = load_plan(a.project)
+    except (ValueError, OSError) as e:
+        sys.exit(f"plan.json 無法讀取：{e}")
     if plan is None:
         sys.exit("找不到 03_layout/plan.json：請先由 interior-layout 建立平面幾何。")
+    errs = plan_errors(plan)
+    if not errs and not any(w.get("status") != "demolish" for w in plan.get("walls", [])):
+        errs = ["plan.json 沒有任何（非拆除的）牆"]
+    if errs:
+        sys.exit("plan.json 有結構錯誤，無法出圖：\n  - " + "\n  - ".join(errs)
+                 + "\n請修正後再執行；check_project.py 會列出同樣的問題。")
     proj = load_project(a.project)
     out = os.path.join(a.project, "10_drawings", "cad")
     os.makedirs(out, exist_ok=True)

@@ -16,6 +16,8 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     p = sys.argv[1]
+    if not os.path.isfile(os.path.join(p, "project.json")):
+        sys.exit(f"{p} 不是專案資料夾（找不到 project.json）。請先執行 init_project.py。")
     proj = load_project(p)
     T = {k: read_table(p, k) for k in ["rooms", "finishes", "lighting", "joinery", "mep", "register", "ffe", "prices"]}
 
@@ -45,13 +47,14 @@ def main():
     # 3 每空間地/牆/頂/踢腳 + 照明
     if T["finishes"]:
         for rid, room in rooms.items():
-            surf = {r["surface"] for r in T["finishes"] if r.get("room_id") == rid}
+            surf = {r.get("surface", "") for r in T["finishes"] if r.get("room_id") == rid}
             lack = [s for s in ["floor", "wall", "ceiling", "skirting"] if s not in surf]
             if lack:
                 add("重要", "finishes", f"{rid} {room.get('name','')} 缺：{', '.join(lack)}")
-            for r in T["finishes"]:
-                if r.get("room_id") == rid and num(r.get("area_m2")) <= 0:
-                    add("阻擋", "finishes", f"{r['code']} 數量(area_m2)為 0，無法計價")
+
+    for r in T["finishes"]:  # 不論是否掛在空間下，每列都要有數量
+        if r.get("code") and num(r.get("area_m2")) <= 0:
+            add("阻擋", "finishes", f"{r['code']} 數量(area_m2)為 0，無法計價")
     if T["lighting"]:
         lit = {r.get("room_id") for r in T["lighting"]}
         for rid in rooms:
@@ -72,7 +75,8 @@ def main():
         if r.get("access_panel", "").upper() == "Y" and "檢修" not in r.get("notes", "") + r.get("hardware", ""):
             add("建議", "joinery", f"{r['code']} 有檢修口，建議在 notes 註明尺寸與位置")
     if T["mep"]:
-        for c in sorted({r.get("circuit") for r in T["lighting"] if r.get("circuit")} - circuits_in_mep):
+        lit_circuits = {c.strip() for r in T["lighting"] for c in r.get("circuit", "").split("|") if c.strip()}
+        for c in sorted(lit_circuits - circuits_in_mep):
             add("重要", "mep", f"照明迴路 {c} 在機電點位表中沒有對應開關/迴路")
     for r in T["mep"]:
         for x in r.get("linked_code", "").split("|"):
@@ -92,12 +96,16 @@ def main():
                 add("阻擋", "drawings", f"{r['code']} 引用不存在的編碼 {x.strip()}")
 
     # 7 BOQ 涵蓋
-    priced = {r["code"] for r in T["prices"]}
+    priced = set()
+    for r in T["prices"]:
+        if r.get("code") in priced:
+            add("重要", "cost", f"unit_prices.csv 編碼重複：{r['code']}（只會採用最後一列）")
+        priced.add(r.get("code"))
     mep_sys = {c[4:] for c in priced if c.startswith("MEP-")}
     for key in ["finishes", "lighting", "joinery", "mep", "ffe"]:
         for r in T[key]:
             c = r["code"]
-            if c in priced or (key == "ffe" and r.get("unit_price")) or (key == "mep" and r.get("system") in mep_sys):
+            if not c or c in priced or (key == "ffe" and r.get("unit_price")) or (key == "mep" and r.get("system") in mep_sys):
                 continue
             add("重要", "cost", f"{c} 沒有單價，BOQ 會漏列")
     boqs = sorted(glob.glob(os.path.join(p, "12_cost", "boq_*.csv")))
@@ -124,7 +132,7 @@ def main():
     print(f"阻擋 {n['阻擋']} / 重要 {n['重要']} / 建議 {n['建議']}\n")
     print("| 等級 | 負責技能 | 問題 |\n|---|---|---|")
     for lvl, area, msg in issues:
-        print(f"| {lvl} | interior-{ {'rooms': 'layout', 'plan': 'layout'}.get(area, area) } | {msg} |")
+        print(f"| {lvl} | interior-{ {'rooms': 'layout', 'plan': 'layout', 'register': 'drawings', 'prices': 'cost'}.get(area, area) } | {msg} |")
     if not issues:
         print("| — | — | 未發現問題 |")
     sys.exit(1 if n["阻擋"] else 0)

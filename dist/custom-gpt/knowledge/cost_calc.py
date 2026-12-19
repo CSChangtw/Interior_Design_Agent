@@ -49,12 +49,33 @@ def build(project):
     return rows, missing
 
 
+def norm_ver(v):
+    """「2」與「v2」視為同一版本，檔名一律用 v2。"""
+    v = str(v).strip()
+    return "v" + v if v.isdigit() else v
+
+
+def by_code(rows):
+    """同一編碼出現多列時（例如同一燈具分在兩個空間）合併金額，避免比較時被覆蓋。"""
+    out = {}
+    for r in rows:
+        c = r.get("code") or ""
+        if not c or c.startswith("="):
+            continue
+        if c in out:
+            out[c] = dict(out[c], amount=num(out[c].get("amount")) + num(r.get("amount")))
+        else:
+            out[c] = dict(r)
+    return out
+
+
+def boq_path(project, version):
+    return os.path.join(project, "12_cost", f"boq_{version}.csv")
+
+
 def read_boq(project, version):
-    p = os.path.join(project, "12_cost", f"boq_{version}.csv")
-    if not os.path.exists(p):
-        sys.exit(f"找不到比較版本：{p}")
-    with open(p, newline="", encoding="utf-8") as f:
-        return {r["code"]: r for r in csv.DictReader(f) if r["code"] and not r["code"].startswith("=")}
+    with open(boq_path(project, version), newline="", encoding="utf-8-sig") as f:
+        return by_code(csv.DictReader(f))
 
 
 def main():
@@ -66,7 +87,15 @@ def main():
     ap.add_argument("--tax", type=float, default=0.05, help="營業稅率")
     ap.add_argument("--contingency", type=float, default=0.08, help="預備金率")
     a = ap.parse_args()
-    ver = a.version or load_project(a.project).get("version", "v1")
+    ver = norm_ver(a.version or load_project(a.project).get("version", "v1"))
+    old = None
+    if a.compare:  # 先讀舊版，再寫新版：避免同名時比到剛覆蓋的檔，或找不到舊版卻已覆寫新版
+        cmp_ver = norm_ver(a.compare)
+        if cmp_ver == ver:
+            sys.exit(f"--compare 與 --version 同為 {ver}：請指定另一個版本。")
+        if not os.path.exists(boq_path(a.project, cmp_ver)):
+            sys.exit(f"找不到比較版本：{boq_path(a.project, cmp_ver)}")
+        old = read_boq(a.project, cmp_ver)
     rows, missing = build(a.project)
 
     subtotal = sum(r["amount"] for r in rows)
@@ -75,9 +104,10 @@ def main():
     cont = round(subtotal * a.contingency)
     total = subtotal + mgmt + tax + cont
 
-    out = os.path.join(a.project, "12_cost", f"boq_{ver}.csv")
+    out = boq_path(a.project, ver)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     fields = list(rows[0].keys()) if rows else ["category", "code", "amount"]
-    with open(out, "w", newline="", encoding="utf-8") as f:
+    with open(out, "w", newline="", encoding="utf-8-sig") as f:  # 含 BOM：Excel 直接開啟不會亂碼
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
@@ -87,7 +117,7 @@ def main():
     by_cat = {}
     for r in rows:
         by_cat[r["category"]] = by_cat.get(r["category"], 0) + r["amount"]
-    est = sum(r["amount"] for r in rows if r["source"] in ("估算", "參考"))
+    est = sum(r["amount"] for r in rows if r["source"].startswith(("估算", "參考")))
     lines = [f"# 預算 {ver}", "", "| 分類 | 金額 (TWD) | 佔比 |", "|---|---:|---:|"]
     for c, v in by_cat.items():
         lines.append(f"| {c} | {v:,.0f} | {v / subtotal * 100 if subtotal else 0:.1f}% |")
@@ -96,12 +126,11 @@ def main():
               f"| **總計** | **{total:,.0f}** | |", "",
               f"估算/參考單價佔小計：{est / subtotal * 100 if subtotal else 0:.1f}%"]
     if missing:
-        lines += ["", f"⚠ 缺單價（未計入）：{', '.join(missing)}"]
+        lines += ["", f"注意：下列編碼缺單價，未計入金額：{', '.join(dict.fromkeys(missing))}"]
 
-    if a.compare:
-        old = read_boq(a.project, a.compare)
-        new = {r["code"]: r for r in rows}
-        lines += ["", f"## 變更追加減 {a.compare} → {ver}", "", "| 編碼 | 項目 | 原金額 | 新金額 | 差額 |", "|---|---|---:|---:|---:|"]
+    if old is not None:
+        new = by_code(rows)
+        lines += ["", f"## 變更追加減 {cmp_ver} → {ver}", "", "| 編碼 | 項目 | 原金額 | 新金額 | 差額 |", "|---|---|---:|---:|---:|"]
         delta_sum = 0
         for code in sorted(set(old) | set(new)):
             o = num(old.get(code, {}).get("amount"))

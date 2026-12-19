@@ -297,9 +297,9 @@ def main():
     w(os.path.join(out, "shared", "PROJECT_MODEL.md"), project_model(spec))
     for f in ("common.py", "init_project.py", "check_project.py", "mark_stale.py"):
         os.makedirs(os.path.join(out, "scripts"), exist_ok=True)
-        shutil.copy(os.path.join(TPL, "scripts", f), os.path.join(out, "scripts", f))
+        shutil.copy(os.path.join(TPL, f), os.path.join(out, "scripts", f))
     os.makedirs(os.path.join(out, "platforms"), exist_ok=True)
-    shutil.copy(os.path.join(TPL, "platforms", "build_packages.py"), os.path.join(out, "platforms", "build_packages.py"))
+    shutil.copy(os.path.join(TPL, "build_packages.py"), os.path.join(out, "platforms", "build_packages.py"))
 
     w(os.path.join(out, "LICENSE"), MIT.format(year=datetime.date.today().year, holder=owner))
     w(os.path.join(out, ".gitignore"), "__pycache__/\n*.pyc\n.DS_Store\n*.zip\n")

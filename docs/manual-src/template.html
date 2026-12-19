@@ -285,7 +285,7 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
   <h2 id="home" class="vh">首頁</h2>
   <div class="logo" role="img" aria-label="Interior Design Agent 標誌"></div>
   <div>
-    <div class="eyebrow"><b>AI土建工程應用•操作手冊</b><span>手冊編號 IDA-OM-2026-01</span><span>版次 1.3</span><span>2026 年 12 月</span></div>
+    <div class="eyebrow"><b>AI土建工程應用•操作手冊</b><span>手冊編號 IDA-OM-2026-01</span><span>版次 1.4</span><span>2026 年 12 月</span></div>
     <h1>室內設計 Agent<br>使用說明書</h1>
     <div class="rule"></div>
     <p class="subt">interior-design-agent 外掛：十五項技能的架構、安裝與操作</p>
@@ -302,12 +302,12 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
 </section>
 
 <nav class="entries" aria-label="主要章節">
-  <a class="entry" href="#s2"><span class="en">第 2 章</span><b>安裝</b><span>環境需求與載入外掛的步驟</span></a>
+  <a class="entry" href="#s2"><span class="en">第 2 章</span><b>安裝</b><span>Claude Code、Codex、ChatGPT、Gemini</span></a>
   <a class="entry" href="#s3"><span class="en">第 3 章</span><b>架構與工作流程</b><span>階段順序、閘門與資料流向</span></a>
   <a class="entry" href="#s4"><span class="en">第 4 章</span><b>技能說明</b><span>15 個技能的職責與產出</span></a>
   <a class="entry" href="#s5"><span class="en">第 5 章</span><b>操作範例</b><span>新案、局部修改、超預算、送審</span></a>
   <a class="entry" href="#s12"><span class="en">第 12 章</span><b>MCP 與設計軟體</b><span>AutoCAD 接入、常用軟體現況、接入原則</span></a>
-  <a class="entry" href="#sB"><span class="en">附錄 B</span><b>ChatGPT、Gemini 安裝</b><span>技能包、自訂 GPT、Gem、Gemini CLI</span></a>
+  <a class="entry" href="#s7"><span class="en">第 7 章</span><b>輔助腳本</b><span>建立專案、計算預算、一致性檢查、CAD 匯出</span></a>
 </nav>
 
 <div class="abstract">
@@ -354,11 +354,31 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
 <h2 id="s2"><span class="n">2</span>安裝</h2>
 <h3 id="s2-1"><span class="n">2.1</span>環境需求</h3>
 <ul>
-<li><b class="t">Claude Code</b>（CLI、桌面版或 IDE 外掛皆可），說明見 <a href="https://code.claude.com/docs" target="_blank" rel="noopener">https://code.claude.com/docs</a></li>
-<li><b class="t">Python 3.8</b> 以上，下載見 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">https://www.python.org/downloads/</a>。不需要另外安裝套件。</li>
+<li>AI 平台擇一：<b class="t">Claude Code</b>、<b class="t">Codex</b>、<b class="t">Gemini CLI</b>（終端機或桌面版），或 <b class="t">ChatGPT</b>、<b class="t">Gemini</b> 網頁版與 App。Claude Code 說明見 <a href="https://code.claude.com/docs" target="_blank" rel="noopener">https://code.claude.com/docs</a></li>
+<li><b class="t">Python 3.8</b> 以上（終端機版執行腳本用），下載見 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">https://www.python.org/downloads/</a>。不需要另外安裝套件。網頁版改用平台內建的程式碼執行環境。</li>
+<li><b class="t">uv</b>（選用）：要連接 AutoCAD 時才需要，見<a href="#s12-4">第 12.4 節</a>。</li>
 </ul>
-<p>本章以 Claude Code 為例。ChatGPT、Gemini、Codex 的安裝方式見<a href="#sB">附錄 B</a>。</p>
-<h3 id="s2-2"><span class="n">2.2</span>安裝步驟</h3>
+
+<h3 id="s2-2"><span class="n">2.2</span>各平台安裝方式</h3>
+<p>15 個技能採用 <b class="t">Agent Skills</b> 開放格式（每個技能一份 <code>SKILL.md</code>），Claude、ChatGPT（含 <b class="t">Codex</b>）、Gemini 都能讀取。技能內容只在 repo 的 <code>skills/</code> 維護一份；網頁版用的安裝包由 <code>platforms/build_packages.py</code> 產生到 <code>dist/</code>。</p>
+<p class="tcap"><b>表 3</b>各平台安裝方式</p>
+<div class="tblw"><table class="cards l6">
+<thead><tr><th>平台</th><th>安裝</th><th>可用功能</th></tr></thead>
+<tbody>
+<tr><td class="nw">Claude Code</td><td><code>/plugin marketplace add CSChangtw/Interior_Design_Agent</code><br><code>/plugin install interior-design-agent@cschangtw-aec</code></td><td>15 個技能、腳本、AutoCAD MCP</td></tr>
+<tr><td class="nw">Codex（OpenAI）</td><td><code>codex plugin marketplace add CSChangtw/Interior_Design_Agent</code><br><code>codex plugin add interior-design-agent@cschangtw-aec</code></td><td>15 個技能、腳本、AutoCAD MCP</td></tr>
+<tr><td class="nw">Gemini CLI</td><td><code>gemini extensions install https://github.com/CSChangtw/Interior_Design_Agent</code></td><td>15 個技能、腳本、快捷指令、AutoCAD MCP</td></tr>
+<tr><td class="nw">ChatGPT 技能</td><td>上傳 <code>dist/agent-skill/interior-design-agent.zip</code></td><td>單一技能包：15 段規則與腳本</td></tr>
+<tr><td class="nw">ChatGPT 自訂 GPT</td><td>依 <code>dist/custom-gpt/SETUP.md</code> 建立</td><td>指示與 9 個知識檔；以程式碼解譯器執行腳本</td></tr>
+<tr><td class="nw">Gemini Gem</td><td>依 <code>dist/gemini-gem/SETUP.md</code> 建立</td><td>指示與 4 個知識檔；無法執行程式時逐項列式計算</td></tr>
+</tbody></table></div>
+<p>安裝包下載：<a href="https://github.com/CSChangtw/Interior_Design_Agent/tree/main/dist" target="_blank" rel="noopener">https://github.com/CSChangtw/Interior_Design_Agent/tree/main/dist</a></p>
+
+<h3 id="s2-3"><span class="n">2.3</span>Claude Code</h3>
+<p>從 GitHub 安裝（建議，日後可直接更新）：</p>
+<pre>/plugin marketplace add CSChangtw/Interior_Design_Agent
+/plugin install interior-design-agent@cschangtw-aec</pre>
+<p>或使用下載的壓縮檔：</p>
 <ol class="steps">
 <li>解壓縮 <code>interior-design-agent.zip</code>。</li>
 <li>以外掛方式啟動 Claude Code：
@@ -369,10 +389,37 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
   <img src="{{img:f1}}" width="1600" height="824" alt="終端機畫面：載入外掛並列出 15 個技能" loading="lazy">
   <figcaption><b>圖 1</b>載入外掛後列出的技能清單</figcaption>
 </figure>
-<h3 id="s2-3"><span class="n">2.3</span>另一種安裝方式</h3>
 <p>也可以把技能直接複製到個人技能目錄：</p>
 <pre>cp -r interior-design-agent/skills/* ~/.claude/skills/</pre>
 <div class="note"><b class="k">注意</b>用這種方式時，<code>${CLAUDE_PLUGIN_ROOT}</code> 不會自動帶入。<b class="k">必須把各 SKILL.md 內的這個變數改成 scripts 資料夾的實際路徑</b>，否則腳本無法執行。</div>
+<p>Codex 的安裝指令見表 3，安裝後同樣可用上述方式確認技能清單。</p>
+
+<h3 id="s2-4"><span class="n">2.4</span>ChatGPT</h3>
+<p>有兩種用法，擇一即可。</p>
+<ul>
+<li><b class="t">技能（Skills）</b>：在 ChatGPT 的技能設定中上傳 <code>interior-design-agent.zip</code>。技能包把 15 段規則放在 <code>references/</code>，ChatGPT 依對話內容讀取需要的段落。</li>
+<li><b class="t">自訂 GPT</b>：建立 GPT 時，在「指示」欄貼上 <code>instructions.md</code>，在「知識」上傳 <code>knowledge/</code> 的 9 個檔案，並<b class="k">勾選「程式碼解譯器與資料分析」</b>，否則無法執行預算與檢查腳本。</li>
+</ul>
+<div class="note"><b class="k">注意</b>ChatGPT 不會永久保存對話中的檔案。每完成一個段落，GPT 會把專案資料夾壓成 zip 供下載；<b class="k">請保存這個 zip</b>，下次在新對話上傳即可接續。</div>
+
+<h3 id="s2-5"><span class="n">2.5</span>Gemini</h3>
+<ul>
+<li><b class="t">Gemini CLI 擴充套件</b>：功能與 Claude Code 版相同，另有快捷指令 <code>/idesign:start</code>、<code>/idesign:status</code>、<code>/idesign:check</code>、<code>/idesign:cost</code>、<code>/idesign:cad</code>。更新用 <code>gemini extensions update interior-design-agent</code>。</li>
+<li><b class="t">Gem</b>（網頁版與 App）：在 Gem 管理員新增 Gem，「指示」貼上 <code>instructions.md</code>，「知識」上傳 4 個 .txt 檔。</li>
+</ul>
+<div class="note"><b class="k">注意</b>Gem 不一定能執行程式。不能執行時，Gem 會依 <code>cost_calc.py</code> 的規則逐項列式並註明為手算，<b class="k">正式報價前請在可執行腳本的環境（Claude Code、Codex、Gemini CLI 或自訂 GPT）重算一次</b>。專案資料以 CSV 輸出，請存到 Google 試算表或本機。</div>
+
+<h3 id="s2-6"><span class="n">2.6</span>各平台差異</h3>
+<p class="tcap"><b>表 4</b>功能比較</p>
+<div class="tblw"><table class="cards l6">
+<thead><tr><th>功能</th><th>Claude Code／Codex／Gemini CLI</th><th>ChatGPT 技能／自訂 GPT</th><th>Gemini Gem</th></tr></thead>
+<tbody>
+<tr><td>15 段規則</td><td>完整</td><td>完整</td><td>完整</td></tr>
+<tr><td>專案資料夾</td><td>本機資料夾，自動保存</td><td>對話中建立，需下載 zip 保存</td><td>以 CSV 輸出，需自行保存</td></tr>
+<tr><td>預算與一致性檢查</td><td>執行腳本</td><td>以程式碼解譯器執行腳本</td><td>可執行時執行，否則逐項列式</td></tr>
+<tr><td>快捷指令</td><td>Gemini CLI 有 <code>/idesign:*</code></td><td>對話開場</td><td>—</td></tr>
+<tr><td>CAD</td><td>AutoCAD MCP 直接繪製，或輸出 DXF</td><td>輸出 DXF 供下載</td><td>—</td></tr>
+</tbody></table></div>
 
 <h2 id="s3"><span class="n">3</span>架構與工作流程</h2>
 <p>圖 2 是技能之間的關係。前期四個階段依序進行；概念確定後，材料、照明、定制、軟裝可同時展開；<b class="t">機電</b>要等照明和定制的點位需求出來後才能收斂；接著出圖、算預算、校審、交付。<b class="t">表現</b>（效果圖）是可選階段，只用來確認方向。</p>
@@ -380,15 +427,15 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
   <img src="{{img:f2}}" width="1600" height="670" alt="工作流程圖" loading="lazy">
   <figcaption><b>圖 2</b>技能工作流程與統一專案模型</figcaption>
 </figure>
-<p>每個階段都有一道<b class="t">閘門</b>（表 3）。條件未成立時，總控會說明缺什麼並詢問使用者，不會直接往下做。</p>
-<p class="tcap"><b>表 3</b>各階段閘門</p>
+<p>每個階段都有一道<b class="t">閘門</b>（表 5）。條件未成立時，總控會說明缺什麼並詢問使用者，不會直接往下做。</p>
+<p class="tcap"><b>表 5</b>各階段閘門</p>
 <div class="tblw"><table>
 <thead><tr><th>階段</th><th>技能</th><th>進入下一步前必須成立</th></tr></thead>
 <tbody id="gateBody"></tbody></table></div>
 
 <h2 id="s4"><span class="n">4</span>技能說明</h2>
-<p>表 4 列出 15 個技能的職責、主要產出，以及會觸發該技能的典型說法。使用時不必指定技能名稱，用一般說法描述需求即可。</p>
-<p class="tcap"><b>表 4</b>技能一覽</p>
+<p>表 6 列出 15 個技能的職責、主要產出，以及會觸發該技能的典型說法。使用時不必指定技能名稱，用一般說法描述需求即可。</p>
+<p class="tcap"><b>表 6</b>技能一覽</p>
 <div class="tblw"><table class="cards">
 <thead><tr><th>技能</th><th>職責</th><th>主要產出</th><th>典型說法</th></tr></thead>
 <tbody id="skillBody"></tbody></table></div>
@@ -434,7 +481,7 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
   <img src="{{img:f7}}" width="1336" height="1866" alt="終端機畫面：專案資料夾結構" loading="lazy">
   <figcaption><b>圖 6</b>以 init_project.py 建立的專案資料夾</figcaption>
 </figure>
-<p class="tcap"><b>表 5</b>編碼規則</p>
+<p class="tcap"><b>表 7</b>編碼規則</p>
 <div class="tblw"><table>
 <thead><tr><th>前綴</th><th>對象</th><th>範例</th><th>建立者</th></tr></thead>
 <tbody>
@@ -463,7 +510,7 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
 <pre>python3 scripts/cost_calc.py ./我的專案 --version v1
 <span class="c"># 費率可調：--mgmt 0.05 管理費　--tax 0.05 營業稅　--contingency 0.08 預備金</span>
 python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span class="c"># 變更追加減</span></pre>
-<p class="tcap"><b>表 6</b>數量與單價的取得方式</p>
+<p class="tcap"><b>表 8</b>數量與單價的取得方式</p>
 <div class="tblw"><table>
 <thead><tr><th>資料表</th><th>數量</th><th>單價來源</th></tr></thead>
 <tbody>
@@ -489,11 +536,11 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
   <div class="chips" id="chips"></div>
   <div id="impactTxt"></div>
 </div>
-<p class="tcap"><b>表 7</b>直接依賴關係</p>
+<p class="tcap"><b>表 9</b>直接依賴關係</p>
 <div class="tblw"><table><thead><tr><th>修改</th><th>直接影響</th></tr></thead><tbody id="depBody"></tbody></table></div>
 
 <h2 id="s9"><span class="n">9</span>校審分級</h2>
-<p class="tcap"><b>表 8</b>問題等級</p>
+<p class="tcap"><b>表 10</b>問題等級</p>
 <div class="tblw"><table>
 <thead><tr><th>等級</th><th>定義</th><th>處理</th><th>例</th></tr></thead>
 <tbody>
@@ -526,7 +573,7 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 
 <h3 id="s12-2"><span class="n">12.2</span>臺灣常用軟體與 MCP 現況</h3>
 <p>下表依臺灣室內裝修設計業界常見分工整理，實際組合依公司而定。MCP 現況以 2026 年 12 月查得的資料為準；<b class="k">版本與授權條件變動很快，接入前請查原廠文件</b>。</p>
-<p class="tcap"><b>表 9</b>常用軟體與 MCP 現況</p>
+<p class="tcap"><b>表 11</b>常用軟體與 MCP 現況</p>
 <div class="tblw"><table class="cards l6">
 <thead><tr><th>軟體</th><th>常見用途</th><th>MCP 現況</th><th>本外掛的用法</th><th>交換格式</th></tr></thead>
 <tbody>
@@ -546,18 +593,18 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 <p>不論接哪一種軟體，都依下列原則。前四項決定資料會不會亂，後七項決定作業安不安全。</p>
 <ol>
 <li><b class="t">統一模型是唯一資料來源</b>。設計軟體只當輸出端（依表格畫圖、建模）或讀取端（從既有圖讀出現況）。在軟體裡的修改要回寫統一模型才算數：讀出 → 列差異表 → 使用者確認 → 改 CSV 或 plan.json → 重新匯出。<b class="k">不允許在軟體裡改尺寸而表格不變</b>。</li>
-<li><b class="t">先有交換檔，再談 MCP</b>。每一種軟體都要有不靠 MCP 的交付方式（表 9 最後一欄）。MCP 不通、版本不符、使用者在網頁版 AI 上時，仍能交付檔案。</li>
-<li><b class="t">編碼貫穿所有軟體</b>。圖層、群組、元件、材質、圖塊的名稱帶上統一模型的編碼（表 10），才能雙向對應與算量。讀取別人的圖時，找不到編碼的物件列為「未對應」，不自行指派。</li>
+<li><b class="t">先有交換檔，再談 MCP</b>。每一種軟體都要有不靠 MCP 的交付方式（表 11 最後一欄）。MCP 不通、版本不符、使用者在網頁版 AI 上時，仍能交付檔案。</li>
+<li><b class="t">編碼貫穿所有軟體</b>。圖層、群組、元件、材質、圖塊的名稱帶上統一模型的編碼（表 12），才能雙向對應與算量。讀取別人的圖時，找不到編碼的物件列為「未對應」，不自行指派。</li>
 <li><b class="t">單位、原點、高程一致</b>。一律 mm；平面原點與 plan.json 相同；完成地坪 FL±0 為 Z=0。SketchUp 樣板可能是英吋、Revit 內部單位是英尺，<b class="k">匯入後先量一段已知尺寸核對</b>。</li>
-<li><b class="t">讀寫分級，預設只讀</b>（表 11）。業主或建築師提供的原始檔只讀不改；寫入一次一批，每批之後回讀確認。</li>
+<li><b class="t">讀寫分級，預設只讀</b>（表 13）。業主或建築師提供的原始檔只讀不改；寫入一次一批，每批之後回讀確認。</li>
 <li><b class="t">官方優先，固定版本</b>。有原廠 MCP 時優先使用。社群伺服器接入前檢查授權、維護狀況、能否執行任意腳本、資料是否上傳到外部；設定檔固定版本號，升級前在測試專案上跑過。</li>
 <li><b class="t">最小權限與資料保護</b>。只開需要的工具組，能限制路徑就限制在專案資料夾。能執行任意腳本（AutoLISP、MaxScript、Ruby、Python）的工具，每次使用前說明要執行什麼。<b class="k">使用雲端連接器時，業主姓名、地址等個資不寫進模型名稱與檔名</b>。</li>
 <li><b class="t">寫入後一定回讀驗證</b>。比對圖元數、圖層、面積、截圖與統一模型；面積差超過 5%、尺寸差超過 10 mm 要回報。回報「已完成」時附上回讀結果；工具失敗時照實說明，不推測結果。</li>
 <li><b class="t">授權與成本事先講</b>。原廠 MCP 常綁定版本或訂閱（Revit 2027.2 以上、Archicad Collaborate／Max、SketchUp 免費存檔上限）。開始前告知使用者，記錄在 <code>project.json</code> 的 decisions。</li>
-<li><b class="t">依平台選擇接入方式</b>（表 12）。本機 MCP 只在終端機工具與部分桌面版可用；網頁版改用雲端連接器或交換檔。</li>
+<li><b class="t">依平台選擇接入方式</b>（表 14）。本機 MCP 只在終端機工具與部分桌面版可用；網頁版改用雲端連接器或交換檔。</li>
 <li><b class="t">圖面責任不轉移</b>。AI 產生或修改的圖面與模型都是設計草稿，送審、施工、簽證仍由設計師與技師檢核負責。</li>
 </ol>
-<p class="tcap"><b>表 10</b>編碼在各軟體中的命名方式</p>
+<p class="tcap"><b>表 12</b>編碼在各軟體中的命名方式</p>
 <div class="tblw"><table class="cards l6">
 <thead><tr><th>統一模型</th><th>AutoCAD</th><th>SketchUp</th><th>3ds Max</th><th>Revit／Archicad</th></tr></thead>
 <tbody>
@@ -566,7 +613,7 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 <tr><td>F-FL-01 材料</td><td>填充圖例 <code>F-FL-01</code></td><td>材質 <code>F-FL-01</code></td><td>材質 <code>F-FL-01</code></td><td>Material <code>F-FL-01</code></td></tr>
 <tr><td>L-02 燈具</td><td>E-LITE 圖層，圖塊 <code>L-02</code></td><td>元件 <code>L-02</code></td><td>燈光 <code>L-02_01</code>…</td><td>參數 <code>IDA_Code=L-02</code></td></tr>
 </tbody></table></div>
-<p class="tcap"><b>表 11</b>讀寫等級</p>
+<p class="tcap"><b>表 13</b>讀寫等級</p>
 <div class="tblw"><table>
 <thead><tr><th>等級</th><th>內容</th><th>條件</th></tr></thead>
 <tbody>
@@ -574,7 +621,7 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 <tr><td>新建</td><td>在新檔或副本上繪製、建模</td><td>確認輸出路徑後允許</td></tr>
 <tr><td>修改</td><td>改動既有檔案</td><td>使用者明確同意，先備份，並確認目前開啟的是哪個檔</td></tr>
 </tbody></table></div>
-<p class="tcap"><b>表 12</b>各 AI 平台可用的接入方式</p>
+<p class="tcap"><b>表 14</b>各 AI 平台可用的接入方式</p>
 <div class="tblw"><table>
 <thead><tr><th>AI 平台</th><th>本機 MCP</th><th>雲端連接器</th><th>交換檔</th></tr></thead>
 <tbody>
@@ -582,7 +629,7 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 <tr><td class="nw">Claude、ChatGPT 桌面或網頁版</td><td>桌面版部分支援</td><td>可（在連接器目錄啟用）</td><td>可</td></tr>
 <tr><td class="nw">Gemini Gem</td><td>不可</td><td>不可</td><td>只能輸出 CSV 文字</td></tr>
 </tbody></table></div>
-<p class="tcap"><b>表 13</b>各技能會用到的軟體</p>
+<p class="tcap"><b>表 15</b>各技能會用到的軟體</p>
 <div class="tblw"><table>
 <thead><tr><th>技能</th><th>讀取</th><th>輸出</th></tr></thead>
 <tbody>
@@ -607,11 +654,11 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 <p>平面座標只有一個來源：平面技能建立的 <code>03_layout/plan.json</code>。它只記位置（牆中心線、門窗、空間外框、家具與點位座標，單位 mm），名稱與尺寸由各表的編碼帶入。在 CAD 裡看到衣櫃放不下，要回到 <code>joinery.csv</code> 或 <code>plan.json</code> 修改後重新匯出，<b class="k">不在 CAD 裡單獨改</b>。</p>
 <ol>
 <li><code>check_project.py</code>：檢查 plan.json 與各表是否一致。</li>
-<li><code>cad_export.py</code>：產生表 14 的四個檔案。</li>
+<li><code>cad_export.py</code>：產生表 16 的四個檔案。</li>
 <li>有 AutoCAD MCP 時，由圖紙技能在 AutoCAD 繪製、存成 DWG、出 PDF；沒有時把 DXF 交給使用者。</li>
 <li>更新 <code>register.csv</code> 的圖號、引用編碼與版次。</li>
 </ol>
-<p class="tcap"><b>表 14</b>cad_export.py 的輸出（<code>10_drawings/cad/</code>）</p>
+<p class="tcap"><b>表 16</b>cad_export.py 的輸出（<code>10_drawings/cad/</code>）</p>
 <div class="tblw"><table>
 <thead><tr><th>檔案</th><th>內容</th><th>用途</th></tr></thead>
 <tbody>
@@ -632,7 +679,7 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 <p>對話中直接說「把平面配置畫到 AutoCAD」或「出 D-A-103 的 DXF」即可；Gemini CLI 可用 <code>/idesign:cad</code>。</p>
 
 <h3 id="s12-6"><span class="n">12.6</span>AutoCAD：圖層與注意事項</h3>
-<p class="tcap"><b>表 15</b>圖層與資料來源</p>
+<p class="tcap"><b>表 17</b>圖層與資料來源</p>
 <div class="tblw"><table>
 <thead><tr><th>圖層</th><th>內容</th><th>來源</th></tr></thead>
 <tbody>
@@ -654,11 +701,11 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 <h3 id="s12-7"><span class="n">12.7</span>接入新軟體的步驟</h3>
 <ol>
 <li>查原廠是否有 MCP，記下版本需求、授權、資料是否上傳雲端。</li>
-<li>決定交換檔格式與命名對應（表 10）。</li>
+<li>決定交換檔格式與命名對應（表 12）。</li>
 <li>在 <code>.mcp.json</code>（Claude Code、Codex）與 <code>gemini-extension.json</code>（Gemini CLI）加入伺服器設定，固定版本號。</li>
 <li>在對應技能的 <code>SKILL.md</code> 寫明何時使用、讀寫等級、回讀驗證方式、失敗時改用哪種交換檔。</li>
 <li>用 <code>examples/sample-apartment</code> 實測：建立、回讀、與表格比對，並故意製造一個錯誤，確認會被檢查抓到。</li>
-<li>更新本章表 9 與 <code>shared/SOFTWARE_INTEGRATION.md</code>。</li>
+<li>更新本章表 11 與 <code>shared/SOFTWARE_INTEGRATION.md</code>。</li>
 </ol>
 
 <h2 id="sA"><span class="n">附錄 A</span>說明書的安裝與離線閱讀</h2>
@@ -667,7 +714,7 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
   <img src="{{img:f6}}" width="1166" height="924" alt="手機畫面：內文與浮標目錄" loading="lazy">
   <figcaption><b>圖 9</b>手機版：內文（左）與展開的浮標目錄（右）</figcaption>
 </figure>
-<p class="tcap"><b>表 16</b>各平台安裝方式</p>
+<p class="tcap"><b>表 18</b>各平台安裝方式</p>
 <div class="tblw"><table>
 <thead><tr><th>平台</th><th>瀏覽器</th><th>操作</th></tr></thead>
 <tbody>
@@ -677,49 +724,7 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 </tbody></table></div>
 <div class="note"><b class="k">注意</b>安裝與離線功能需要透過 http(s) 開啟（例如 <code>python3 -m http.server</code>，或部署到 GitHub Pages）。直接雙擊 <code>index.html</code> 仍可閱讀，但無法安裝。</div>
 
-<h2 id="sB"><span class="n">附錄 B</span>其他平台的安裝</h2>
-<p>15 個技能採用 <b class="t">Agent Skills</b> 開放格式（每個技能一份 <code>SKILL.md</code>），Claude、ChatGPT（含 <b class="t">Codex</b>）、Gemini 都能讀取。技能內容只在 repo 的 <code>skills/</code> 維護一份；網頁版用的安裝包由 <code>platforms/build_packages.py</code> 產生到 <code>dist/</code>。</p>
-<p class="tcap"><b>表 17</b>各平台安裝方式</p>
-<div class="tblw"><table>
-<thead><tr><th>平台</th><th>安裝</th><th>可用功能</th></tr></thead>
-<tbody>
-<tr><td class="nw">Claude Code</td><td><code>/plugin marketplace add CSChangtw/Interior_Design_Agent</code><br><code>/plugin install interior-design-agent@cschangtw-aec</code></td><td>15 個技能、腳本、AutoCAD MCP</td></tr>
-<tr><td class="nw">Codex（OpenAI）</td><td><code>codex plugin marketplace add CSChangtw/Interior_Design_Agent</code><br><code>codex plugin add interior-design-agent@cschangtw-aec</code></td><td>15 個技能、腳本、AutoCAD MCP</td></tr>
-<tr><td class="nw">Gemini CLI</td><td><code>gemini extensions install https://github.com/CSChangtw/Interior_Design_Agent</code></td><td>15 個技能、腳本、快捷指令、AutoCAD MCP</td></tr>
-<tr><td class="nw">ChatGPT 技能</td><td>上傳 <code>dist/agent-skill/interior-design-agent.zip</code></td><td>單一技能包：15 段規則與腳本</td></tr>
-<tr><td class="nw">ChatGPT 自訂 GPT</td><td>依 <code>dist/custom-gpt/SETUP.md</code> 建立</td><td>指示與 9 個知識檔；以程式碼解譯器執行腳本</td></tr>
-<tr><td class="nw">Gemini Gem</td><td>依 <code>dist/gemini-gem/SETUP.md</code> 建立</td><td>指示與 4 個知識檔；無法執行程式時逐項列式計算</td></tr>
-</tbody></table></div>
-<p>安裝包下載：<a href="https://github.com/CSChangtw/Interior_Design_Agent/tree/main/dist" target="_blank" rel="noopener">https://github.com/CSChangtw/Interior_Design_Agent/tree/main/dist</a></p>
-
-<h3 id="sB-1"><span class="n">B.1</span>ChatGPT</h3>
-<p>有兩種用法，擇一即可。</p>
-<ul>
-<li><b class="t">技能（Skills）</b>：在 ChatGPT 的技能設定中上傳 <code>interior-design-agent.zip</code>。技能包把 15 段規則放在 <code>references/</code>，ChatGPT 依對話內容讀取需要的段落。</li>
-<li><b class="t">自訂 GPT</b>：建立 GPT 時，在「指示」欄貼上 <code>instructions.md</code>，在「知識」上傳 <code>knowledge/</code> 的 9 個檔案，並<b class="k">勾選「程式碼解譯器與資料分析」</b>，否則無法執行預算與檢查腳本。</li>
-</ul>
-<div class="note"><b class="k">注意</b>ChatGPT 不會永久保存對話中的檔案。每完成一個段落，GPT 會把專案資料夾壓成 zip 供下載；<b class="k">請保存這個 zip</b>，下次在新對話上傳即可接續。</div>
-
-<h3 id="sB-2"><span class="n">B.2</span>Gemini</h3>
-<ul>
-<li><b class="t">Gemini CLI 擴充套件</b>：功能與 Claude Code 版相同，另有快捷指令 <code>/idesign:start</code>、<code>/idesign:status</code>、<code>/idesign:check</code>、<code>/idesign:cost</code>、<code>/idesign:cad</code>。更新用 <code>gemini extensions update interior-design-agent</code>。</li>
-<li><b class="t">Gem</b>（網頁版與 App）：在 Gem 管理員新增 Gem，「指示」貼上 <code>instructions.md</code>，「知識」上傳 4 個 .txt 檔。</li>
-</ul>
-<div class="note"><b class="k">注意</b>Gem 不一定能執行程式。不能執行時，Gem 會依 <code>cost_calc.py</code> 的規則逐項列式並註明為手算，<b class="k">正式報價前請在可執行腳本的環境（Claude Code、Codex、Gemini CLI 或自訂 GPT）重算一次</b>。專案資料以 CSV 輸出，請存到 Google 試算表或本機。</div>
-
-<h3 id="sB-3"><span class="n">B.3</span>各平台差異</h3>
-<p class="tcap"><b>表 18</b>功能比較</p>
-<div class="tblw"><table>
-<thead><tr><th>功能</th><th>Claude Code／Codex／Gemini CLI</th><th>ChatGPT 技能／自訂 GPT</th><th>Gemini Gem</th></tr></thead>
-<tbody>
-<tr><td>15 段規則</td><td>完整</td><td>完整</td><td>完整</td></tr>
-<tr><td>專案資料夾</td><td>本機資料夾，自動保存</td><td>對話中建立，需下載 zip 保存</td><td>以 CSV 輸出，需自行保存</td></tr>
-<tr><td>預算與一致性檢查</td><td>執行腳本</td><td>以程式碼解譯器執行腳本</td><td>可執行時執行，否則逐項列式</td></tr>
-<tr><td>快捷指令</td><td>Gemini CLI 有 <code>/idesign:*</code></td><td>對話開場</td><td>—</td></tr>
-<tr><td>CAD</td><td>AutoCAD MCP 直接繪製，或輸出 DXF</td><td>輸出 DXF 供下載</td><td>—</td></tr>
-</tbody></table></div>
-
-<footer><span>AI土建工程應用•操作手冊　IDA-OM-2026-01</span><span>室內設計 Agent 使用說明書　版次 1.3　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
+<footer><span>AI土建工程應用•操作手冊　IDA-OM-2026-01</span><span>室內設計 Agent 使用說明書　版次 1.4　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
 </main>
 </div>
 
@@ -769,7 +774,7 @@ const FAQ=[
 const byId=Object.fromEntries(S.map(s=>[s[0],s]));
 const $=s=>document.querySelector(s);
 
-// 表 3、表 4、表 7
+// 表 5、表 6、表 9
 $('#gateBody').innerHTML=S.filter(s=>s[0]!=='orchestrator').map(s=>`<tr><td class="nw">${s[1]}</td><td><code>interior-${s[0]}</code></td><td>${s[5]}</td></tr>`).join('');
 document.querySelectorAll('table.cards').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((td,i)=>{if(!td.dataset.l&&h[i])td.dataset.l=h[i];if(td.childNodes.length>1){const w=document.createElement('span');while(td.firstChild)w.appendChild(td.firstChild);td.appendChild(w)}}))});
 $('#skillBody').innerHTML=S.map(s=>`<tr><td><b class="t">${s[1]}</b><br><code>interior-${s[0]}</code></td><td data-l="職責">${s[2]}</td><td data-l="產出">${s[3]}</td><td data-l="說法"><span>${s[4].split('；').map(x=>'「'+x+'」').join('<br>')}</span></td></tr>`).join('');

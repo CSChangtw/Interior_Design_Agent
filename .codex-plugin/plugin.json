@@ -1,6 +1,6 @@
 {
   "name": "interior-design-agent",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "室內設計 Agent：15 個技能各管一段，從需求到交付；完整專案由總控進入，只改一個衣櫃也能直接調用對應技能。",
   "author": {
     "name": "CSChangtw",
@@ -14,13 +14,16 @@
     "BOQ",
     "預算",
     "施工圖",
-    "AEC"
+    "AEC",
+    "AutoCAD",
+    "DXF",
+    "MCP"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "室內設計 Agent",
     "shortDescription": "室內設計 15 技能：需求、平面、材料、照明、定制、機電、圖紙、預算、校審、交付",
-    "longDescription": "以統一專案資料（project.json 與各階段 CSV）串起 15 個室內設計技能。預算與一致性檢查由 Python 腳本計算。完整專案由 interior-orchestrator 進入；局部修改可直接調用單一技能。",
+    "longDescription": "以統一專案資料（project.json 與各階段 CSV）串起 15 個室內設計技能。預算與一致性檢查由 Python 腳本計算。完整專案由 interior-orchestrator 進入；局部修改可直接調用單一技能。可接 AutoCAD MCP，把平面幾何畫進 AutoCAD；沒有 AutoCAD 時直接輸出 DXF。",
     "developerName": "CSChangtw",
     "category": "Productivity",
     "capabilities": [
@@ -35,5 +38,6 @@
     "composerIcon": "./assets/logo-small.png",
     "websiteURL": "https://cschangtw.github.io/Interior_Design_Agent/"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "mcpServers": "./.mcp.json"
 }

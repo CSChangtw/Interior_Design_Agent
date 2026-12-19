@@ -36,6 +36,7 @@ description: 室內設計 Agent。住宅室內設計從需求、現況、平面�
 - 建立專案：`python3 scripts/init_project.py <資料夾> --name "<案名>"`
 - 計算預算：`python3 scripts/cost_calc.py <資料夾> --version v1`；變更追加減加 `--compare v1`
 - 一致性檢查：`python3 scripts/check_project.py <資料夾>`（有「阻擋」級問題時回傳 1）
+- CAD 匯出：`python3 scripts/cad_export.py <資料夾>`（由 `03_layout/plan.json` 產生 DXF、SVG 與 AutoCAD MCP 規格檔，見 `references/drawings.md`）
 
 路徑以本技能資料夾為基準。若環境不能執行程式，依 `references/cost.md` 的公式逐項列式計算，並註明為手算。
 

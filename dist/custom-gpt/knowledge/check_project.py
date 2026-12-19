@@ -3,6 +3,7 @@
 import glob, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import STAGES, read_table, load_project, num
+from plan_geom import check_plan
 
 issues = []
 
@@ -103,7 +104,10 @@ def main():
     if T["prices"] and not boqs:
         add("建議", "cost", "尚未產生 BOQ，請執行 cost_calc.py")
 
-    # 8 階段
+    # 8 平面幾何（有 03_layout/plan.json 才檢查）
+    check_plan(p, add)
+
+    # 9 階段
     st = proj.get("stages", {})
     for s in STAGES:
         if st.get(s) == "stale":
@@ -120,7 +124,7 @@ def main():
     print(f"阻擋 {n['阻擋']} / 重要 {n['重要']} / 建議 {n['建議']}\n")
     print("| 等級 | 負責技能 | 問題 |\n|---|---|---|")
     for lvl, area, msg in issues:
-        print(f"| {lvl} | interior-{area if area not in ('rooms',) else 'layout'} | {msg} |")
+        print(f"| {lvl} | interior-{ {'rooms': 'layout', 'plan': 'layout'}.get(area, area) } | {msg} |")
     if not issues:
         print("| — | — | 未發現問題 |")
     sys.exit(1 if n["阻擋"] else 0)

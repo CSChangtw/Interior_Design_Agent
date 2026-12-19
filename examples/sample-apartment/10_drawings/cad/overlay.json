@@ -1,0 +1,1713 @@
+{
+ "project": "信義區 28 坪兩房示範案",
+ "version": "v2",
+ "sheet": "D-A-103",
+ "unit": "mm",
+ "scale": 50,
+ "layers": [
+  {
+   "name": "A-WALL",
+   "aci": 7,
+   "linetype": "CONTINUOUS",
+   "description": "牆（既有）"
+  },
+  {
+   "name": "A-WALL-NEW",
+   "aci": 4,
+   "linetype": "CONTINUOUS",
+   "description": "牆（新作）"
+  },
+  {
+   "name": "A-WALL-DEMO",
+   "aci": 8,
+   "linetype": "DASHED",
+   "description": "牆（拆除）"
+  },
+  {
+   "name": "A-DOOR",
+   "aci": 3,
+   "linetype": "CONTINUOUS",
+   "description": "門與開門迴轉"
+  },
+  {
+   "name": "A-GLAZ",
+   "aci": 5,
+   "linetype": "CONTINUOUS",
+   "description": "窗"
+  },
+  {
+   "name": "A-AREA-IDEN",
+   "aci": 7,
+   "linetype": "CONTINUOUS",
+   "description": "空間名稱與面積"
+  },
+  {
+   "name": "I-CASE",
+   "aci": 30,
+   "linetype": "CONTINUOUS",
+   "description": "櫃體（joinery）"
+  },
+  {
+   "name": "I-FURN",
+   "aci": 6,
+   "linetype": "CONTINUOUS",
+   "description": "家具（ffe）"
+  },
+  {
+   "name": "E-LITE",
+   "aci": 2,
+   "linetype": "CONTINUOUS",
+   "description": "燈具（lighting）"
+  },
+  {
+   "name": "E-POWR",
+   "aci": 1,
+   "linetype": "CONTINUOUS",
+   "description": "插座、開關（mep 電）"
+  },
+  {
+   "name": "E-COMM",
+   "aci": 140,
+   "linetype": "CONTINUOUS",
+   "description": "弱電（mep 弱電）"
+  },
+  {
+   "name": "M-HVAC",
+   "aci": 4,
+   "linetype": "CONTINUOUS",
+   "description": "空調（mep 空調）"
+  },
+  {
+   "name": "P-PLMB",
+   "aci": 150,
+   "linetype": "CONTINUOUS",
+   "description": "給排水（mep 給排水）"
+  },
+  {
+   "name": "A-ANNO-TTLB",
+   "aci": 7,
+   "linetype": "CONTINUOUS",
+   "description": "圖名、圖號、註記"
+  }
+ ],
+ "entities": [
+  {
+   "type": "text",
+   "layer": "A-AREA-IDEN",
+   "at": [
+    1100,
+    1320
+   ],
+   "height": 200,
+   "text": "R01 玄關",
+   "align": "center",
+   "code": "R01"
+  },
+  {
+   "type": "text",
+   "layer": "A-AREA-IDEN",
+   "at": [
+    1100,
+    1020
+   ],
+   "height": 140,
+   "text": "3.20 m²  CH2700",
+   "align": "center"
+  },
+  {
+   "type": "text",
+   "layer": "A-AREA-IDEN",
+   "at": [
+    3675,
+    4470
+   ],
+   "height": 200,
+   "text": "R02 客餐廳",
+   "align": "center",
+   "code": "R02"
+  },
+  {
+   "type": "text",
+   "layer": "A-AREA-IDEN",
+   "at": [
+    3675,
+    4170
+   ],
+   "height": 140,
+   "text": "28.69 m²  CH2700",
+   "align": "center"
+  },
+  {
+   "type": "text",
+   "layer": "A-AREA-IDEN",
+   "at": [
+    7300,
+    4470
+   ],
+   "height": 200,
+   "text": "R03 主臥",
+   "align": "center",
+   "code": "R03"
+  },
+  {
+   "type": "text",
+   "layer": "A-AREA-IDEN",
+   "at": [
+    7300,
+    4170
+   ],
+   "height": 140,
+   "text": "13.20 m²  CH2700",
+   "align": "center"
+  },
+  {
+   "type": "text",
+   "layer": "A-AREA-IDEN",
+   "at": [
+    7300.0,
+    1570.0
+   ],
+   "height": 200,
+   "text": "R04 次臥/書房",
+   "align": "center",
+   "code": "R04"
+  },
+  {
+   "type": "text",
+   "layer": "A-AREA-IDEN",
+   "at": [
+    7300.0,
+    1270.0
+   ],
+   "height": 140,
+   "text": "8.91 m²  CH2700",
+   "align": "center"
+  },
+  {
+   "type": "text",
+   "layer": "A-AREA-IDEN",
+   "at": [
+    850,
+    5570
+   ],
+   "height": 200,
+   "text": "R05 衛浴",
+   "align": "center",
+   "code": "R05"
+  },
+  {
+   "type": "text",
+   "layer": "A-AREA-IDEN",
+   "at": [
+    850,
+    5270
+   ],
+   "height": 140,
+   "text": "4.50 m²  CH2400",
+   "align": "center"
+  },
+  {
+   "type": "polyline",
+   "layer": "I-CASE",
+   "points": [
+    [
+     479.99999999999994,
+     700.0
+    ],
+    [
+     480.00000000000006,
+     1900.0
+    ],
+    [
+     100.00000000000006,
+     1900.0
+    ],
+    [
+     99.99999999999994,
+     700.0
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "line",
+   "layer": "I-CASE",
+   "points": [
+    [
+     156.99999999999994,
+     700.0
+    ],
+    [
+     157.00000000000006,
+     1900.0
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "layer": "I-CASE",
+   "at": [
+    290,
+    1300
+   ],
+   "height": 110,
+   "text": "J-01 鞋櫃",
+   "align": "center",
+   "rotation": 90.0,
+   "code": "J-01"
+  },
+  {
+   "type": "polyline",
+   "layer": "I-CASE",
+   "points": [
+    [
+     2475.0,
+     100.0
+    ],
+    [
+     4875.0,
+     100.0
+    ],
+    [
+     4875.0,
+     550.0
+    ],
+    [
+     2475.0,
+     550.0
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "line",
+   "layer": "I-CASE",
+   "points": [
+    [
+     2475.0,
+     482.5
+    ],
+    [
+     4875.0,
+     482.5
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "layer": "I-CASE",
+   "at": [
+    3675,
+    325
+   ],
+   "height": 110,
+   "text": "J-02 電視櫃",
+   "align": "center",
+   "code": "J-02"
+  },
+  {
+   "type": "polyline",
+   "layer": "I-CASE",
+   "points": [
+    [
+     5950.0,
+     2900.0
+    ],
+    [
+     8950.0,
+     2900.0
+    ],
+    [
+     8950.0,
+     3500.0
+    ],
+    [
+     5950.0,
+     3500.0
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "line",
+   "layer": "I-CASE",
+   "points": [
+    [
+     5950.0,
+     3410.0
+    ],
+    [
+     8950.0,
+     3410.0
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "layer": "I-CASE",
+   "at": [
+    7450,
+    3200
+   ],
+   "height": 110,
+   "text": "J-03 衣櫃",
+   "align": "center",
+   "code": "J-03"
+  },
+  {
+   "type": "polyline",
+   "layer": "I-FURN",
+   "points": [
+    [
+     4775.0,
+     3775.0
+    ],
+    [
+     2575.0,
+     3775.0
+    ],
+    [
+     2575.0,
+     2825.0
+    ],
+    [
+     4775.0,
+     2825.0
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "text",
+   "layer": "I-FURN",
+   "at": [
+    3675,
+    3300
+   ],
+   "height": 110,
+   "text": "FF-01 三人沙發",
+   "align": "center",
+   "code": "FF-01"
+  },
+  {
+   "type": "polyline",
+   "layer": "I-FURN",
+   "points": [
+    [
+     2875.0,
+     4975.0
+    ],
+    [
+     4475.0,
+     4975.0
+    ],
+    [
+     4475.0,
+     5825.0
+    ],
+    [
+     2875.0,
+     5825.0
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "text",
+   "layer": "I-FURN",
+   "at": [
+    3675,
+    5400
+   ],
+   "height": 110,
+   "text": "FF-02 餐桌",
+   "align": "center",
+   "code": "FF-02"
+  },
+  {
+   "type": "polyline",
+   "layer": "I-FURN",
+   "points": [
+    [
+     6650.0,
+     4900.0
+    ],
+    [
+     8250.0,
+     4900.0
+    ],
+    [
+     8250.0,
+     6900.0
+    ],
+    [
+     6650.0,
+     6900.0
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "text",
+   "layer": "I-FURN",
+   "at": [
+    7450,
+    5900
+   ],
+   "height": 110,
+   "text": "FF-03 雙人床架",
+   "align": "center",
+   "code": "FF-03"
+  },
+  {
+   "type": "circle",
+   "layer": "E-POWR",
+   "center": [
+    3675,
+    450
+   ],
+   "radius": 70
+  },
+  {
+   "type": "polyline",
+   "layer": "E-POWR",
+   "points": [
+    [
+     3640,
+     450
+    ],
+    [
+     3675,
+     485
+    ],
+    [
+     3710,
+     450
+    ],
+    [
+     3675,
+     415
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "text",
+   "layer": "E-POWR",
+   "at": [
+    3675,
+    600
+   ],
+   "height": 90,
+   "text": "M-E-01",
+   "align": "center",
+   "code": "M-E-01"
+  },
+  {
+   "type": "circle",
+   "layer": "E-POWR",
+   "center": [
+    1550,
+    1650
+   ],
+   "radius": 70
+  },
+  {
+   "type": "polyline",
+   "layer": "E-POWR",
+   "points": [
+    [
+     1515,
+     1650
+    ],
+    [
+     1550,
+     1685
+    ],
+    [
+     1585,
+     1650
+    ],
+    [
+     1550,
+     1615
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "text",
+   "layer": "E-POWR",
+   "at": [
+    1550,
+    1800
+   ],
+   "height": 90,
+   "text": "M-E-02",
+   "align": "center",
+   "code": "M-E-02"
+  },
+  {
+   "type": "circle",
+   "layer": "E-POWR",
+   "center": [
+    1950,
+    1650
+   ],
+   "radius": 70
+  },
+  {
+   "type": "polyline",
+   "layer": "E-POWR",
+   "points": [
+    [
+     1915,
+     1650
+    ],
+    [
+     1950,
+     1685
+    ],
+    [
+     1985,
+     1650
+    ],
+    [
+     1950,
+     1615
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "text",
+   "layer": "E-POWR",
+   "at": [
+    1950,
+    1800
+   ],
+   "height": 90,
+   "text": "M-E-03",
+   "align": "center",
+   "code": "M-E-03"
+  },
+  {
+   "type": "circle",
+   "layer": "E-POWR",
+   "center": [
+    5750,
+    4750
+   ],
+   "radius": 70
+  },
+  {
+   "type": "polyline",
+   "layer": "E-POWR",
+   "points": [
+    [
+     5715,
+     4750
+    ],
+    [
+     5750,
+     4785
+    ],
+    [
+     5785,
+     4750
+    ],
+    [
+     5750,
+     4715
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "text",
+   "layer": "E-POWR",
+   "at": [
+    5750,
+    4900
+   ],
+   "height": 90,
+   "text": "M-E-04",
+   "align": "center",
+   "code": "M-E-04"
+  },
+  {
+   "type": "circle",
+   "layer": "E-POWR",
+   "center": [
+    6400,
+    6750
+   ],
+   "radius": 70
+  },
+  {
+   "type": "polyline",
+   "layer": "E-POWR",
+   "points": [
+    [
+     6365,
+     6750
+    ],
+    [
+     6400,
+     6785
+    ],
+    [
+     6435,
+     6750
+    ],
+    [
+     6400,
+     6715
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "circle",
+   "layer": "E-POWR",
+   "center": [
+    5750,
+    2700
+   ],
+   "radius": 70
+  },
+  {
+   "type": "polyline",
+   "layer": "E-POWR",
+   "points": [
+    [
+     5715,
+     2700
+    ],
+    [
+     5750,
+     2735
+    ],
+    [
+     5785,
+     2700
+    ],
+    [
+     5750,
+     2665
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "text",
+   "layer": "E-POWR",
+   "at": [
+    5750,
+    2850
+   ],
+   "height": 90,
+   "text": "M-E-05",
+   "align": "center",
+   "code": "M-E-05"
+  },
+  {
+   "type": "circle",
+   "layer": "E-POWR",
+   "center": [
+    1400,
+    3700
+   ],
+   "radius": 70
+  },
+  {
+   "type": "polyline",
+   "layer": "E-POWR",
+   "points": [
+    [
+     1365,
+     3700
+    ],
+    [
+     1400,
+     3735
+    ],
+    [
+     1435,
+     3700
+    ],
+    [
+     1400,
+     3665
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "text",
+   "layer": "E-POWR",
+   "at": [
+    1400,
+    3850
+   ],
+   "height": 90,
+   "text": "M-E-06",
+   "align": "center",
+   "code": "M-E-06"
+  },
+  {
+   "type": "circle",
+   "layer": "E-POWR",
+   "center": [
+    7450,
+    3300
+   ],
+   "radius": 70
+  },
+  {
+   "type": "polyline",
+   "layer": "E-POWR",
+   "points": [
+    [
+     7415,
+     3300
+    ],
+    [
+     7450,
+     3335
+    ],
+    [
+     7485,
+     3300
+    ],
+    [
+     7450,
+     3265
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "text",
+   "layer": "E-POWR",
+   "at": [
+    7450,
+    3450
+   ],
+   "height": 90,
+   "text": "M-E-07",
+   "align": "center",
+   "code": "M-E-07"
+  },
+  {
+   "type": "circle",
+   "layer": "M-HVAC",
+   "center": [
+    3600,
+    6750
+   ],
+   "radius": 70
+  },
+  {
+   "type": "polyline",
+   "layer": "M-HVAC",
+   "points": [
+    [
+     3565,
+     6750
+    ],
+    [
+     3600,
+     6785
+    ],
+    [
+     3635,
+     6750
+    ],
+    [
+     3600,
+     6715
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "text",
+   "layer": "M-HVAC",
+   "at": [
+    3600,
+    6900
+   ],
+   "height": 90,
+   "text": "M-H-01",
+   "align": "center",
+   "code": "M-H-01"
+  },
+  {
+   "type": "circle",
+   "layer": "P-PLMB",
+   "center": [
+    400,
+    6450
+   ],
+   "radius": 70
+  },
+  {
+   "type": "polyline",
+   "layer": "P-PLMB",
+   "points": [
+    [
+     365,
+     6450
+    ],
+    [
+     400,
+     6485
+    ],
+    [
+     435,
+     6450
+    ],
+    [
+     400,
+     6415
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "type": "text",
+   "layer": "P-PLMB",
+   "at": [
+    400,
+    6600
+   ],
+   "height": 90,
+   "text": "M-P-01",
+   "align": "center",
+   "code": "M-P-01"
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    1000,
+    600
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     936,
+     536
+    ],
+    [
+     1064,
+     664
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     936,
+     664
+    ],
+    [
+     1064,
+     536
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "layer": "E-LITE",
+   "at": [
+    1000,
+    750
+   ],
+   "height": 90,
+   "text": "L-01",
+   "align": "center",
+   "code": "L-01"
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    1000,
+    1800
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     936,
+     1736
+    ],
+    [
+     1064,
+     1864
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     936,
+     1864
+    ],
+    [
+     1064,
+     1736
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    2700,
+    1500
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     2636,
+     1436
+    ],
+    [
+     2764,
+     1564
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     2636,
+     1564
+    ],
+    [
+     2764,
+     1436
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "layer": "E-LITE",
+   "at": [
+    2700,
+    1650
+   ],
+   "height": 90,
+   "text": "L-02",
+   "align": "center",
+   "code": "L-02"
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    4600,
+    1500
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     4536,
+     1436
+    ],
+    [
+     4664,
+     1564
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     4536,
+     1564
+    ],
+    [
+     4664,
+     1436
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    2700,
+    2700
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     2636,
+     2636
+    ],
+    [
+     2764,
+     2764
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     2636,
+     2764
+    ],
+    [
+     2764,
+     2636
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    4600,
+    2700
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     4536,
+     2636
+    ],
+    [
+     4664,
+     2764
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     4536,
+     2764
+    ],
+    [
+     4664,
+     2636
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    2700,
+    4600
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     2636,
+     4536
+    ],
+    [
+     2764,
+     4664
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     2636,
+     4664
+    ],
+    [
+     2764,
+     4536
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    4600,
+    4600
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     4536,
+     4536
+    ],
+    [
+     4664,
+     4664
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     4536,
+     4664
+    ],
+    [
+     4664,
+     4536
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    2700,
+    6000
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     2636,
+     5936
+    ],
+    [
+     2764,
+     6064
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     2636,
+     6064
+    ],
+    [
+     2764,
+     5936
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    4600,
+    6000
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     4536,
+     5936
+    ],
+    [
+     4664,
+     6064
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     4536,
+     6064
+    ],
+    [
+     4664,
+     5936
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    6400,
+    4300
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     6336,
+     4236
+    ],
+    [
+     6464,
+     4364
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     6336,
+     4364
+    ],
+    [
+     6464,
+     4236
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "layer": "E-LITE",
+   "at": [
+    6400,
+    4450
+   ],
+   "height": 90,
+   "text": "L-04",
+   "align": "center",
+   "code": "L-04"
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    8500,
+    4300
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     8436,
+     4236
+    ],
+    [
+     8564,
+     4364
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     8436,
+     4364
+    ],
+    [
+     8564,
+     4236
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    6400,
+    6300
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     6336,
+     6236
+    ],
+    [
+     6464,
+     6364
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     6336,
+     6364
+    ],
+    [
+     6464,
+     6236
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    8500,
+    6300
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     8436,
+     6236
+    ],
+    [
+     8564,
+     6364
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     8436,
+     6364
+    ],
+    [
+     8564,
+     6236
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    6500,
+    900
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     6436,
+     836
+    ],
+    [
+     6564,
+     964
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     6436,
+     964
+    ],
+    [
+     6564,
+     836
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "layer": "E-LITE",
+   "at": [
+    6500,
+    1050
+   ],
+   "height": 90,
+   "text": "L-05",
+   "align": "center",
+   "code": "L-05"
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    8100,
+    900
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     8036,
+     836
+    ],
+    [
+     8164,
+     964
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     8036,
+     964
+    ],
+    [
+     8164,
+     836
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    6500,
+    2000
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     6436,
+     1936
+    ],
+    [
+     6564,
+     2064
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     6436,
+     2064
+    ],
+    [
+     6564,
+     1936
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    8100,
+    2000
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     8036,
+     1936
+    ],
+    [
+     8164,
+     2064
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     8036,
+     2064
+    ],
+    [
+     8164,
+     1936
+    ]
+   ]
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    850,
+    4600
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     786,
+     4536
+    ],
+    [
+     914,
+     4664
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     786,
+     4664
+    ],
+    [
+     914,
+     4536
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "layer": "E-LITE",
+   "at": [
+    850,
+    4750
+   ],
+   "height": 90,
+   "text": "L-06",
+   "align": "center",
+   "code": "L-06"
+  },
+  {
+   "type": "circle",
+   "layer": "E-LITE",
+   "center": [
+    850,
+    6300
+   ],
+   "radius": 90
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     786,
+     6236
+    ],
+    [
+     914,
+     6364
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "layer": "E-LITE",
+   "points": [
+    [
+     786,
+     6364
+    ],
+    [
+     914,
+     6236
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "layer": "A-ANNO-TTLB",
+   "at": [
+    4525.0,
+    -900
+   ],
+   "height": 250,
+   "text": "D-A-103  平面配置圖  1/50",
+   "align": "center"
+  },
+  {
+   "type": "text",
+   "layer": "A-ANNO-TTLB",
+   "at": [
+    4525.0,
+    -1250
+   ],
+   "height": 140,
+   "text": "由統一模型自動產生（cad_export.py）。示意，非施工圖。",
+   "align": "center"
+  }
+ ]
+}

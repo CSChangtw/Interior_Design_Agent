@@ -12,6 +12,7 @@
 │   ├── existing.csv             # 保留/拆除構件
 │   └── photos/
 ├── 03_layout/layout.md          # 平面方案與取捨紀錄
+├── 03_layout/plan.json          # 平面幾何（牆、門窗、空間外框、家具與點位座標，mm）
 │   └── rooms.csv                # ★ 空間主檔（room_id 唯一來源）
 ├── 04_concept/concept.md
 │   └── palette.csv              # 色彩/材料方向
@@ -22,6 +23,7 @@
 ├── 08_joinery/joinery.csv       # 定制櫃體/木作表
 ├── 09_mep/mep_points.csv        # 機電點位
 ├── 10_drawings/register.csv     # 圖紙目錄
+├── 10_drawings/cad/             # cad_export.py 輸出：DXF、SVG、AutoCAD MCP 規格檔
 ├── 11_ffe/ffe.csv               # 家具軟裝表
 ├── 12_cost/unit_prices.csv      # 單價庫
 │   └── boq_vX.csv               # 工程量清單（由 scripts/cost_calc.py 產生）
@@ -74,12 +76,12 @@
 |---|---|
 | brief | 全部 |
 | survey | layout, mep, cost |
-| layout / rooms.csv | concept, visualization, finishes, lighting, joinery, mep, drawings, ffe, cost |
+| layout / rooms.csv / plan.json | concept, visualization, finishes, lighting, joinery, mep, drawings, ffe, cost |
 | concept | visualization, finishes, lighting, ffe |
 | finishes | visualization, drawings, cost |
 | lighting | mep, drawings, cost |
 | joinery | mep, drawings, cost |
 | mep | drawings, cost |
-| ffe | visualization, cost |
+| ffe | visualization, drawings, cost |
 | drawings / cost | review |
 | review | delivery |

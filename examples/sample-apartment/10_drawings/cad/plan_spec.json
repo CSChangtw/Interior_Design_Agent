@@ -1,0 +1,258 @@
+{
+  "sheet": {
+    "intent": "D-A-103 平面配置圖",
+    "sheet_size": "A3",
+    "scale": 50
+  },
+  "lang": "en",
+  "walls": [
+    {
+      "id": "EXT",
+      "axis": [
+        [
+          0,
+          0
+        ],
+        [
+          9050,
+          0
+        ],
+        [
+          9050,
+          7000
+        ],
+        [
+          0,
+          7000
+        ]
+      ],
+      "thickness": 200.0,
+      "closed": true,
+      "material": "concrete"
+    },
+    {
+      "id": "P1",
+      "axis": [
+        [
+          1750,
+          0
+        ],
+        [
+          1750,
+          2150
+        ],
+        [
+          0,
+          2150
+        ]
+      ],
+      "thickness": 100.0,
+      "closed": false,
+      "material": "brick"
+    },
+    {
+      "id": "P3",
+      "axis": [
+        [
+          0,
+          3850
+        ],
+        [
+          1650,
+          3850
+        ],
+        [
+          1650,
+          7000
+        ]
+      ],
+      "thickness": 100.0,
+      "closed": false,
+      "material": "brick"
+    },
+    {
+      "id": "P5",
+      "axis": [
+        [
+          5600,
+          0
+        ],
+        [
+          5600,
+          7000
+        ]
+      ],
+      "thickness": 100.0,
+      "closed": false,
+      "material": "brick"
+    },
+    {
+      "id": "P6",
+      "axis": [
+        [
+          5600,
+          2850
+        ],
+        [
+          9050,
+          2850
+        ]
+      ],
+      "thickness": 100.0,
+      "closed": false,
+      "material": "brick"
+    }
+  ],
+  "openings": [
+    {
+      "id": "D1",
+      "wall": "EXT",
+      "kind": "door",
+      "offset": 700.0,
+      "width": 900.0,
+      "tag": "D1"
+    },
+    {
+      "id": "D2",
+      "wall": "P1",
+      "kind": "door",
+      "offset": 600.0,
+      "width": 900.0,
+      "tag": "D2"
+    },
+    {
+      "id": "D3",
+      "wall": "P3",
+      "kind": "door",
+      "offset": 500.0,
+      "width": 800.0,
+      "tag": "D3"
+    },
+    {
+      "id": "D4",
+      "wall": "P5",
+      "kind": "door",
+      "offset": 3700.0,
+      "width": 900.0,
+      "tag": "D4"
+    },
+    {
+      "id": "D5",
+      "wall": "P5",
+      "kind": "door",
+      "offset": 1700.0,
+      "width": 900.0,
+      "tag": "D5"
+    },
+    {
+      "id": "W1",
+      "wall": "EXT",
+      "kind": "window",
+      "offset": 20400.0,
+      "width": 2200.0,
+      "tag": "W1",
+      "sill": 900.0,
+      "height": 1500.0
+    },
+    {
+      "id": "W2",
+      "wall": "EXT",
+      "kind": "window",
+      "offset": 25700.0,
+      "width": 600.0,
+      "tag": "W2",
+      "sill": 1500.0,
+      "height": 600.0
+    },
+    {
+      "id": "W3",
+      "wall": "EXT",
+      "kind": "window",
+      "offset": 13150.0,
+      "width": 1800.0,
+      "tag": "W3",
+      "sill": 900.0,
+      "height": 1500.0
+    },
+    {
+      "id": "W4",
+      "wall": "EXT",
+      "kind": "window",
+      "offset": 6700.0,
+      "width": 1500.0,
+      "tag": "W4",
+      "sill": 900.0,
+      "height": 1500.0
+    }
+  ],
+  "rooms": [
+    {
+      "id": "R01",
+      "name": "R01",
+      "number": "01",
+      "at": [
+        1100,
+        1200
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "R02",
+      "number": "02",
+      "at": [
+        3675,
+        4350
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "R03",
+      "number": "03",
+      "at": [
+        7300,
+        4350
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "R04",
+      "number": "04",
+      "at": [
+        7300,
+        1450
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "R05",
+      "number": "05",
+      "at": [
+        850,
+        5450
+      ]
+    }
+  ],
+  "schedules": [
+    {
+      "kind": "doors",
+      "at": [
+        11550,
+        7000
+      ]
+    },
+    {
+      "kind": "windows",
+      "at": [
+        11550,
+        3800
+      ]
+    },
+    {
+      "kind": "rooms",
+      "at": [
+        11550,
+        600
+      ]
+    }
+  ]
+}

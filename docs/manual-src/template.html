@@ -284,7 +284,7 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
   <h2 id="home" class="vh">首頁</h2>
   <div class="logo" role="img" aria-label="Interior Design Agent 標誌"></div>
   <div>
-    <div class="eyebrow"><b>AI土建工程應用•操作手冊</b><span>手冊編號 IDA-OM-2026-01</span><span>版次 1.1</span><span>2026 年 12 月</span></div>
+    <div class="eyebrow"><b>AI土建工程應用•操作手冊</b><span>手冊編號 IDA-OM-2026-01</span><span>版次 1.2</span><span>2026 年 12 月</span></div>
     <h1>室內設計 Agent<br>使用說明書</h1>
     <div class="rule"></div>
     <p class="subt">interior-design-agent 外掛：十五項技能的架構、安裝與操作</p>
@@ -476,7 +476,10 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 <p>沒有單價的項目不計入金額，並在報告末尾列出。報告也會列出估算單價占小計的比例；<b class="k">比例偏高時，總價只能當作粗估</b>。</p>
 <h3 id="s7-3"><span class="n">7.3</span>一致性檢查</h3>
 <pre>python3 scripts/check_project.py ./我的專案</pre>
-<p>檢查項目：編碼唯一、room_id 存在、每個空間有地／牆／頂／踢腳、每個空間有燈具且燈具有迴路、需要電的櫃體有機電點位、照明迴路有開關、櫃高不超過天花、圖紙引用的編碼存在、所有項目都有單價，以及是否有待重做的階段。有阻擋級問題時回傳 1，可接到自動化流程。</p>
+<p>檢查項目：編碼唯一、room_id 存在、每個空間有地／牆／頂／踢腳、每個空間有燈具且燈具有迴路、需要電的櫃體有機電點位、照明迴路有開關、櫃高不超過天花、圖紙引用的編碼存在、所有項目都有單價，以及是否有待重做的階段。有 <code>03_layout/plan.json</code> 時另外檢查平面幾何：空間面積與 rooms.csv 差超過 5%、家具或櫃體超出所屬空間、燈具顆數與燈具表不符、開口所在的牆不存在。有阻擋級問題時回傳 1，可接到自動化流程。</p>
+<h3 id="s7-4"><span class="n">7.4</span>CAD 匯出</h3>
+<pre>python3 scripts/cad_export.py ./我的專案 --sheet D-A-103 --title 平面配置圖</pre>
+<p>由 <code>plan.json</code> 與各表產生 DXF、SVG 預覽，以及給 AutoCAD MCP 用的規格檔，輸出到 <code>10_drawings/cad/</code>。詳見<a href="#sC">附錄 C</a>。</p>
 
 <h2 id="s8"><span class="n">8</span>變更管理</h2>
 <p>修改上游資料後，受影響的下游階段要重做。總控會列出受影響的階段，經你同意後標為 <code>stale</code>，再依序重跑。下方可以查詢改動某一階段後，有哪些階段受影響（已包含連帶影響）。</p>
@@ -531,11 +534,11 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 <div class="tblw"><table>
 <thead><tr><th>平台</th><th>安裝</th><th>可用功能</th></tr></thead>
 <tbody>
-<tr><td class="nw">Claude Code</td><td><code>/plugin marketplace add CSChangtw/Interior_Design_Agent</code><br><code>/plugin install interior-design-agent@cschangtw-aec</code></td><td>15 個技能、腳本</td></tr>
-<tr><td class="nw">Codex（OpenAI）</td><td><code>codex plugin marketplace add CSChangtw/Interior_Design_Agent</code><br><code>codex plugin add interior-design-agent@cschangtw-aec</code></td><td>15 個技能、腳本</td></tr>
-<tr><td class="nw">Gemini CLI</td><td><code>gemini extensions install https://github.com/CSChangtw/Interior_Design_Agent</code></td><td>15 個技能、腳本、快捷指令</td></tr>
+<tr><td class="nw">Claude Code</td><td><code>/plugin marketplace add CSChangtw/Interior_Design_Agent</code><br><code>/plugin install interior-design-agent@cschangtw-aec</code></td><td>15 個技能、腳本、AutoCAD MCP</td></tr>
+<tr><td class="nw">Codex（OpenAI）</td><td><code>codex plugin marketplace add CSChangtw/Interior_Design_Agent</code><br><code>codex plugin add interior-design-agent@cschangtw-aec</code></td><td>15 個技能、腳本、AutoCAD MCP</td></tr>
+<tr><td class="nw">Gemini CLI</td><td><code>gemini extensions install https://github.com/CSChangtw/Interior_Design_Agent</code></td><td>15 個技能、腳本、快捷指令、AutoCAD MCP</td></tr>
 <tr><td class="nw">ChatGPT 技能</td><td>上傳 <code>dist/agent-skill/interior-design-agent.zip</code></td><td>單一技能包：15 段規則與腳本</td></tr>
-<tr><td class="nw">ChatGPT 自訂 GPT</td><td>依 <code>dist/custom-gpt/SETUP.md</code> 建立</td><td>指示與 7 個知識檔；以程式碼解譯器執行腳本</td></tr>
+<tr><td class="nw">ChatGPT 自訂 GPT</td><td>依 <code>dist/custom-gpt/SETUP.md</code> 建立</td><td>指示與 9 個知識檔；以程式碼解譯器執行腳本</td></tr>
 <tr><td class="nw">Gemini Gem</td><td>依 <code>dist/gemini-gem/SETUP.md</code> 建立</td><td>指示與 4 個知識檔；無法執行程式時逐項列式計算</td></tr>
 </tbody></table></div>
 <p>安裝包下載：<a href="https://github.com/CSChangtw/Interior_Design_Agent/tree/main/dist" target="_blank" rel="noopener">https://github.com/CSChangtw/Interior_Design_Agent/tree/main/dist</a></p>
@@ -544,13 +547,13 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 <p>有兩種用法，擇一即可。</p>
 <ul>
 <li><b class="t">技能（Skills）</b>：在 ChatGPT 的技能設定中上傳 <code>interior-design-agent.zip</code>。技能包把 15 段規則放在 <code>references/</code>，ChatGPT 依對話內容讀取需要的段落。</li>
-<li><b class="t">自訂 GPT</b>：建立 GPT 時，在「指示」欄貼上 <code>instructions.md</code>，在「知識」上傳 <code>knowledge/</code> 的 7 個檔案，並<b class="k">勾選「程式碼解譯器與資料分析」</b>，否則無法執行預算與檢查腳本。</li>
+<li><b class="t">自訂 GPT</b>：建立 GPT 時，在「指示」欄貼上 <code>instructions.md</code>，在「知識」上傳 <code>knowledge/</code> 的 9 個檔案，並<b class="k">勾選「程式碼解譯器與資料分析」</b>，否則無法執行預算與檢查腳本。</li>
 </ul>
 <div class="note"><b class="k">注意</b>ChatGPT 不會永久保存對話中的檔案。每完成一個段落，GPT 會把專案資料夾壓成 zip 供下載；<b class="k">請保存這個 zip</b>，下次在新對話上傳即可接續。</div>
 
 <h3 id="sB-2"><span class="n">B.2</span>Gemini</h3>
 <ul>
-<li><b class="t">Gemini CLI 擴充套件</b>：功能與 Claude Code 版相同，另有快捷指令 <code>/idesign:start</code>、<code>/idesign:status</code>、<code>/idesign:check</code>、<code>/idesign:cost</code>。更新用 <code>gemini extensions update interior-design-agent</code>。</li>
+<li><b class="t">Gemini CLI 擴充套件</b>：功能與 Claude Code 版相同，另有快捷指令 <code>/idesign:start</code>、<code>/idesign:status</code>、<code>/idesign:check</code>、<code>/idesign:cost</code>、<code>/idesign:cad</code>。更新用 <code>gemini extensions update interior-design-agent</code>。</li>
 <li><b class="t">Gem</b>（網頁版與 App）：在 Gem 管理員新增 Gem，「指示」貼上 <code>instructions.md</code>，「知識」上傳 4 個 .txt 檔。</li>
 </ul>
 <div class="note"><b class="k">注意</b>Gem 不一定能執行程式。不能執行時，Gem 會依 <code>cost_calc.py</code> 的規則逐項列式並註明為手算，<b class="k">正式報價前請在可執行腳本的環境（Claude Code、Codex、Gemini CLI 或自訂 GPT）重算一次</b>。專案資料以 CSV 輸出，請存到 Google 試算表或本機。</div>
@@ -564,9 +567,83 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 <tr><td>專案資料夾</td><td>本機資料夾，自動保存</td><td>對話中建立，需下載 zip 保存</td><td>以 CSV 輸出，需自行保存</td></tr>
 <tr><td>預算與一致性檢查</td><td>執行腳本</td><td>以程式碼解譯器執行腳本</td><td>可執行時執行，否則逐項列式</td></tr>
 <tr><td>快捷指令</td><td>Gemini CLI 有 <code>/idesign:*</code></td><td>對話開場</td><td>—</td></tr>
+<tr><td>CAD</td><td>AutoCAD MCP 直接繪製，或輸出 DXF</td><td>輸出 DXF 供下載</td><td>—</td></tr>
 </tbody></table></div>
 
-<footer><span>AI土建工程應用•操作手冊　IDA-OM-2026-01</span><span>室內設計 Agent 使用說明書　版次 1.1　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
+<h2 id="sC"><span class="n">附錄 C</span>AutoCAD 連接</h2>
+<p>圖紙技能可以把平面配置直接畫進 AutoCAD。連接方式是 <b class="t">MCP</b>（Model Context Protocol，讓 AI 呼叫外部程式的標準介面），使用社群開發的 <b class="t">AutoCAD MCP Pro</b>（PyPI 套件 <code>autocad-mcp-pro</code>，MIT 授權，外掛固定使用 1.8.1 版）。Autodesk 官方的 MCP 伺服器目前只開放給 Autodesk 自家助理使用，因此沒有採用。</p>
+<p>原始碼：<a href="https://github.com/U-C4N/Autocad-MCP" target="_blank" rel="noopener">https://github.com/U-C4N/Autocad-MCP</a></p>
+
+<h3 id="sC-1"><span class="n">C.1</span>需求與安裝</h3>
+<ul>
+<li><b class="t">uv</b>：用來下載與啟動 MCP 伺服器。安裝方式見 <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">https://docs.astral.sh/uv/</a>。</li>
+<li><b class="t">AutoCAD</b>（Windows，完整版）：伺服器以 COM 介面操作開著的 AutoCAD。<b class="k">AutoCAD LT 沒有 COM 介面，無法直接操作</b>，請改用 DXF。</li>
+<li>沒有 AutoCAD 時，伺服器自動改用內建引擎產生 DXF，任何作業系統都能用。</li>
+</ul>
+<p>Claude Code、Codex、Gemini CLI 版的外掛已內含伺服器設定（<code>.mcp.json</code>、<code>gemini-extension.json</code>），安裝外掛並裝好 uv 後即可使用。在 Claude Code 或 Gemini CLI 輸入 <code>/mcp</code>，應看到名為 <code>autocad</code> 的伺服器。ChatGPT 與 Gem 不能連到本機程式，只能產生 DXF。</p>
+<p class="tcap"><b>表 12</b>各平台的 CAD 功能</p>
+<div class="tblw"><table>
+<thead><tr><th>平台</th><th>直接操作 AutoCAD</th><th>產生 DXF</th></tr></thead>
+<tbody>
+<tr><td class="nw">Claude Code／Codex／Gemini CLI</td><td>可（Windows＋AutoCAD）</td><td>可</td></tr>
+<tr><td class="nw">ChatGPT 技能／自訂 GPT</td><td>不可</td><td>可（程式碼解譯器執行 <code>cad_export.py</code>，下載 DXF）</td></tr>
+<tr><td class="nw">Gemini Gem</td><td>不可</td><td>不可</td></tr>
+</tbody></table></div>
+
+<h3 id="sC-2"><span class="n">C.2</span>資料流程</h3>
+<p>平面座標只有一個來源：平面技能建立的 <code>03_layout/plan.json</code>。它只記位置（牆中心線、門窗、空間外框、家具與點位座標，單位 mm），名稱與尺寸仍由各表的編碼帶入。所以在 CAD 裡看到衣櫃放不下，要回到 <code>joinery.csv</code> 或 <code>plan.json</code> 修改，再重新匯出，<b class="k">不在 CAD 裡單獨改</b>。</p>
+<ol>
+<li><code>check_project.py</code>：檢查 plan.json 與各表是否一致。</li>
+<li><code>cad_export.py</code>：產生表 13 的四個檔案。</li>
+<li>有 AutoCAD MCP 時，由圖紙技能依 C.3 的方式在 AutoCAD 繪製、存成 DWG、出 PDF；沒有時把 DXF 交給使用者。</li>
+<li>更新 <code>register.csv</code> 的圖號、引用編碼與版次。</li>
+</ol>
+<p class="tcap"><b>表 13</b>cad_export.py 的輸出（<code>10_drawings/cad/</code>）</p>
+<div class="tblw"><table>
+<thead><tr><th>檔案</th><th>內容</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><code>D-A-103.dxf</code></td><td>DXF R12，14 個圖層，中文以 Unicode 寫入</td><td>AutoCAD、LT 及其他 CAD 直接開啟</td></tr>
+<tr><td><code>D-A-103.svg</code></td><td>同一份幾何的預覽</td><td>在瀏覽器或對話中確認</td></tr>
+<tr><td><code>plan_spec.json</code></td><td>牆、門窗、空間、門窗表</td><td>MCP 的 <code>arch_plan_from_spec</code></td></tr>
+<tr><td><code>overlay.json</code></td><td>家具、櫃體、點位、中文標籤與圖層表</td><td>MCP 逐圖層補畫</td></tr>
+</tbody></table></div>
+<figure>
+  <img src="{{img:f8}}" width="1600" height="1312" alt="示範案的平面配置圖：牆、門窗、五個空間、櫃體、家具、燈具與插座點位" loading="lazy">
+  <figcaption><b>圖 8</b>示範案由 cad_export.py 產生的平面配置圖（SVG 預覽；DXF 內容相同）</figcaption>
+</figure>
+
+<h3 id="sC-3"><span class="n">C.3</span>三種用法</h3>
+<ul>
+<li><b class="t">方式 A：開啟 DXF</b>。MCP 開啟匯出的 DXF，確認圖元與圖層後另存 DWG。最快，牆角為簡化畫法。</li>
+<li><b class="t">方式 B：在 AutoCAD 重畫</b>。新圖上用 <code>arch_plan_from_spec</code> 依 <code>plan_spec.json</code> 畫牆、門窗與門窗表，再依 <code>overlay.json</code> 補家具、櫃體與點位，加外圍尺寸鏈，最後以 <code>drawing_critique</code> 檢查。牆角收邊與尺寸較完整。工具量出的房間面積會與 rooms.csv 比對，差超過 5% 時回報。</li>
+<li><b class="t">方式 C：讀現況圖</b>。現況技能開啟業主 DWG 的副本，讀出圖層、房間與面積作為初稿，標明「待現場丈量確認」。</li>
+</ul>
+<p>對話中直接說「把平面配置畫到 AutoCAD」或「出 D-A-103 的 DXF」即可；Gemini CLI 可用 <code>/idesign:cad</code>。</p>
+
+<h3 id="sC-4"><span class="n">C.4</span>圖層</h3>
+<p class="tcap"><b>表 14</b>圖層與資料來源</p>
+<div class="tblw"><table>
+<thead><tr><th>圖層</th><th>內容</th><th>來源</th></tr></thead>
+<tbody>
+<tr><td><code>A-WALL</code>／<code>A-WALL-NEW</code>／<code>A-WALL-DEMO</code></td><td>既有牆、新作牆、拆除牆</td><td>plan.json walls</td></tr>
+<tr><td><code>A-DOOR</code>、<code>A-GLAZ</code></td><td>門與開門迴轉、窗</td><td>plan.json openings</td></tr>
+<tr><td><code>A-AREA-IDEN</code></td><td>空間編號、名稱、面積、天花高</td><td>rooms.csv</td></tr>
+<tr><td><code>I-CASE</code>、<code>I-FURN</code></td><td>櫃體、家具</td><td>joinery.csv、ffe.csv</td></tr>
+<tr><td><code>E-LITE</code></td><td>燈具</td><td>lighting.csv</td></tr>
+<tr><td><code>E-POWR</code>、<code>E-COMM</code>、<code>M-HVAC</code>、<code>P-PLMB</code></td><td>插座開關、弱電、空調、給排水點位</td><td>mep_points.csv</td></tr>
+<tr><td><code>A-ANNO-TTLB</code></td><td>圖名、門窗編號</td><td>register.csv</td></tr>
+</tbody></table></div>
+<p>同一份圖凍結不同圖層，就得到平面配置圖（D-A-103）、燈具迴路圖（D-A-106）、插座點位圖（D-A-107）。</p>
+
+<h3 id="sC-5"><span class="n">C.5</span>注意事項</h3>
+<ul>
+<li><b class="k">只在新圖或副本上工作</b>，業主提供的原始 DWG 只讀不改。開始前先確認 AutoCAD 目前開的是哪一份圖。</li>
+<li>匯出的圖是<b class="k">示意圖，不是施工圖</b>；正式出圖仍需繪圖人員補齊尺寸、標註與圖框並檢核。</li>
+<li>DXF 的中文字型設為微軟正黑體（<code>msjh.ttc</code>）。電腦沒有這個字型時，在 AutoCAD 的文字型式中換成其他中文字型。</li>
+<li>AutoCAD MCP Pro 是第三方套件，外掛固定使用 1.8.1 版，不會自動升級。不想啟用時，在 Claude Code 的 <code>/mcp</code> 停用 <code>autocad</code>；其他功能不受影響。</li>
+</ul>
+
+<footer><span>AI土建工程應用•操作手冊　IDA-OM-2026-01</span><span>室內設計 Agent 使用說明書　版次 1.2　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
 </main>
 </div>
 
@@ -586,14 +663,14 @@ const S=[
  ['orchestrator','總控','組織階段、版本、輸入和交接','project.json、進度看板','從頭規劃一個案子；現在做到哪；改了平面要更新哪些','一次只推進一道閘門'],
  ['brief','需求','使用需求、功能優先級、預算範圍、任務書','brief.md','整理裝修需求；寫設計任務書','任務書經業主確認；預算範圍與必要空間已定'],
  ['survey','現況','原始圖紙、測量、照片、保留構件','survey.md、existing.csv','這面牆能不能拆；梁下高度多少','有可用尺寸；保留構件清單完成'],
- ['layout','平面','分區、家具、收納、動線，記錄取捨','layout.md、rooms.csv','給我兩個平面方案比較；收納夠不夠','空間主檔完成；方案選定並記錄取捨'],
+ ['layout','平面','分區、家具、收納、動線，記錄取捨','layout.md、rooms.csv、plan.json','給我兩個平面方案比較；收納夠不夠','空間主檔完成；方案選定並記錄取捨'],
  ['concept','概念','空間概念、色彩和材料方向','concept.md、palette.csv','這個家要什麼感覺；定色彩計畫','色彩與材料方向經確認'],
  ['visualization','表現','依已定的幾何、材料、家具做空間表現','prompts.md、renders/','出客廳效果圖；寫生圖提示詞','畫面元素都能對應到編碼（可選階段）'],
  ['finishes','材料','牆地頂材料、鋪裝、踢腳、交接收口','finishes.csv','客廳地板用什麼；木地板和磁磚怎麼收邊','每個空間的地、牆、頂、踢腳都有編碼'],
  ['lighting','照明','燈位、燈具、控制分組、活動場景','lighting.csv','客廳燈怎麼配；要一個觀影模式','每個空間至少一條迴路；情境已定'],
  ['joinery','定制','櫃體、木作、五金、電源與檢修','joinery.csv','衣櫃加寬到 3 米；電視櫃要插座','每件櫃體的尺寸、五金、電源、檢修已定'],
  ['mep','機電','空調、新風、給排水、電氣與安裝空間','mep_points.csv','冷氣要多大；廚房要哪些專用迴路','燈具與櫃體需要的點位都有對應'],
- ['drawings','圖紙','從統一模型出平面、立剖、節點和圖集','register.csv、圖檔','出一套施工圖；畫衣櫃立面','圖紙目錄完整，編碼與表一致'],
+ ['drawings','圖紙','從統一模型出平面、立剖、節點和圖集','register.csv、DXF／DWG','出一套施工圖；把平面畫到 AutoCAD','圖紙目錄完整，編碼與表一致'],
  ['ffe','軟裝','家具、燈飾、窗簾、地毯、飾品規格與採購','ffe.csv','挑一張三人沙發；窗簾要多寬','家具尺寸與平面一致；搬運路徑可行'],
  ['cost','預算','工程量、損耗、金額與變更費用','boq_vX.csv、cost_vX.md','算總預算；這次變更要追加多少','BOQ 涵蓋所有編碼；總價在預算內或已說明'],
  ['review','校審','核對空間、圖紙、清單、預算','review_vX.md','送審前檢查；對圖對表','沒有阻擋級問題'],
@@ -602,7 +679,7 @@ const S=[
 const DEP={brief:['survey','layout','concept','visualization','finishes','lighting','joinery','mep','drawings','ffe','cost','review','delivery'],
  survey:['layout','mep','cost'],layout:['concept','visualization','finishes','lighting','joinery','mep','drawings','ffe','cost'],
  concept:['visualization','finishes','lighting','ffe'],finishes:['visualization','drawings','cost'],lighting:['mep','drawings','cost'],
- joinery:['mep','drawings','cost'],mep:['drawings','cost'],ffe:['visualization','cost'],drawings:['review'],cost:['review'],review:['delivery']};
+ joinery:['mep','drawings','cost'],mep:['drawings','cost'],ffe:['visualization','drawings','cost'],drawings:['review'],cost:['review'],review:['delivery']};
 const FAQ=[
  ['一定要從總控開始嗎？','不一定。完整專案建議從總控開始，由它管理階段與交接。只改一個衣櫃或一組燈時，直接描述需求即可，對應技能會處理，並通知受影響的下游技能。'],
  ['沒有原始平面圖可以用嗎？','可以。手繪尺寸、丈量數據或現場照片都能用。看不清楚的尺寸會標示「待現場確認」，不會推測。'],

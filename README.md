@@ -59,10 +59,10 @@ brief ─► survey ─► layout ─► concept ─► visualization（可選�
 | 平台 | 安裝方式 | 說明 |
 |---|---|---|
 | **Claude Code** | `/plugin marketplace add CSChangtw/Interior_Design_Agent`<br>`/plugin install interior-design-agent@cschangtw-aec` | 15 個技能＋腳本 |
-| **Codex**（OpenAI） | `codex plugin marketplace add CSChangtw/Interior_Design_Agent`<br>`codex plugin add interior-design-agent@cschangtw-aec` | 15 個技能＋腳本 |
-| **Gemini CLI** | `gemini extensions install https://github.com/CSChangtw/Interior_Design_Agent` | 15 個技能＋腳本＋快捷指令 `/idesign:*` |
+| **Codex**（OpenAI） | `codex plugin marketplace add CSChangtw/Interior_Design_Agent`<br>`codex plugin add interior-design-agent@cschangtw-aec` | 15 個技能＋腳本＋AutoCAD MCP |
+| **Gemini CLI** | `gemini extensions install https://github.com/CSChangtw/Interior_Design_Agent` | 15 個技能＋腳本＋快捷指令 `/idesign:*`＋AutoCAD MCP |
 | **ChatGPT 技能** | 上傳 `dist/agent-skill/interior-design-agent.zip` | 單一技能包，含 15 段規則與腳本 |
-| **ChatGPT 自訂 GPT** | 依 `dist/custom-gpt/SETUP.md` 建立 | 指示＋7 個知識檔，用 Code Interpreter 執行腳本 |
+| **ChatGPT 自訂 GPT** | 依 `dist/custom-gpt/SETUP.md` 建立 | 指示＋9 個知識檔，用 Code Interpreter 執行腳本 |
 | **Gemini Gem** | 依 `dist/gemini-gem/SETUP.md` 建立 | 指示＋4 個知識檔 |
 | **Claude.ai 技能** | 上傳 `dist/agent-skill/interior-design-agent.zip` | 同 ChatGPT 技能包 |
 
@@ -73,11 +73,30 @@ brief ─► survey ─► layout ─► concept ─► visualization（可選�
 python3 platforms/build_packages.py
 ```
 
+## AutoCAD 連接（MCP）
+
+圖紙技能可以把平面配置直接畫進 AutoCAD，使用社群開發的 [AutoCAD MCP Pro](https://github.com/U-C4N/Autocad-MCP)（MIT 授權，固定 1.8.1 版）。Claude Code、Codex、Gemini CLI 版已內含設定（`.mcp.json`、`gemini-extension.json`），伺服器名稱 `autocad`。
+
+- 需要 [uv](https://docs.astral.sh/uv/)。Windows 上開著 AutoCAD（完整版）時直接操作 AutoCAD；沒有 AutoCAD 時改產生 DXF。AutoCAD LT 沒有 COM 介面，請用 DXF。
+- 平面座標的來源是 `03_layout/plan.json`（牆、門窗、空間外框、家具與點位，單位 mm），名稱與尺寸仍取自各 CSV。
+- 不用 MCP 也能出圖：
+
+```bash
+python3 scripts/cad_export.py examples/sample-apartment
+# → 10_drawings/cad/D-A-103.dxf、.svg、plan_spec.json、overlay.json
+```
+
+- 匯出的是示意圖，不是施工圖；只在新圖或副本上工作，業主原始 DWG 只讀不改。
+- 不想啟用時，在 Claude Code 的 `/mcp` 停用 `autocad`。
+
+詳見說明書附錄 C。
+
 ## 使用範例
 
 - 「我要裝修一間 28 坪的兩房，幫我從頭規劃」→ 總控：依序 brief → survey → …
 - 「主臥衣櫃加寬到 3 米，裡面要充電插座」→ 直接用 interior-joinery，接著由 mep 補點位、cost 算追加減
 - 「送審前幫我檢查一次」→ interior-review
+- 「把平面配置畫到 AutoCAD」→ interior-drawings：檢查 plan.json → 匯出 → 經 MCP 在 AutoCAD 繪製
 
 ## 示範專案 `examples/sample-apartment`
 
@@ -101,7 +120,7 @@ cd docs/manual && python3 -m http.server 8080   # 瀏覽器開 http://localhost:
 ```bash
 python3 docs/manual-src/build.py   # 圖片以 base64 內嵌，輸出 docs/manual/index.html
 ```
-發布新版時，請把 `docs/manual/sw.js` 裡的快取名稱（ida-manual-v5）加一號。
+發布新版時，請把 `docs/manual/sw.js` 裡的快取名稱（ida-manual-v6）加一號。
 
 ## 授權
 

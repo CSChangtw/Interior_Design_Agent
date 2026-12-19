@@ -18,7 +18,7 @@ ORDER = ["orchestrator", "brief", "survey", "layout", "concept", "visualization"
 ZH = dict(orchestrator="總控", brief="需求", survey="現況", layout="平面", concept="概念",
           visualization="表現", finishes="材料", lighting="照明", joinery="定制", mep="機電",
           drawings="圖紙", ffe="軟裝", cost="預算", review="校審", delivery="交付")
-SCRIPTS = ["common.py", "init_project.py", "cost_calc.py", "check_project.py"]
+SCRIPTS = ["common.py", "plan_geom.py", "init_project.py", "cost_calc.py", "check_project.py", "cad_export.py"]
 PATH_NOTE = re.compile(r"\n> 路徑：`\$\{CLAUDE_PLUGIN_ROOT\}`[^\n]*\n")
 
 
@@ -98,6 +98,7 @@ description: 室內設計 Agent。住宅室內設計從需求、現況、平面�
 - 建立專案：`python3 scripts/init_project.py <資料夾> --name "<案名>"`
 - 計算預算：`python3 scripts/cost_calc.py <資料夾> --version v1`；變更追加減加 `--compare v1`
 - 一致性檢查：`python3 scripts/check_project.py <資料夾>`（有「阻擋」級問題時回傳 1）
+- CAD 匯出：`python3 scripts/cad_export.py <資料夾>`（由 `03_layout/plan.json` 產生 DXF、SVG 與 AutoCAD MCP 規格檔，見 `references/drawings.md`）
 
 路徑以本技能資料夾為基準。若環境不能執行程式，依 `references/cost.md` 的公式逐項列式計算，並註明為手算。
 
@@ -171,7 +172,7 @@ def build_gem():
     write(os.path.join(kn, "01-interior-skills-handbook.txt"),
           handbook("scripts/", "02-project-model.txt", "室內設計 Agent 技能手冊（Gemini 版）"))
     shutil.copy(os.path.join(ROOT, "shared", "PROJECT_MODEL.md"), os.path.join(kn, "02-project-model.txt"))
-    scripts = ["# 室內設計 Agent 腳本原始碼\n\n可執行 Python 時，將下列四個檔案存成同一資料夾中的同名檔案後執行；不能執行時，依程式邏輯逐項列式計算。\n"]
+    scripts = ["# 室內設計 Agent 腳本原始碼\n\n可執行 Python 時，將下列檔案存成同一資料夾中的同名檔案後執行；不能執行時，依程式邏輯逐項列式計算。\n"]
     for s in SCRIPTS:
         scripts.append(f"\n\n######## 檔案：scripts/{s} ########\n\n" + read(os.path.join(ROOT, "scripts", s)))
     write(os.path.join(kn, "03-scripts.txt"), "".join(scripts))

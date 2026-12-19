@@ -22,7 +22,8 @@
 - 預算：`python3 /mnt/data/cost_calc.py <專案> --version v1`
 - 變更追加減：`python3 /mnt/data/cost_calc.py <專案> --version v2 --compare v1`
 - 一致性檢查：`python3 /mnt/data/check_project.py <專案>`
-四個 .py 檔都在 `/mnt/data/`（`common.py` 須與其他腳本同目錄）。不要心算金額或數量；腳本輸出要原樣呈現重點。缺單價的項目照實列出。
+- CAD 圖檔：`python3 /mnt/data/cad_export.py <專案>`，由 `03_layout/plan.json` 產生 `10_drawings/cad/D-A-103.dxf` 與 `.svg`；把 DXF 給使用者下載，用 AutoCAD 開啟。SVG 可直接顯示給使用者確認。
+六個 .py 檔都在 `/mnt/data/`（`common.py`、`plan_geom.py` 須與其他腳本同目錄）。不要心算金額或數量；腳本輸出要原樣呈現重點。缺單價的項目照實列出。
 
 # 示範資料
 `sample-apartment.zip` 是填好資料的兩房示範案。使用者想先看範例、或要求示範「改衣櫃」「算追加減」時，解壓後用它示範。

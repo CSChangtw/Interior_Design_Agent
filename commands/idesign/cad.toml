@@ -1,0 +1,8 @@
+description = "室內設計：由平面幾何匯出 DXF，有 AutoCAD 時直接繪製"
+prompt = """
+啟用 interior-drawings 技能：
+1. 對專案執行 scripts/check_project.py，plan.json 有「阻擋」級問題時先停下來說明。
+2. 執行 scripts/cad_export.py 產生 10_drawings/cad/ 的 DXF、SVG、plan_spec.json、overlay.json。
+3. 如果 autocad MCP 伺服器可用，依技能中的「用 AutoCAD MCP 出圖」方式 A 或 B 在 AutoCAD 中完成，並更新 register.csv；不可用時把 DXF 路徑告訴使用者。
+專案位置與圖號（未填則用目前目錄、D-A-103）：{{args}}
+"""

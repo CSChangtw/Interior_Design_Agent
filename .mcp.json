@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "autocad": {
+      "command": "uvx",
+      "args": ["--from", "autocad-mcp-pro[com,pdf]==1.8.1", "autocad-mcp"],
+      "env": {
+        "AUTOCAD_MCP_BACKEND": "auto",
+        "TOOL_PACKS": "core,arch",
+        "DISCOVERY_MODE": "search"
+      }
+    }
+  }
+}

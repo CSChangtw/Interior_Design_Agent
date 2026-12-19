@@ -23,6 +23,13 @@
 - `03_layout/layout.md`：方案比較表、選定方案說明、家具清單（暫定尺寸）、收納計算、動線檢討、平面示意（可用 ASCII/SVG/Mermaid，或描述給繪圖工具）。
 - `03_layout/rooms.csv`（★唯一空間主檔，其他技能只能引用）：
   `code,name,area_m2,ceiling_h_mm,beam_min_h_mm,zone,notes`
+- `03_layout/plan.json`（平面幾何，單位 mm；圖紙、CAD 匯出、家具是否放得下都靠它）：
+  - `walls`：`id`、`axis`（中心線座標）、`thickness`、`closed`（外牆圈）、`material`、`status`（existing/new/demolish）
+  - `openings`：`id`、`wall`、`kind`（door/window）、`offset`（沿牆中心線從起點量到開口近端）、`width`、門的 `swing`（left/right/in）、窗的 `sill`、`height`
+  - `rooms`：`code`（rooms.csv 的編碼）、`boundary`（室內淨尺寸外框）、可選 `label_at`
+  - `items`：`code`（J-/FF- 編碼）、`at`（中心點）、`rotation`；尺寸自動取 joinery.csv、ffe.csv
+  - `points`：`code`（M-/L- 編碼）、`at`（座標陣列，燈具每顆一點）
+  完成後執行 `check_project.py`：面積差超過 5%、家具超出房間、燈具數與表格不符都會列出。
 - `03_layout/options/`：未選方案保留。
 
 ## 交接

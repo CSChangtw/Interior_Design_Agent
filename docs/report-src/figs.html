@@ -1,0 +1,197 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#ddd;font-family:"Noto Sans CJK TC",sans-serif;color:#24211c}
+.fig{width:1000px;background:#f7f3ea;position:relative;margin:0 0 20px;overflow:hidden}
+.t{font-size:13px;color:#7f7263}
+/* 1 架構 */
+#f1{padding:26px 30px 14px}
+svg text{font-family:"Noto Sans CJK TC",sans-serif}
+.layer{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:stretch;margin-bottom:12px}
+.layer .ln{border-right:3px solid #3b3127;padding:8px 12px 8px 0;text-align:right}
+.layer .ln b{display:block;font-size:17px}.layer .ln span{font-size:12.5px;color:#7f7263}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.bx{border:1.5px solid #3b3127;background:#fffdf8;border-radius:5px;padding:7px 10px;font-size:14px;line-height:1.4}
+.bx small{display:block;font-size:11.5px;color:#7f7263}
+.bl{border-color:#1f47b0}.bl b{color:#1f47b0}
+.gr{border-color:#2f6b3c}.gr b{color:#2f6b3c}
+.br{border-color:#7a4520}.br b{color:#7a4520}
+.og{border-color:#cc3a0c}.og b{color:#cc3a0c}
+.dash{border-style:dashed}
+.arrow{text-align:center;font-size:12.5px;color:#7f7263;margin:-6px 0 2px 164px}
+/* 2 流程 */
+#f2{height:470px}
+/* 終端 */
+.term{background:#1d1a16;border-radius:8px;overflow:hidden;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.term .bar{height:30px;background:#2c2721;display:flex;align-items:center;gap:7px;padding:0 12px}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#5a5249}
+.term .bar span{margin-left:10px;font-size:12px;color:#a89b88}
+.term pre{margin:0;padding:14px 16px;font:13.5px/1.62 "Noto Sans Mono CJK TC","DejaVu Sans Mono",monospace;color:#e8dfd0;white-space:pre}
+.p{color:#8fc59c}.y{color:#e5b45a}.r{color:#ff8a5b}.c{color:#8d8170}.bb{color:#9fb6ff}
+</style></head><body>
+
+<!-- 圖 1 系統架構 -->
+<div class="fig" id="f1">
+ <div class="layer"><div class="ln"><b>使用者</b><span>設計師、工務、估算</span></div>
+  <div class="row"><div class="bx">自然語言指令<small>「主臥衣櫃加寬到 3 米」</small></div><div class="bx">確認與決策<small>閘門、變更單簽核</small></div><div class="bx">提供資料<small>原始圖、丈量、照片、單價</small></div></div></div>
+ <div class="layer"><div class="ln"><b>AI 平台</b><span>執行環境</span></div>
+  <div class="row"><div class="bx bl"><b>Claude Code</b><small>外掛</small></div><div class="bx bl"><b>Codex</b><small>外掛</small></div><div class="bx bl"><b>Gemini CLI</b><small>擴充套件</small></div><div class="bx bl dash"><b>ChatGPT</b><small>技能包／自訂 GPT</small></div><div class="bx bl dash"><b>Gemini</b><small>Gem</small></div></div></div>
+ <div class="layer"><div class="ln"><b>技能層</b><span>15 個 SKILL.md</span></div>
+  <div class="row"><div class="bx gr" style="width:150px"><b>總控</b><small>階段、版本、交接、變更</small></div>
+  <div class="bx gr" style="flex:1"><b>14 個階段技能</b><small>需求・現況・平面・概念・表現・材料・照明・定制・機電・圖紙・軟裝・預算・校審・交付</small></div></div></div>
+ <div class="layer"><div class="ln"><b>資料層</b><span>統一專案模型</span></div>
+  <div class="row"><div class="bx br"><b>project.json</b><small>階段狀態、決策、變更、交接</small></div><div class="bx br"><b>rooms.csv</b><small>空間主檔</small></div><div class="bx br" style="flex:1"><b>各階段 CSV</b><small>finishes・lighting・joinery・mep・ffe・register・prices</small></div><div class="bx br"><b>plan.json</b><small>平面幾何 mm</small></div></div></div>
+ <div class="layer"><div class="ln"><b>程式層</b><span>Python 標準函式庫</span></div>
+  <div class="row"><div class="bx">init_project<small>建立專案</small></div><div class="bx">cost_calc<small>BOQ、追加減</small></div><div class="bx">check_project<small>一致性檢核</small></div><div class="bx">plan_geom<small>幾何計算</small></div><div class="bx">cad_export<small>DXF・SVG・規格檔</small></div></div></div>
+ <div class="layer"><div class="ln"><b>外部軟體</b><span>MCP・檔案交換</span></div>
+  <div class="row"><div class="bx og"><b>AutoCAD</b><small>MCP（COM／ezdxf）</small></div><div class="bx og dash"><b>CAD 通用</b><small>DXF R12</small></div><div class="bx og dash"><b>SketchUp・Revit・Archicad・Rhino・3ds Max</b><small>依接入原則擴充</small></div><div class="bx og dash"><b>Excel</b><small>CSV UTF-8</small></div></div></div>
+</div>
+
+<!-- 圖 2 工作流程與閘門 -->
+<div class="fig" id="f2" style="height:500px"><svg width="1000" height="500" id="s2"></svg></div>
+<!-- 圖 3 資料關聯 -->
+<div class="fig" id="f3" style="height:520px"><svg width="1000" height="520" font-family="Noto Sans CJK TC" id="s3"></svg></div>
+<!-- 圖 4 變更傳播 -->
+<div class="fig" id="f4" style="height:430px"><svg width="1000" height="430" font-family="Noto Sans CJK TC" id="s4"></svg></div>
+
+<!-- 圖 5 檢核畫面 -->
+<div class="fig" id="f5" style="padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>修改前：衣櫃需要電源，未配插座</span></div><pre><span class="c">$</span> python3 scripts/check_project.py sample
+# 一致性檢查：信義區 28 坪兩房示範案 v2
+阻擋 <span class="r">1</span> / 重要 0 / 建議 1
+
+| 等級 | 負責技能       | 問題
+|------|----------------|------------------
+| <span class="r">阻擋</span> | interior-mep   | J-03 衣櫃 需要電源，
+|      |                | 但機電點位未連結
+| <span class="bb">建議</span> | interior-orch… | 1 筆變更尚未關閉
+<span class="c">$</span> echo $?
+<span class="r">1</span></pre></div>
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>修改後：機電補上 M-E-07 並連結 J-03</span></div><pre><span class="c">$</span> python3 scripts/check_project.py sample
+# 一致性檢查：信義區 28 坪兩房示範案 v2
+阻擋 <span class="p">0</span> / 重要 0 / 建議 1
+
+| 等級 | 負責技能       | 問題
+|------|----------------|------------------
+| <span class="bb">建議</span> | interior-orch… | 1 筆變更尚未關閉
+
+<span class="c">$</span> echo $?
+<span class="p">0</span>
+<span class="c"># mep_points.csv 新增一列：</span>
+<span class="y">M-E-07,R03,電,櫃內充電插座,…,J-03</span></pre></div>
+</div>
+
+<!-- 圖 6 追加減 -->
+<div class="fig" id="f6" style="padding:26px">
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>cost_calc.py：v1 → v2 變更追加減</span></div><pre><span class="c">$</span> python3 scripts/cost_calc.py sample --version v2 --compare v1
+# 預算 v2
+| 分類 | 金額 (TWD) | 佔比  |     | 小計     | <span class="y">968,661</span>
+| 材料 |    547,161 | 56.5% |     | 管理費 5% |  48,433
+| 照明 |     35,400 |  3.7% |     | 營業稅 5% |  50,855
+| 定制 |    154,000 | 15.9% |     | 預備金 8% |  77,493
+| 機電 |     24,100 |  2.5% |     | 總計     | <span class="y">1,145,442</span>
+| 軟裝 |    136,000 | 14.0% |
+| 工項 |     72,000 |  7.4% |     估算/參考單價佔小計：<span class="r">86.0%</span>
+
+## 變更追加減 v1 → v2
+| 編碼   | 項目           | 原金額 | 新金額 |    差額
+| J-03   | 衣櫃           | 64,000 | 80,000 | <span class="r">+16,000</span>
+| M-E-07 | 電 櫃內充電插座 |      0 |  1,800 |  <span class="r">+1,800</span>
+|        | 直接工程差額    |        |        | <span class="r">+17,800</span></pre></div>
+</div>
+
+<!-- 圖 7 CAD -->
+<div class="fig" id="f7" style="height:640px;padding:22px">
+<div style="border:1px solid #9c9385;border-radius:6px;overflow:hidden;background:#fff;height:596px;display:grid;grid-template-rows:30px 1fr 24px">
+ <div style="background:#2c2f36;color:#d8dbe2;font-size:12.5px;display:flex;align-items:center;gap:16px;padding:0 12px"><b style="color:#fff">D-A-103.dxf</b><span>檔案</span><span>圖層</span><span>標註</span><span style="margin-left:auto;color:#9aa">單位 mm　比例 1/50</span></div>
+ <div style="display:grid;grid-template-columns:210px 1fr;min-height:0">
+  <div style="background:#f1f2f4;border-right:1px solid #c9ccd2;font-size:12.5px;padding:10px 10px;line-height:1.95" id="layers"></div>
+  <div style="background:#fff;display:flex;align-items:center;justify-content:center;padding:10px;min-height:0"><img id="plan" style="max-width:100%;max-height:100%"></div>
+ </div>
+ <div style="background:#e6e7ea;font-size:11.5px;color:#555;display:flex;align-items:center;padding:0 12px;gap:18px"><span>由 plan.json 與各 CSV 產生</span><span>212 個圖元</span><span>14 個圖層</span></div>
+</div></div>
+
+<!-- 圖 8 部署 -->
+<div class="fig" id="f8" style="height:440px"><svg width="1000" height="440" font-family="Noto Sans CJK TC" id="s8"></svg></div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(svg,tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+function box(svg,x,y,w,h,title,sub,col='#3b3127',fill='#fffdf8',dash){el(svg,'rect',{x,y,width:w,height:h,rx:5,fill,stroke:col,'stroke-width':1.6,'stroke-dasharray':dash||''});
+ el(svg,'text',{x:x+w/2,y:y+(sub?h/2-3:h/2+5),'text-anchor':'middle','font-size':15,'font-weight':700,fill:col},title);
+ if(sub)el(svg,'text',{x:x+w/2,y:y+h/2+15,'text-anchor':'middle','font-size':11.5,fill:'#7f7263'},sub)}
+function arrow(svg,d,col='#3b3127',dash){el(svg,'path',{d,fill:'none',stroke:col,'stroke-width':1.6,'marker-end':'url(#ar'+(col=='#cc3a0c'?'o':'')+')','stroke-dasharray':dash||''})}
+function defs(svg){svg.insertAdjacentHTML('afterbegin','<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0L9,4.5L0,9z" fill="#3b3127"/></marker><marker id="aro" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0L9,4.5L0,9z" fill="#cc3a0c"/></marker></defs>')}
+
+// 圖 2
+{const s=document.getElementById('s2');defs(s);
+ const C=[['前期',['需求|任務書經業主確認','現況|尺寸可用、保留構件']],['方案',['平面|方案選定、取捨紀錄','概念|色彩與材料方向確認','表現|可選，只依已定設計']],
+  ['深化設計',['材料|每面皆有編碼','照明|迴路與情境已定','定制|尺寸、五金、電源','機電|點位全部對應','軟裝|尺寸與平面一致']],['出圖與計價',['圖紙|目錄與表一致','預算|涵蓋全部編碼']],['收尾',['校審|無阻擋級問題','交付|紀錄齊全']]];
+ const X=[22,222,422,622,822],W=156,H=56;
+ C.forEach(([ph,st],i)=>{el(s,'rect',{x:X[i]-8,y:20,width:W+16,height:376,rx:6,fill:'none',stroke:'#ddd3c2'});
+  el(s,'text',{x:X[i]+W/2,y:44,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#7f7263'},ph);
+  st.forEach((t,j)=>{const [n,sub]=t.split('|');const y=60+j*66,opt=n=='表現';
+   box(s,X[i],y,W,H,n,sub,opt?'#7f7263':'#2f6b3c','#fffdf8',opt?'5 4':'');
+   if(!opt)el(s,'rect',{x:X[i]+W-16,y:y-6,width:11,height:11,fill:'#cc3a0c',transform:`rotate(45 ${X[i]+W-10.5} ${y-0.5})`});
+   });
+  if(i<4)arrow(s,`M${X[i]+W+8},208 L${X[i+1]-12},208`,'#3b3127')});
+ el(s,'rect',{x:16,y:414,width:968,height:62,rx:6,fill:'#eef2ff',stroke:'#1f47b0','stroke-width':1.6});
+ el(s,'text',{x:40,y:440,'font-size':15,'font-weight':700,fill:'#1f47b0'},'總控 interior-orchestrator');
+ el(s,'text',{x:40,y:462,'font-size':12.5,fill:'#4a4137'},'讀寫 project.json：階段狀態（todo／doing／done／stale）、閘門檢查、版本、決策、交接、變更單');
+ el(s,'rect',{x:742,y:436,width:11,height:11,fill:'#cc3a0c',transform:'rotate(45 747.5 441.5)'});el(s,'text',{x:760,y:446,'font-size':12.5,fill:'#4a4137'},'閘門：條件成立才往下');
+ for(const x of [100,300,500,700,900])arrow(s,`M${x},410 L${x},${400}`,'#1f47b0');
+}
+// 圖 3
+{const s=document.getElementById('s3');defs(s);
+ box(s,410,220,180,72,'rooms.csv','空間主檔 R01–R05','#7a4520','#fbf1e4');
+ const T=[[60,40,'finishes.csv','F-FL-01 …'],[300,40,'lighting.csv','L-01 …'],[540,40,'joinery.csv','J-01 …'],[780,40,'ffe.csv','FF-01 …'],[60,400,'mep_points.csv','M-E-01 …'],[780,400,'plan.json','牆・門窗・座標']];
+ for(const [x,y,t,sub] of T) box(s,x,y,160,62,t,sub);
+ box(s,780,220,160,62,'unit_prices.csv','單價庫','#3b3127');
+ box(s,60,220,160,62,'register.csv','圖紙目錄 D-…','#3b3127');
+ box(s,420,400,160,62,'boq_vX.csv','cost_calc 產生','#7f7263','#f2ede3','5 4');
+ el(s,'text',{x:500,y:480,'text-anchor':'middle','font-size':12,fill:'#7f7263'},'各表 code × 單價庫');
+ const rid='#7a4520';
+ for(const [x,y] of [[140,102],[380,102],[620,102],[860,102]]) arrow(s,`M${x},${y} L${500+(x-500)*.25},216`,rid);
+ arrow(s,'M140,400 L455,296',rid);arrow(s,'M860,400 L545,296',rid);
+ el(s,'text',{x:500,y:180,'text-anchor':'middle','font-size':12.5,fill:rid},'room_id');
+ arrow(s,'M100,400 C20,300 20,180 300,100','#1f47b0','5 4');el(s,'text',{x:20,y:330,'font-size':12.5,fill:'#1f47b0'},'linked_code → J・L');
+ arrow(s,'M220,251 L406,251','#3b3127','5 4');el(s,'text',{x:236,y:244,'font-size':12,fill:'#7f7263'},'source_codes');
+ arrow(s,'M860,282 L584,420','#3b3127');
+ el(s,'text',{x:720,y:360,'font-size':12,fill:'#7f7263'},'code → 單價');
+  el(s,'text',{x:600,y:510,'font-size':12,fill:'#7f7263'},'plan.json 只存座標，名稱與尺寸取自各表的 code');
+}
+// 圖 4
+{const s=document.getElementById('s4');defs(s);
+ const N={joinery:[60,180,'定制','J-03 改 3000 mm'],mep:[300,80,'機電','需補插座'],drawings:[300,280,'圖紙','立面、平面'],cost:[540,180,'預算','重算 BOQ'],review:[740,180,'校審','重新檢核'],delivery:[740,330,'交付','開變更單'],
+ finishes:[60,40,'材料','不受影響'],lighting:[60,330,'照明','不受影響']};
+ const hit=['mep','drawings','cost','review','delivery'];
+ const ed=[['joinery','mep'],['joinery','drawings'],['joinery','cost'],['mep','drawings'],['mep','cost'],['cost','review'],['review','delivery']];
+ const W=150,H=58;const ctr=k=>[N[k][0]+W/2,N[k][1]+H/2];
+ for(const [a,b] of ed){const p=ctr(a),q=ctr(b);const dx=q[0]-p[0],dy=q[1]-p[1];
+  const sx=p[0]+Math.sign(dx)*(Math.abs(dx)>Math.abs(dy)*2.6?W/2:0),sy=p[1]+(Math.abs(dx)>Math.abs(dy)*2.6?0:Math.sign(dy)*H/2);
+  const tx=q[0]-Math.sign(dx)*(Math.abs(dx)>Math.abs(dy)*2.6?W/2+4:0),ty=q[1]-(Math.abs(dx)>Math.abs(dy)*2.6?0:Math.sign(dy)*(H/2+4));
+  arrow(s,`M${sx},${sy} L${tx},${ty}`,'#cc3a0c')}
+ arrow(s,'M450,309 C600,309 700,240 736,224','#cc3a0c');
+ for(const k in N){const [x,y,t,sub]=N[k];const src=k=='joinery',h=hit.includes(k);
+  box(s,x,y,W,H,t,sub,src?'#1f47b0':h?'#cc3a0c':'#b8ad9c',src?'#eef2ff':h?'#fff3ec':'#f7f3ea',(!src&&!h)?'5 4':'')}
+ el(s,'text',{x:540,y:60,'font-size':13,fill:'#7f7263'},'藍：修改來源　橙紅：標為 stale，需重做');
+ el(s,'text',{x:540,y:82,'font-size':13,fill:'#7f7263'},'灰：依依賴表不受影響');
+}
+// 圖 7
+{const L=[['A-WALL',7,'#222'],['A-WALL-NEW',4,'#0a9396'],['A-DOOR',3,'#2a9d4b'],['A-GLAZ',5,'#1f47b0'],['A-AREA-IDEN',7,'#222'],['I-CASE',30,'#e07a1f'],['I-FURN',6,'#b5179e'],['E-LITE',2,'#c9a400'],['E-POWR',1,'#d62828'],['E-COMM',140,'#3a86ff'],['M-HVAC',4,'#0a9396'],['P-PLMB',150,'#4361ee'],['A-ANNO-TTLB',7,'#222']];
+ document.getElementById('layers').innerHTML='<b style="display:block;margin-bottom:4px">圖層</b>'+L.map(([n,c,h])=>`<div style="display:flex;align-items:center;gap:8px"><i style="width:11px;height:11px;background:${h};display:inline-block;border:1px solid #888"></i><span style="font-family:monospace">${n}</span><span style="margin-left:auto;color:#888">${c}</span></div>`).join('');
+ document.getElementById('plan').src='../../examples/sample-apartment/10_drawings/cad/D-A-103.svg';}
+// 圖 8
+{const s=document.getElementById('s8');defs(s);
+ box(s,40,60,170,70,'skills/','15 份 SKILL.md','#2f6b3c','#f0f7f1');box(s,40,160,170,60,'shared/','資料模型・接入原則','#2f6b3c','#f0f7f1');box(s,40,250,170,60,'scripts/','6 支 Python','#2f6b3c','#f0f7f1');
+ box(s,40,340,170,60,'.mcp.json','AutoCAD MCP','#cc3a0c','#fff3ec');
+ el(s,'text',{x:125,y:40,'text-anchor':'middle','font-size':13,fill:'#7f7263'},'單一來源（repo）');
+ box(s,300,290,180,70,'build_packages.py','重新產生網頁版','#7a4520','#fbf1e4');
+ for(const y of [95,190,280]) arrow(s,`M210,${y} L296,325`,'#7a4520');
+ const R=[[600,30,'Claude Code 外掛','.claude-plugin・技能・MCP'],[600,100,'Codex 外掛','.codex-plugin・MCP'],[600,170,'Gemini CLI 擴充','gemini-extension.json・指令・MCP'],[600,250,'ChatGPT 技能包','單一 zip（Agent Skills）'],[600,320,'自訂 GPT','指示＋9 個知識檔'],[600,380,'Gemini Gem','指示＋知識檔']];
+ for(const [x,y,t,sub] of R){const web=y>=250;box(s,x-20,y,280,52,t,sub,web?'#7b2cbf':'#1f47b0',web?'#f7f0ff':'#eef2ff')}
+ el(s,'text',{x:876,y:120,'font-size':13,fill:'#1f47b0'},'直接讀取 repo');el(s,'text',{x:876,y:330,'font-size':13,fill:'#7b2cbf'},'產生的安裝包');
+ for(const y of [56,126,196]) arrow(s,`M212,85 C400,${y} 480,${y} 576,${y}`,'#1f47b0','5 4');
+ arrow(s,'M212,370 C560,430 500,220 576,212','#cc3a0c','2 4');el(s,'text',{x:230,y:396,'font-size':12,fill:'#cc3a0c'},'三個終端機平台帶入 MCP 設定');
+  for(const y of [276,346,406]) arrow(s,`M480,325 C540,325 540,${y} 576,${y}`,'#7a4520');
+}
+</script></body></html>

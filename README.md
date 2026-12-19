@@ -108,6 +108,14 @@ python3 scripts/cad_export.py examples/sample-apartment
 
 > 機電部分屬於室內設計層級的整合與點位規劃，不等同技師簽證設計。單價為示範用的估算值。
 
+## 技術報告
+
+《室內設計 Agent 規劃設計》（IDA-TR-2026-01）說明需求、設計原則、系統架構、資料模型、計算與檢核、CAD 接入、跨平台部署與驗證結果。
+
+線上版：<https://cschangtw.github.io/Interior_Design_Agent/docs/report/>（單一 HTML 檔，圖片以 base64 內嵌，可直接開啟或列印）
+
+原始檔在 `docs/report-src/`：`template.html`（內文）、`figs.html`（圖的原稿）、`img/`。修改後執行 `python3 docs/report-src/build.py`，輸出 `docs/report/index.html`。
+
 ## 使用說明書（PWA）
 
 `docs/manual/` 是一份可以安裝、離線也能閱讀的說明書。用任何靜態伺服器開啟即可：

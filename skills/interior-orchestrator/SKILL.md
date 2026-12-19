@@ -5,6 +5,8 @@ description: 室內設計專案總控。當使用者要「從頭做一個室內�
 
 # interior-orchestrator 總控：組織階段、版本、輸入和交接
 
+> 路徑：`${CLAUDE_PLUGIN_ROOT}` 指外掛根目錄，即本檔所在資料夾往上兩層（`skills/<技能>/SKILL.md` → 根目錄）。Claude Code 會自動代入；其他平台請換成實際路徑。
+
 ## 先讀
 - `${CLAUDE_PLUGIN_ROOT}/shared/PROJECT_MODEL.md`（資料結構、編碼、交接協定、依賴表）
 

@@ -5,6 +5,8 @@ description: 室內裝修材料與飾面規格。當使用者要決定或修改�
 
 # interior-finishes 材料：牆地頂材料、鋪裝、踢腳、交接收口
 
+> 路徑：`${CLAUDE_PLUGIN_ROOT}` 指外掛根目錄，即本檔所在資料夾往上兩層（`skills/<技能>/SKILL.md` → 根目錄）。Claude Code 會自動代入；其他平台請換成實際路徑。
+
 ## 輸入
 `rooms.csv`、`concept.md` / `palette.csv`、survey（地面高差、濕區）。
 

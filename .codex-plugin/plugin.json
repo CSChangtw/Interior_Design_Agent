@@ -1,0 +1,38 @@
+{
+  "name": "interior-design-agent",
+  "version": "1.1.0",
+  "description": "室內設計 Agent：15 個技能各管一段，從需求到交付；完整專案由總控進入，只改一個衣櫃也能直接調用對應技能。",
+  "author": {
+    "name": "CSChangtw",
+    "url": "https://github.com/CSChangtw"
+  },
+  "homepage": "https://cschangtw.github.io/Interior_Design_Agent/",
+  "repository": "https://github.com/CSChangtw/Interior_Design_Agent",
+  "keywords": [
+    "interior design",
+    "室內設計",
+    "BOQ",
+    "預算",
+    "施工圖",
+    "AEC"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "室內設計 Agent",
+    "shortDescription": "室內設計 15 技能：需求、平面、材料、照明、定制、機電、圖紙、預算、校審、交付",
+    "longDescription": "以統一專案資料（project.json 與各階段 CSV）串起 15 個室內設計技能。預算與一致性檢查由 Python 腳本計算。完整專案由 interior-orchestrator 進入；局部修改可直接調用單一技能。",
+    "developerName": "CSChangtw",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "我要裝修一間 28 坪兩房，從需求開始規劃"
+    ],
+    "brandColor": "#2F6B3C",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo-small.png",
+    "websiteURL": "https://cschangtw.github.io/Interior_Design_Agent/"
+  }
+}

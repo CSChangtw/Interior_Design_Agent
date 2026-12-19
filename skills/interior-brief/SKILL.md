@@ -5,6 +5,8 @@ description: 室內設計需求訪談與任務書。當使用者描述想裝修/
 
 # interior-brief 需求：使用需求、功能優先級、預算範圍、任務書
 
+> 路徑：`${CLAUDE_PLUGIN_ROOT}` 指外掛根目錄，即本檔所在資料夾往上兩層（`skills/<技能>/SKILL.md` → 根目錄）。Claude Code 會自動代入；其他平台請換成實際路徑。
+
 ## 輸入
 使用者口述、問卷、參考圖片、既有 `01_brief/brief.md`（若是修訂）。
 

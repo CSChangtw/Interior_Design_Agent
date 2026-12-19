@@ -5,6 +5,8 @@ description: 室內平面配置。當使用者要做平面配置、隔間調整�
 
 # interior-layout 平面：分區、家具、收納、動線，記錄取捨
 
+> 路徑：`${CLAUDE_PLUGIN_ROOT}` 指外掛根目錄，即本檔所在資料夾往上兩層（`skills/<技能>/SKILL.md` → 根目錄）。Claude Code 會自動代入；其他平台請換成實際路徑。
+
 ## 輸入
 `01_brief/brief.md`、`02_survey/survey.md`、`existing.csv`。
 

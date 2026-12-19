@@ -284,13 +284,13 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
   <h2 id="home" class="vh">首頁</h2>
   <div class="logo" role="img" aria-label="Interior Design Agent 標誌"></div>
   <div>
-    <div class="eyebrow"><b>AI土建工程應用•操作手冊</b><span>手冊編號 IDA-OM-2026-01</span><span>版次 1.0</span><span>2026 年 12 月</span></div>
+    <div class="eyebrow"><b>AI土建工程應用•操作手冊</b><span>手冊編號 IDA-OM-2026-01</span><span>版次 1.1</span><span>2026 年 12 月</span></div>
     <h1>室內設計 Agent<br>使用說明書</h1>
     <div class="rule"></div>
     <p class="subt">interior-design-agent 外掛：十五項技能的架構、安裝與操作</p>
     <dl class="meta">
       <dt>適用對象</dt><dd>室內設計師、工務人員、估算人員</dd>
-      <dt>執行環境</dt><dd>Claude Code；Python 3.8 以上</dd>
+      <dt>執行環境</dt><dd>Claude Code、Codex、Gemini CLI；ChatGPT、Gemini 網頁版</dd>
       <dt>示範案例</dt><dd>台北市 28 坪兩房住宅（虛擬案例）</dd>
     </dl>
     <div class="actions">
@@ -306,7 +306,7 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
   <a class="entry" href="#s4"><span class="en">第 4 章</span><b>技能說明</b><span>15 個技能的職責與產出</span></a>
   <a class="entry" href="#s5"><span class="en">第 5 章</span><b>操作範例</b><span>新案、局部修改、超預算、送審</span></a>
   <a class="entry" href="#s7"><span class="en">第 7 章</span><b>輔助腳本</b><span>建立專案、計算預算、一致性檢查</span></a>
-  <a class="entry" href="#s8"><span class="en">第 8 章</span><b>變更管理</b><span>修改後哪些階段需要重做</span></a>
+  <a class="entry" href="#sB"><span class="en">附錄 B</span><b>ChatGPT、Gemini 安裝</b><span>技能包、自訂 GPT、Gem、Gemini CLI</span></a>
 </nav>
 
 <div class="abstract">
@@ -356,6 +356,7 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
 <li><b class="t">Claude Code</b>（CLI、桌面版或 IDE 外掛皆可），說明見 <a href="https://code.claude.com/docs" target="_blank" rel="noopener">https://code.claude.com/docs</a></li>
 <li><b class="t">Python 3.8</b> 以上，下載見 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">https://www.python.org/downloads/</a>。不需要另外安裝套件。</li>
 </ul>
+<p>本章以 Claude Code 為例。ChatGPT、Gemini、Codex 的安裝方式見<a href="#sB">附錄 B</a>。</p>
 <h3 id="s2-2"><span class="n">2.2</span>安裝步驟</h3>
 <ol class="steps">
 <li>解壓縮 <code>interior-design-agent.zip</code>。</li>
@@ -524,7 +525,48 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 </tbody></table></div>
 <div class="note"><b class="k">注意</b>安裝與離線功能需要透過 http(s) 開啟（例如 <code>python3 -m http.server</code>，或部署到 GitHub Pages）。直接雙擊 <code>index.html</code> 仍可閱讀，但無法安裝。</div>
 
-<footer><span>AI土建工程應用•操作手冊　IDA-OM-2026-01</span><span>室內設計 Agent 使用說明書　版次 1.0</span></footer>
+<h2 id="sB"><span class="n">附錄 B</span>其他平台的安裝</h2>
+<p>15 個技能採用 <b class="t">Agent Skills</b> 開放格式（每個技能一份 <code>SKILL.md</code>），Claude、ChatGPT（含 <b class="t">Codex</b>）、Gemini 都能讀取。技能內容只在 repo 的 <code>skills/</code> 維護一份；網頁版用的安裝包由 <code>platforms/build_packages.py</code> 產生到 <code>dist/</code>。</p>
+<p class="tcap"><b>表 10</b>各平台安裝方式</p>
+<div class="tblw"><table>
+<thead><tr><th>平台</th><th>安裝</th><th>可用功能</th></tr></thead>
+<tbody>
+<tr><td class="nw">Claude Code</td><td><code>/plugin marketplace add CSChangtw/Interior_Design_Agent</code><br><code>/plugin install interior-design-agent@cschangtw-aec</code></td><td>15 個技能、腳本</td></tr>
+<tr><td class="nw">Codex（OpenAI）</td><td><code>codex plugin marketplace add CSChangtw/Interior_Design_Agent</code><br><code>codex plugin add interior-design-agent@cschangtw-aec</code></td><td>15 個技能、腳本</td></tr>
+<tr><td class="nw">Gemini CLI</td><td><code>gemini extensions install https://github.com/CSChangtw/Interior_Design_Agent</code></td><td>15 個技能、腳本、快捷指令</td></tr>
+<tr><td class="nw">ChatGPT 技能</td><td>上傳 <code>dist/agent-skill/interior-design-agent.zip</code></td><td>單一技能包：15 段規則與腳本</td></tr>
+<tr><td class="nw">ChatGPT 自訂 GPT</td><td>依 <code>dist/custom-gpt/SETUP.md</code> 建立</td><td>指示與 7 個知識檔；以程式碼解譯器執行腳本</td></tr>
+<tr><td class="nw">Gemini Gem</td><td>依 <code>dist/gemini-gem/SETUP.md</code> 建立</td><td>指示與 4 個知識檔；無法執行程式時逐項列式計算</td></tr>
+</tbody></table></div>
+<p>安裝包下載：<a href="https://github.com/CSChangtw/Interior_Design_Agent/tree/main/dist" target="_blank" rel="noopener">https://github.com/CSChangtw/Interior_Design_Agent/tree/main/dist</a></p>
+
+<h3 id="sB-1"><span class="n">B.1</span>ChatGPT</h3>
+<p>有兩種用法，擇一即可。</p>
+<ul>
+<li><b class="t">技能（Skills）</b>：在 ChatGPT 的技能設定中上傳 <code>interior-design-agent.zip</code>。技能包把 15 段規則放在 <code>references/</code>，ChatGPT 依對話內容讀取需要的段落。</li>
+<li><b class="t">自訂 GPT</b>：建立 GPT 時，在「指示」欄貼上 <code>instructions.md</code>，在「知識」上傳 <code>knowledge/</code> 的 7 個檔案，並<b class="k">勾選「程式碼解譯器與資料分析」</b>，否則無法執行預算與檢查腳本。</li>
+</ul>
+<div class="note"><b class="k">注意</b>ChatGPT 不會永久保存對話中的檔案。每完成一個段落，GPT 會把專案資料夾壓成 zip 供下載；<b class="k">請保存這個 zip</b>，下次在新對話上傳即可接續。</div>
+
+<h3 id="sB-2"><span class="n">B.2</span>Gemini</h3>
+<ul>
+<li><b class="t">Gemini CLI 擴充套件</b>：功能與 Claude Code 版相同，另有快捷指令 <code>/idesign:start</code>、<code>/idesign:status</code>、<code>/idesign:check</code>、<code>/idesign:cost</code>。更新用 <code>gemini extensions update interior-design-agent</code>。</li>
+<li><b class="t">Gem</b>（網頁版與 App）：在 Gem 管理員新增 Gem，「指示」貼上 <code>instructions.md</code>，「知識」上傳 4 個 .txt 檔。</li>
+</ul>
+<div class="note"><b class="k">注意</b>Gem 不一定能執行程式。不能執行時，Gem 會依 <code>cost_calc.py</code> 的規則逐項列式並註明為手算，<b class="k">正式報價前請在可執行腳本的環境（Claude Code、Codex、Gemini CLI 或自訂 GPT）重算一次</b>。專案資料以 CSV 輸出，請存到 Google 試算表或本機。</div>
+
+<h3 id="sB-3"><span class="n">B.3</span>各平台差異</h3>
+<p class="tcap"><b>表 11</b>功能比較</p>
+<div class="tblw"><table>
+<thead><tr><th>功能</th><th>Claude Code／Codex／Gemini CLI</th><th>ChatGPT 技能／自訂 GPT</th><th>Gemini Gem</th></tr></thead>
+<tbody>
+<tr><td>15 段規則</td><td>完整</td><td>完整</td><td>完整</td></tr>
+<tr><td>專案資料夾</td><td>本機資料夾，自動保存</td><td>對話中建立，需下載 zip 保存</td><td>以 CSV 輸出，需自行保存</td></tr>
+<tr><td>預算與一致性檢查</td><td>執行腳本</td><td>以程式碼解譯器執行腳本</td><td>可執行時執行，否則逐項列式</td></tr>
+<tr><td>快捷指令</td><td>Gemini CLI 有 <code>/idesign:*</code></td><td>對話開場</td><td>—</td></tr>
+</tbody></table></div>
+
+<footer><span>AI土建工程應用•操作手冊　IDA-OM-2026-01</span><span>室內設計 Agent 使用說明書　版次 1.1</span></footer>
 </main>
 </div>
 

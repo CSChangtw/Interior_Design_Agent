@@ -5,6 +5,8 @@ description: 室內定制櫃體與木作設計。當使用者要設計或修改�
 
 # interior-joinery 定制：櫃體、木作、五金、電源與檢修
 
+> 路徑：`${CLAUDE_PLUGIN_ROOT}` 指外掛根目錄，即本檔所在資料夾往上兩層（`skills/<技能>/SKILL.md` → 根目錄）。Claude Code 會自動代入；其他平台請換成實際路徑。
+
 ## 獨立調用
 只改單一櫃體時：讀 `joinery.csv` 找到該 code（或新建），僅修改該列與相關說明；完成後依依賴表通知 mep/drawings/cost 為 `stale`，不必重跑全案。若專案不存在，向使用者索取：位置淨尺寸（寬×深×高）、梁/窗/插座位置、收納物品清單。
 

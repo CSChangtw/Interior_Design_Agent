@@ -1,0 +1,6 @@
+description = "室內設計：開新案（由總控建立專案並開始需求訪談）"
+prompt = """
+啟用 interior-orchestrator 技能，開始一個新的室內設計專案。
+案件描述：{{args}}
+先建立專案資料夾，顯示進度看板，再交由 interior-brief 進行需求訪談。
+"""

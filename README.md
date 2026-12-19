@@ -52,15 +52,26 @@ brief ─► survey ─► layout ─► concept ─► visualization（可選�
    - `scripts/cost_calc.py`：計算 BOQ（含損耗、管理費、稅、預備金），並用 `--compare` 算出變更的追加減
    - `scripts/check_project.py`：一致性檢查（編碼唯一、room_id 存在、地牆頂與踢腳是否齊全、需要電的櫃體有沒有對應機電點位、櫃高是否超過天花、圖紙引用的編碼是否存在、BOQ 是否涵蓋所有項目）
 
-## 安裝
+## 安裝（Claude、ChatGPT、Gemini）
 
+技能內容只在 `skills/` 維護一份，各平台的安裝包由 `platforms/build_packages.py` 產生到 `dist/`。
+
+| 平台 | 安裝方式 | 說明 |
+|---|---|---|
+| **Claude Code** | `/plugin marketplace add CSChangtw/Interior_Design_Agent`<br>`/plugin install interior-design-agent@cschangtw-aec` | 15 個技能＋腳本 |
+| **Codex**（OpenAI） | `codex plugin marketplace add CSChangtw/Interior_Design_Agent`<br>`codex plugin add interior-design-agent@cschangtw-aec` | 15 個技能＋腳本 |
+| **Gemini CLI** | `gemini extensions install https://github.com/CSChangtw/Interior_Design_Agent` | 15 個技能＋腳本＋快捷指令 `/idesign:*` |
+| **ChatGPT 技能** | 上傳 `dist/agent-skill/interior-design-agent.zip` | 單一技能包，含 15 段規則與腳本 |
+| **ChatGPT 自訂 GPT** | 依 `dist/custom-gpt/SETUP.md` 建立 | 指示＋7 個知識檔，用 Code Interpreter 執行腳本 |
+| **Gemini Gem** | 依 `dist/gemini-gem/SETUP.md` 建立 | 指示＋4 個知識檔 |
+| **Claude.ai 技能** | 上傳 `dist/agent-skill/interior-design-agent.zip` | 同 ChatGPT 技能包 |
+
+本機開發也可以直接載入：`claude --plugin-dir ./interior-design-agent`。
+
+修改 `skills/` 後重新產生安裝包：
 ```bash
-# 方式一：當作外掛載入
-claude --plugin-dir /path/to/interior-design-agent
-# 方式二：直接把 skills 複製到個人技能目錄
-cp -r skills/* ~/.claude/skills/
+python3 platforms/build_packages.py
 ```
-（若採方式二，SKILL.md 中的 `${CLAUDE_PLUGIN_ROOT}` 要改成腳本實際所在的路徑。）
 
 ## 使用範例
 
@@ -90,4 +101,4 @@ cd docs/manual && python3 -m http.server 8080   # 瀏覽器開 http://localhost:
 ```bash
 python3 docs/manual-src/build.py   # 圖片以 base64 內嵌，輸出 docs/manual/index.html
 ```
-發布新版時，請把 `docs/manual/sw.js` 裡的快取名稱（ida-manual-v3）加一號。
+發布新版時，請把 `docs/manual/sw.js` 裡的快取名稱（ida-manual-v4）加一號。

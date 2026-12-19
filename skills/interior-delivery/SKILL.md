@@ -5,6 +5,8 @@ description: 室內設計交付與施工交底。當使用者要整理交付包�
 
 # interior-delivery 交付：圖紙清單、交底、送樣、變更與交付紀錄
 
+> 路徑：`${CLAUDE_PLUGIN_ROOT}` 指外掛根目錄，即本檔所在資料夾往上兩層（`skills/<技能>/SKILL.md` → 根目錄）。Claude Code 會自動代入；其他平台請換成實際路徑。
+
 ## 前置
 `13_review/review_vX.md` 無未關閉的「阻擋」級問題；否則停止並回報 orchestrator。
 

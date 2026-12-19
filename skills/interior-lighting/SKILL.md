@@ -5,6 +5,8 @@ description: 室內照明設計。當使用者要配置燈位、選燈具、決�
 
 # interior-lighting 照明：燈位、燈具、控制分組、活動場景
 
+> 路徑：`${CLAUDE_PLUGIN_ROOT}` 指外掛根目錄，即本檔所在資料夾往上兩層（`skills/<技能>/SKILL.md` → 根目錄）。Claude Code 會自動代入；其他平台請換成實際路徑。
+
 ## 輸入
 `rooms.csv`（面積、天花高、梁下高）、`layout.md`（家具與活動位置）、`concept.md`（色溫/氛圍）、`joinery.csv`（櫃內燈）。
 

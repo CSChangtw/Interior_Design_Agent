@@ -5,6 +5,8 @@ description: 室內設計概念與風格方向。當使用者要定風格、空�
 
 # interior-concept 概念：空間概念、色彩和材料方向
 
+> 路徑：`${CLAUDE_PLUGIN_ROOT}` 指外掛根目錄，即本檔所在資料夾往上兩層（`skills/<技能>/SKILL.md` → 根目錄）。Claude Code 會自動代入；其他平台請換成實際路徑。
+
 ## 輸入
 brief（風格偏好/禁忌）、layout（空間角色）、survey（採光方位）。
 

@@ -1,0 +1,5 @@
+description = "室內設計：顯示目前專案的進度看板"
+prompt = """
+啟用 interior-orchestrator 技能，讀取目前專案的 project.json，以表格報告各階段狀態、版本、未結變更與下一步。
+專案位置（未填則找目前目錄）：{{args}}
+"""

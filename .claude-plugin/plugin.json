@@ -1,6 +1,6 @@
 {
   "name": "interior-design-agent",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "室內設計 Agent：15 個技能各管一段，從需求、現況、平面、概念、材料、照明、定制、機電、圖紙、軟裝、預算、校審到交付。完整專案由總控進入；只改一個衣櫃也能直接調用對應技能。",
   "author": { "name": "interior-design-agent" },
   "keywords": ["interior design", "室內設計", "BOQ", "預算", "施工圖"]

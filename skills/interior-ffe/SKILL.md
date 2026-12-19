@@ -5,6 +5,8 @@ description: 室內軟裝與家具採購（FF&E）。當使用者要挑選或規
 
 # interior-ffe 軟裝：家具、燈飾、窗簾、地毯、飾品規格與採購
 
+> 路徑：`${CLAUDE_PLUGIN_ROOT}` 指外掛根目錄，即本檔所在資料夾往上兩層（`skills/<技能>/SKILL.md` → 根目錄）。Claude Code 會自動代入；其他平台請換成實際路徑。
+
 ## 輸入
 layout（家具位置與暫定尺寸）、concept（風格/色彩/材質）、brief（預算中的軟裝額度）、survey（窗尺寸、搬運路徑：電梯/樓梯/門寬）。
 

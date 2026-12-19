@@ -5,6 +5,8 @@ description: 室內設計校審與一致性檢查。當使用者要檢查圖紙�
 
 # interior-review 校審：核對空間、圖紙、清單、預算
 
+> 路徑：`${CLAUDE_PLUGIN_ROOT}` 指外掛根目錄，即本檔所在資料夾往上兩層（`skills/<技能>/SKILL.md` → 根目錄）。Claude Code 會自動代入；其他平台請換成實際路徑。
+
 ## 第一步：自動檢查
 ```
 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/check_project.py <專案>

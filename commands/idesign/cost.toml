@@ -1,0 +1,6 @@
+description = "室內設計：計算預算或變更追加減（例：v2 --compare v1）"
+prompt = """
+啟用 interior-cost 技能，執行 scripts/cost_calc.py 計算工程量清單與預算。
+參數：{{args}}
+列出分類小計、總計、與任務書預算的差距，以及缺單價的項目。
+"""

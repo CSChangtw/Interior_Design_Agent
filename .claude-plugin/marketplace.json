@@ -1,0 +1,17 @@
+{
+  "name": "cschangtw-aec",
+  "description": "CSChangtw 的 AI 土建工程應用外掛",
+  "owner": {
+    "name": "CSChangtw",
+    "url": "https://github.com/CSChangtw"
+  },
+  "plugins": [
+    {
+      "name": "interior-design-agent",
+      "source": "./",
+      "description": "室內設計 Agent：15 個技能各管一段，從需求到交付。",
+      "version": "1.1.0",
+      "category": "productivity"
+    }
+  ]
+}

@@ -5,6 +5,8 @@ description: 室內現況調查與丈量整理。當使用者提供原始平面�
 
 # interior-survey 現況：原始圖紙、測量、照片、保留構件
 
+> 路徑：`${CLAUDE_PLUGIN_ROOT}` 指外掛根目錄，即本檔所在資料夾往上兩層（`skills/<技能>/SKILL.md` → 根目錄）。Claude Code 會自動代入；其他平台請換成實際路徑。
+
 ## 輸入
 原始圖（PDF/圖片/CAD 匯出）、丈量紀錄、照片、`01_brief/brief.md`。
 

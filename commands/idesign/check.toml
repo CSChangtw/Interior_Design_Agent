@@ -1,0 +1,5 @@
+description = "室內設計：執行一致性檢查並整理校審問題"
+prompt = """
+啟用 interior-review 技能，對專案執行 scripts/check_project.py，再補做人工檢查項目，依「阻擋／重要／建議」分級並指派負責技能。
+專案位置（未填則用目前目錄）：{{args}}
+"""

@@ -211,6 +211,16 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
 }
 
 /* 報告專用 */
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 18px;border-radius:6px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid var(--brand)}
+.btn.pri{background:var(--brand);color:#fff}
+[data-theme=dark] .btn.pri{color:#10170f}
+.btn.pri:hover{background:var(--brand2)}
+.btn.sec{background:transparent;color:var(--brand)}
+.btn.sec:hover{background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.related{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+@media (max-width:639px){.actions .btn{flex:1}}
+@media print{.actions{display:none}}
 table.cards td>code{justify-self:start}
 .cover{margin-top:4px}
 .cover h1{font-size:clamp(28px,4.6vw,42px)}
@@ -250,6 +260,11 @@ figure.narrow img{max-width:760px}
     <dt>使用說明書</dt><dd><a href="https://cschangtw.github.io/Interior_Design_Agent/docs/manual/" target="_blank" rel="noopener">https://cschangtw.github.io/Interior_Design_Agent/docs/manual/</a></dd>
     <dt>授權</dt><dd>MIT</dd>
   </dl>
+  <div class="actions">
+    <a class="btn pri" href="#s1">開始閱讀</a>
+    <a class="btn sec" href="https://cschangtw.github.io/Interior_Design_Agent/docs/manual/" target="_blank" rel="noopener">使用說明書</a>
+  </div>
+  <p class="related">安裝方式與操作步驟見《室內設計 Agent 使用說明書》（IDA-OM-2026-01），可安裝為 App 離線閱讀。</p>
 </section>
 
 <div class="abstract">
@@ -590,7 +605,7 @@ figure.narrow img{max-width:760px}
 <li>Autodesk MCP Server Help。<a href="https://help.autodesk.com/view/ADSKMCP/ENG/" target="_blank" rel="noopener">https://help.autodesk.com/view/ADSKMCP/ENG/</a></li>
 </ol>
 
-<footer><span>AI土建工程應用•技術報告　IDA-TR-2026-01</span><span>室內設計 Agent 規劃設計　版次 1.0　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
+<footer><span>AI土建工程應用•技術報告　IDA-TR-2026-01</span><span>室內設計 Agent 規劃設計　版次 1.0　<a href="https://cschangtw.github.io/Interior_Design_Agent/docs/manual/" target="_blank" rel="noopener">使用說明書</a>　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
 </main>
 </div>
 

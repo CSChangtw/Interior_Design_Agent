@@ -1,0 +1,35 @@
+{
+  "name": "interior-design-agent",
+  "title": "室內設計 Agent",
+  "prefix": "interior",
+  "domain": "住宅室內裝修設計",
+  "description": "室內設計 Agent：各技能各管一段，從需求、現況、平面到預算、校審與交付。",
+  "owner": "CSChangtw",
+  "repo": "Interior_Design_Agent",
+  "version": "0.1.0",
+  "doc_code": "IDA",
+  "stages": [
+    {"id": "brief",  "label": "需求", "dir": "01_brief",   "gate": "任務書經使用者確認；預算範圍、必要空間已定",
+     "triggers": "訪談業主、寫任務書、整理需求與預算", "inputs": ["使用者訪談"], "outputs": ["01_brief/brief.md"], "deps": []},
+    {"id": "layout", "label": "平面", "dir": "03_layout",  "gate": "rooms.csv 完成；方案取捨已記錄並選定",
+     "triggers": "平面配置、動線、空間面積", "inputs": ["01_brief/brief.md"], "outputs": ["03_layout/rooms.csv"], "deps": ["brief"]},
+    {"id": "finishes", "label": "材料", "dir": "06_finishes", "gate": "每個空間的地、牆、頂皆有編碼",
+     "triggers": "選材料、材料表、損耗", "inputs": ["03_layout/rooms.csv"], "outputs": ["06_finishes/finishes.csv"], "deps": ["layout"]},
+    {"id": "cost",   "label": "預算", "dir": "12_cost",    "gate": "BOQ 涵蓋所有編碼；總價落在預算範圍或已說明",
+     "triggers": "估價、預算、工程量、變更追加減", "inputs": ["06_finishes/finishes.csv", "12_cost/unit_prices.csv"], "outputs": ["12_cost/boq_v1.csv"], "deps": ["finishes"]},
+    {"id": "review", "label": "校審", "dir": "13_review",  "gate": "無阻擋級問題",
+     "triggers": "送審前檢查、一致性、校對", "inputs": ["全部"], "outputs": ["13_review/review_v1.md"], "deps": ["cost"]}
+  ],
+  "tables": {
+    "rooms":    {"path": "03_layout/rooms.csv",       "header": "code,name,area_m2,notes", "prefix": "R-", "stage": "layout"},
+    "finishes": {"path": "06_finishes/finishes.csv",  "header": "code,room_id,surface,material,area_m2,loss_rate,notes", "prefix": "F-", "stage": "finishes"},
+    "prices":   {"path": "12_cost/unit_prices.csv",   "header": "code,item,unit,unit_price,source,date", "stage": "cost"}
+  },
+  "refs": [
+    {"table": "finishes", "column": "room_id", "to": "rooms", "level": "阻擋"},
+    {"table": "finishes", "column": "code",    "to": "prices", "level": "重要"}
+  ],
+  "positive": [
+    {"table": "finishes", "column": "area_m2", "level": "重要"}
+  ]
+}

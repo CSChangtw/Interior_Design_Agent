@@ -131,6 +131,15 @@ python3 docs/manual-src/build.py   # 圖片以 base64 內嵌，輸出 docs/manua
 ```
 發布新版時，請把 `docs/manual/sw.js` 裡的快取名稱（ida-manual-v12）加一號。
 
+## 設計 Agent 的技能 `meta/agent-designer`
+
+本專案的開發流程整理成一個可重複使用的技能：給它一個領域的工作流程（例如一張「N 個技能」的流程圖），就能依同樣做法產出可安裝的多技能 Agent。
+
+- 流程：需求拆解 → 規格檔 `agent.json` → 產生外掛骨架 → 撰寫技能 → 腳本 → 示範案例與全流程模擬 → 使用說明書（PWA）→ 技術報告 → 跨平台安裝包 → MCP 接入 → GitHub 發布 → 清查。
+- 工具：`scaffold_agent.py`（由規格產生外掛骨架，含三個平台設定檔、總控與各階段技能、通用檢查腳本）、`lint_skills.py`（檢查技能檔）、`new_doc.py`（說明書與報告骨架，六項版面要求已內建）、`check_doc.js`（五種螢幕寬度的版面與體例檢查）。
+- 安裝：把 `meta/agent-designer` 複製到 `~/.claude/skills/`，或上傳 `agent-designer.skill`。
+- 本資料夾不在 `skills/` 下，安裝室內設計 Agent 時不會一起載入。
+
 ## 授權
 
 本專案以 [MIT 授權](LICENSE) 釋出。示範專案的單價為估算值，機電內容不能取代技師簽證設計，詳見說明書第 11 章。

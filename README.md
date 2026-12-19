@@ -101,4 +101,8 @@ cd docs/manual && python3 -m http.server 8080   # 瀏覽器開 http://localhost:
 ```bash
 python3 docs/manual-src/build.py   # 圖片以 base64 內嵌，輸出 docs/manual/index.html
 ```
-發布新版時，請把 `docs/manual/sw.js` 裡的快取名稱（ida-manual-v4）加一號。
+發布新版時，請把 `docs/manual/sw.js` 裡的快取名稱（ida-manual-v5）加一號。
+
+## 授權
+
+本專案以 [MIT 授權](LICENSE) 釋出。示範專案的單價為估算值，機電內容不能取代技師簽證設計，詳見說明書第 11 章。

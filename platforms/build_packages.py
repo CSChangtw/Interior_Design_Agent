@@ -114,6 +114,7 @@ description: 室內設計 Agent。住宅室內設計從需求、現況、平面�
         files[f"references/{k}.md"] = f"> 何時使用：{desc}\n\n" + localize(body, "scripts/", "references/PROJECT_MODEL.md")
     for s in SCRIPTS:
         files[f"scripts/{s}"] = read(os.path.join(ROOT, "scripts", s))
+    files["LICENSE"] = read(os.path.join(ROOT, "LICENSE"))
     folder = os.path.join(out, "interior-design-agent")
     for rel, txt in files.items():
         write(os.path.join(folder, rel), txt)

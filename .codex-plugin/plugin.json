@@ -34,5 +34,6 @@
     "logo": "./assets/logo.png",
     "composerIcon": "./assets/logo-small.png",
     "websiteURL": "https://cschangtw.github.io/Interior_Design_Agent/"
-  }
+  },
+  "license": "MIT"
 }

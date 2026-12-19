@@ -253,7 +253,7 @@ figure.narrow img{max-width:760px}
 <main id="main">
 
 <section class="cover" id="top">
-  <div class="no"><span>報告編號 IDA-TR-2026-01</span><span>版次 1.0</span><span>2026 年 12 月</span><span>類別 技術報告</span></div>
+  <div class="no"><span>報告編號 IDA-TR-2026-01</span><span>版次 1.1</span><span>2026 年 12 月</span><span>類別 技術報告</span></div>
   <h1>室內設計 Agent 規劃設計</h1>
   <p class="subt">以技能分工、統一專案模型與程式計算建構的室內裝修設計助理</p>
   <dl class="meta">
@@ -271,7 +271,7 @@ figure.narrow img{max-width:760px}
 
 <div class="abstract">
   <h2>摘要</h2>
-  本報告說明「室內設計 Agent」的規劃與設計。系統以 15 個<b class="t">技能（Skill）</b>對應住宅室內設計的作業階段，由<b class="t">總控</b>技能管理階段順序、<b class="t">閘門</b>與變更。所有技能共用一份<b class="t">統一專案模型</b>：空間只在 <code>rooms.csv</code> 定義一次，材料、燈具、櫃體、機電點位與家具以<b class="t">編碼</b>互相引用。工程量、金額與一致性檢核交給 Python 腳本計算，不由語言模型推估。平面幾何另存於 <code>plan.json</code>，可匯出 DXF，或經 <b class="t">MCP</b> 畫入 AutoCAD。同一套技能可部署到 Claude Code、Codex、Gemini CLI，以及 ChatGPT、Gemini 網頁版。以兩房示範案驗證：衣櫃加寬並加裝插座的變更，檢核程式先列出缺漏的電源點位，補正後算出追加 17,800 元。
+  本報告說明「室內設計 Agent」的規劃與設計。系統以 15 個<b class="t">技能（Skill）</b>對應住宅室內設計的作業階段，由<b class="t">總控</b>技能管理階段順序、<b class="t">閘門</b>與變更。所有技能共用一份<b class="t">統一專案模型</b>：空間只在 <code>rooms.csv</code> 定義一次，材料、燈具、櫃體、機電點位與家具以<b class="t">編碼</b>互相引用。工程量、金額與一致性檢核交給 Python 腳本計算，不由語言模型推估。平面幾何另存於 <code>plan.json</code>，可匯出 DXF，或經 <b class="t">MCP</b> 畫入 AutoCAD。同一套技能可部署到 Claude Code、Codex、Gemini CLI，以及 ChatGPT、Gemini 網頁版。以兩房示範案模擬從需求訪談到交付的完整流程：15 個技能各產出一次，過程中兩個漏項在出圖前被檢核程式列出；衣櫃加寬並加裝插座的變更算出追加 17,800 元，最終檢核無阻擋。
   <p style="margin:10px 0 0"><b>關鍵詞</b>　室內設計、AI 代理、技能、單一資料來源、工程量清單、變更管理、MCP、AutoCAD</p>
 </div>
 
@@ -361,7 +361,7 @@ figure.narrow img{max-width:760px}
 <tr><td class="nw">技能</td><td><code>skills/interior-*/SKILL.md</code></td><td class="nw">15 份，582 行</td><td>每份規定一個階段的流程、產出格式與交接對象</td></tr>
 <tr><td class="nw">共用規範</td><td><code>shared/</code></td><td class="nw">2 份，190 行</td><td>資料模型與編碼規則；設計軟體接入原則</td></tr>
 <tr><td class="nw">腳本</td><td><code>scripts/</code></td><td class="nw">6 支，1,190 行</td><td>建立專案、預算、檢核、幾何、CAD 匯出</td></tr>
-<tr><td class="nw">示範專案</td><td><code>examples/sample-apartment/</code></td><td class="nw">5 個空間</td><td>已填資料的兩房住宅，可直接執行腳本</td></tr>
+<tr><td class="nw">示範專案</td><td><code>examples/sample-apartment/</code></td><td class="nw">5 個空間、30 個檔案</td><td>15 個階段產出齊全的兩房住宅，可直接執行腳本</td></tr>
 <tr><td class="nw">平台設定</td><td><code>.claude-plugin/</code> 等</td><td class="nw">5 種平台</td><td>外掛清單、擴充套件、MCP 設定、網頁版安裝包</td></tr>
 </tbody></table></div>
 
@@ -538,7 +538,8 @@ figure.narrow img{max-width:760px}
 
 <h2 id="s11"><span class="n">11</span>驗證</h2>
 <h3 id="s11-1"><span class="n">11.1</span>示範案例</h3>
-<p>示範案為台北市 28 坪兩房住宅（虛擬），室內淨面積 58.4 m²，分為玄關、客餐廳、主臥、次臥、衛浴五個空間。資料包含材料、燈具、櫃體、機電點位、家具、單價與平面幾何。v1 到 v2 的變更為主臥衣櫃由 2400 mm 加寬到 3000 mm 並加裝充電插座。</p>
+<p>示範案為台北市信義區 28 坪兩房中古屋（虛擬），室內淨面積 58.4 m²，分為玄關、客餐廳、主臥、次臥／書房、衛浴五個空間。使用者為夫妻兩人與一隻貓，先生每週在家工作 3 天；主要問題是衛浴漏水到樓下、舊書房木隔間讓客廳採光不足。任務書訂的預算為 105–125 萬元（含管理費、稅、預備金，不含家電與設計費）。</p>
+<p>案子從 2026-11-02 需求訪談開始，到 2026-12-19 發圖交付，15 個技能全部執行一次。中途業主要求主臥衣櫃由 2,400 mm 加寬到 3,000 mm 並加裝充電插座，形成變更單 CR-01，預算由 v1 升為 v2。</p>
 <p class="tcap"><b>表 11</b>示範案 v2 預算</p>
 <div class="tblw"><table>
 <thead><tr><th>分類</th><th style="text-align:right">金額（元）</th><th style="text-align:right">佔小計</th></tr></thead>
@@ -554,11 +555,43 @@ figure.narrow img{max-width:760px}
 </tbody></table></div>
 <p>估算或參考單價佔小計 86.0%，<b class="k">示範金額只能用來驗證計算流程，不能作為報價依據</b>。</p>
 
-<h3 id="s11-2"><span class="n">11.2</span>測試項目與結果</h3>
-<p class="tcap"><b>表 12</b>測試結果</p>
+<h3 id="s11-2"><span class="n">11.2</span>全流程模擬</h3>
+<p>表 12 列出各階段的完成日、產出與閘門。每個階段結束時都在 <code>project.json</code> 寫入交接紀錄，全案共 17 筆；方案取捨與業主確認另記為 5 筆決策。</p>
+<p class="tcap"><b>表 12</b>示範案各階段產出與閘門</p>
+<div class="tblw"><table class="cards l6">
+<thead><tr><th>階段</th><th>完成日</th><th>產出</th><th>閘門與紀錄</th></tr></thead>
+<tbody>
+<tr><td class="nw">需求</td><td class="nw">11-04</td><td>任務書 v1：MoSCoW 優先級、收納量化、預算範圍</td><td>業主確認後才進入現況</td></tr>
+<tr><td class="nw">現況</td><td class="nw">11-05</td><td>尺寸表、問題清單、<code>existing.csv</code> 7 項</td><td>大樑下 2,450 mm，之後限制天花與櫃高</td></tr>
+<tr><td class="nw">平面</td><td class="nw">11-12</td><td>方案 A／B 比較、<code>rooms.csv</code> 5 間、<code>plan.json</code></td><td>業主選方案 A；圖面面積與表列相差 1% 以內</td></tr>
+<tr><td class="nw">概念</td><td class="nw">11-16</td><td><code>concept.md</code>、色彩 5 色（60／30／10）</td><td>業主確認色彩與色溫分區</td></tr>
+<tr><td class="nw">表現</td><td class="nw">11-20</td><td>客餐廳一個視角的提示詞與 Scene Spec</td><td>畫面元素皆對應編碼（可選階段）</td></tr>
+<tr><td class="nw">材料</td><td class="nw">11-24</td><td><code>finishes.csv</code> 20 項</td><td>每空間地、牆、頂、踢腳齊全</td></tr>
+<tr><td class="nw">照明</td><td class="nw">11-26</td><td><code>lighting.csv</code> 6 組：崁燈 20 盞、燈帶 12 m</td><td>檢核列出燈帶迴路 C3 無開關，調光開關改為 <code>C2|C3</code></td></tr>
+<tr><td class="nw">定制</td><td class="nw">11-28</td><td><code>joinery.csv</code> 3 件，以尺計價</td><td>櫃高 2,400 低於樑下</td></tr>
+<tr><td class="nw">機電</td><td class="nw">12-01</td><td><code>mep_points.csv</code> 8 點</td><td>電視櫃插座以 linked_code 連結</td></tr>
+<tr><td class="nw">軟裝</td><td class="nw">12-03</td><td><code>ffe.csv</code> 4 項</td><td>沙發長 2,200，註明拆腳進電梯</td></tr>
+<tr><td class="nw">圖紙</td><td class="nw">12-08</td><td>圖紙目錄 4 張、<code>D-A-103.dxf</code></td><td>目錄引用的編碼皆存在</td></tr>
+<tr><td class="nw">預算 v1</td><td class="nw">12-10</td><td>總計 1,124,393</td><td>落在預算範圍內</td></tr>
+<tr><td class="nw">變更 CR-01</td><td class="nw">12-15～17</td><td>J-03 加寬、新增 M-E-07、預算 v2 總計 1,145,442</td><td>檢核先擋下缺插座；補正後追加 17,800 元，業主簽核</td></tr>
+<tr><td class="nw">校審</td><td class="nw">12-18</td><td><code>review_v2.md</code>：5 項皆已修正或確認</td><td>阻擋 0、重要 0、建議 0</td></tr>
+<tr><td class="nw">交付</td><td class="nw">12-19</td><td>發圖 5 張、施工交底、送樣 5 項核可、變更紀錄</td><td>紀錄齊全</td></tr>
+</tbody></table></div>
+<figure><img src="{{img:r9}}" alt="全案完成時的進度看板" loading="lazy"><figcaption><b>圖 9</b>示範案完成時的進度看板</figcaption></figure>
+<p>全流程的觀察：</p>
+<ul>
+<li><b class="k">兩個漏項都在出圖前被程式檢出</b>：燈帶迴路沒有開關、加寬後的衣櫃沒有電源。兩者都屬於實務上常到施工現場才發現的問題。</li>
+<li>衣櫃寬度只在 <code>joinery.csv</code> 改了一次；平面圖、預算、圖紙目錄依它重新產生，沒有手動同步的步驟。</li>
+<li>閘門讓業主在任務書、平面方案、色彩、變更單四個點明確確認，確認內容都留在決策紀錄中。</li>
+</ul>
+<p>逐步的對話、檔案摘錄與重現指令見使用說明書<a href="https://cschangtw.github.io/Interior_Design_Agent/docs/manual/#sA" target="_blank" rel="noopener">附錄 A</a>。</p>
+
+<h3 id="s11-3"><span class="n">11.3</span>測試項目與結果</h3>
+<p class="tcap"><b>表 13</b>測試結果</p>
 <div class="tblw"><table class="cards l6">
 <thead><tr><th>項目</th><th>方法</th><th>結果</th></tr></thead>
 <tbody>
+<tr><td class="nw">全流程</td><td>示範案 15 個階段產出齊全後執行檢核</td><td>阻擋 0、重要 0、建議 0，回傳碼 0</td></tr>
 <tr><td class="nw">變更偵測</td><td>移除插座點位 M-E-07 後執行檢核</td><td>回報阻擋 1 項，回傳碼 1</td></tr>
 <tr><td class="nw">追加減</td><td>v2 與 v1 比較</td><td>J-03 +16,000、M-E-07 +1,800，合計 +17,800</td></tr>
 <tr><td class="nw">平面幾何</td><td>放入 5 類錯誤：不存在的牆、未知編碼、面積差 19%、衣櫃超出房間、燈具數量不符</td><td>全部檢出（阻擋 2、重要 3）</td></tr>
@@ -569,7 +602,7 @@ figure.narrow img{max-width:760px}
 <tr><td class="nw">外掛驗證</td><td><code>claude plugin validate</code></td><td>通過</td></tr>
 </tbody></table></div>
 
-<h3 id="s11-3"><span class="n">11.3</span>程式清查</h3>
+<h3 id="s11-4"><span class="n">11.4</span>程式清查</h3>
 <p>全面清查後修正的問題包括：版本比較時可能比到剛覆寫的檔案；版本號「2」與「v2」被視為不同檔名；牆的中間點落在直線上時，牆線縮成一點；平面檔格式錯誤時匯出程式直接中斷；輸出的 CSV 用 Excel 開啟出現亂碼；Windows 繁中命令列印出 m² 時中斷。修正後示範案的檢核、預算與 DXF 輸出與修正前逐字相同。</p>
 
 <h2 id="s12"><span class="n">12</span>限制與後續工作</h2>
@@ -591,12 +624,12 @@ figure.narrow img{max-width:760px}
 </ol>
 
 <h2 id="s13"><span class="n">13</span>結論</h2>
-<p>本系統把住宅室內設計拆成 15 個技能，以統一專案模型串接，並把計算與檢核交給程式。示範案顯示，單一修改可以被追到所有受影響的資料表：缺漏的電源點位在出圖前被檢出，變更金額逐項列出。資料保存在 CSV 與 JSON，不綁定特定 AI 平台或繪圖軟體；目前已能部署到五種平台，並以 DXF 與 MCP 兩條路線輸出到 AutoCAD。後續重點是實機驗證 CAD 接入，以及擴充單價庫與審查規則。</p>
+<p>本系統把住宅室內設計拆成 15 個技能，以統一專案模型串接，並把計算與檢核交給程式。示範案從需求走到交付，顯示單一修改可以被追到所有受影響的資料表：燈帶迴路與衣櫃電源兩個漏項在出圖前被檢出，變更金額逐項列出。資料保存在 CSV 與 JSON，不綁定特定 AI 平台或繪圖軟體；目前已能部署到五種平台，並以 DXF 與 MCP 兩條路線輸出到 AutoCAD。後續重點是實機驗證 CAD 接入，以及擴充單價庫與審查規則。</p>
 
 <h2 id="s14"><span class="n">14</span>參考資料</h2>
 <ol class="refs">
 <li>Interior_Design_Agent 原始碼。<a href="https://github.com/CSChangtw/Interior_Design_Agent" target="_blank" rel="noopener">https://github.com/CSChangtw/Interior_Design_Agent</a></li>
-<li>室內設計 Agent 使用說明書（IDA-OM-2026-01）。<a href="https://cschangtw.github.io/Interior_Design_Agent/docs/manual/" target="_blank" rel="noopener">https://cschangtw.github.io/Interior_Design_Agent/docs/manual/</a></li>
+<li>室內設計 Agent 使用說明書（IDA-OM-2026-01），附錄 A 示範案例全流程模擬。<a href="https://cschangtw.github.io/Interior_Design_Agent/docs/manual/" target="_blank" rel="noopener">https://cschangtw.github.io/Interior_Design_Agent/docs/manual/</a></li>
 <li>Claude Code 文件。<a href="https://code.claude.com/docs" target="_blank" rel="noopener">https://code.claude.com/docs</a></li>
 <li>Model Context Protocol。<a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">https://modelcontextprotocol.io</a></li>
 <li>Gemini CLI extension reference。<a href="https://geminicli.com/docs/extensions/reference/" target="_blank" rel="noopener">https://geminicli.com/docs/extensions/reference/</a></li>
@@ -607,7 +640,7 @@ figure.narrow img{max-width:760px}
 <li>Autodesk MCP Server Help。<a href="https://help.autodesk.com/view/ADSKMCP/ENG/" target="_blank" rel="noopener">https://help.autodesk.com/view/ADSKMCP/ENG/</a></li>
 </ol>
 
-<footer><span>AI土建工程應用•技術報告　IDA-TR-2026-01</span><span>室內設計 Agent 規劃設計　版次 1.0　<a href="https://cschangtw.github.io/Interior_Design_Agent/docs/manual/" target="_blank" rel="noopener">使用說明書</a>　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
+<footer><span>AI土建工程應用•技術報告　IDA-TR-2026-01</span><span>室內設計 Agent 規劃設計　版次 1.1　<a href="https://cschangtw.github.io/Interior_Design_Agent/docs/manual/" target="_blank" rel="noopener">使用說明書</a>　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
 </main>
 </div>
 

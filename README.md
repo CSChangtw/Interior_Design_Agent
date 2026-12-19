@@ -83,7 +83,7 @@ cp -r skills/* ~/.claude/skills/
 ```bash
 cd docs/manual && python3 -m http.server 8080   # 瀏覽器開 http://localhost:8080
 ```
-也可以部署到 GitHub Pages：在 repo 的 Settings → Pages 選擇 `main` 分支的 `/docs` 資料夾，網址為 `https://cschangtw.github.io/Interior_Design_Agent/`（會自動轉到說明書）。部署後可從瀏覽器「安裝 App」。（直接雙擊開啟 index.html 可以閱讀，但沒有離線與安裝功能。）
+線上版：<https://cschangtw.github.io/Interior_Design_Agent/>（GitHub Pages，`main` 分支；發布來源選 `/`（root）或 `/docs` 都會自動轉到說明書）。部署後可從瀏覽器「安裝 App」。（直接雙擊開啟 index.html 可以閱讀，但沒有離線與安裝功能。）
 
 ### 修改說明書
 原始檔在 `docs/manual-src/`：`template.html`（內文）、`img/`（圖片）、`mockups.html`（終端機畫面與流程圖的原稿）。修改後執行：

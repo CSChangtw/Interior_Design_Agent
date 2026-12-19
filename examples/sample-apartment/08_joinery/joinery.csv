@@ -1,0 +1,4 @@
+code,room_id,item,w_mm,d_mm,h_mm,carcass,door,hardware,power,lighting,access_panel,unit,qty,notes
+J-01,R01,鞋櫃,1200,380,2400,系統板F1 18mm,木紋美耐板,緩衝鉸鍊,N,感應燈,Y,尺,4,下方懸空 250 放常穿鞋；後方弱電箱檢修板 400x400
+J-02,R02,電視櫃,2400,450,450,系統板F1 18mm,霧面烤漆,緩衝滑軌,Y,,N,尺,8,
+J-03,R03,衣櫃,3000,600,2400,系統板F1 18mm,木紋美耐板,緩衝鉸鍊|三節緩衝滑軌,Y,感應燈,N,尺,10,加寬；內設充電插座

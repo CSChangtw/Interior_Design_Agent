@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>室內設計 Agent 使用說明書｜AI土建工程應用•操作手冊</title>
+<meta name="description" content="interior-design-agent 外掛：十五項技能之架構、安裝與操作說明">
+<meta name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="室設Agent說明書">
+<style>
+:root{
+  --bg:#f7f3ea; --paper:#fffdf8; --ink:#1f1b16; --ink2:#4a4137; --muted:#7f7263; --line:#ddd3c2; --line2:#ebe4d6;
+  --term:#1f47b0;   /* 專業名詞：寶藍 */
+  --key:#cc3a0c;    /* 重點、注意：橙紅 */
+  --link:#7b2cbf;   /* 連結：紫 */
+  --code:#7a4520; --codebg:#f5ede0; /* 程式碼：棕 */
+  --accent:#3b3127; --hl:#fff1c2; --brand:#2f6b3c; --brand2:#24552f; --gold:#b08a3e;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --mono:"SFMono-Regular",Menlo,Consolas,"Noto Sans Mono CJK TC",monospace;
+  --hdr:56px; --toc:248px; --measure:46rem;
+}
+[data-theme=dark]{
+  --bg:#16130f; --paper:#1f1b16; --ink:#ece4d6; --ink2:#cbbfac; --muted:#9a8c79; --line:#3d352b; --line2:#2c261f;
+  --term:#8fa9ff; --key:#ff8a5b; --link:#c8a2ff; --code:#e2a874; --codebg:#2a231b; --accent:#e8dcc6; --hl:#4a3d1c; --brand:#7cc08c; --brand2:#9fd3ab; --gold:#d6b46a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans);letter-spacing:.01em}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* 語意色 */
+b.t,.t{color:var(--term);font-weight:700}
+b.k,strong.k,.k{color:var(--key);font-weight:700}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+code,kbd{font-family:var(--mono);font-size:.9em;color:var(--code);background:var(--codebg);padding:.08em .35em;border-radius:3px;word-break:break-word}
+pre{font-family:var(--mono);font-size:13.5px;line-height:1.65;color:var(--code);background:var(--codebg);border:1px solid var(--line);border-left:3px solid var(--code);border-radius:4px;padding:12px 14px;margin:10px 0 16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre .c{color:var(--muted)}
+pre code{background:none;padding:0;font-size:inherit}
+
+/* 頁首 */
+.hdr{position:sticky;top:0;z-index:40;height:var(--hdr);display:flex;align-items:center;gap:10px;
+  padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr .series{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:var(--accent);white-space:nowrap;letter-spacing:.04em;text-decoration:none}
+.mk{width:30px;height:30px;flex:none;background:url({{img:mark}}) center/contain no-repeat}
+.hdr .series .code{color:var(--muted);font-weight:400;margin-left:2px}
+.hdr .sp{flex:1}
+.ibtn{display:inline-flex;align-items:center;gap:6px;height:36px;min-width:36px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink2);font:inherit;font-size:13px;cursor:pointer}
+@media (hover:hover){.ibtn:hover{color:var(--ink);border-color:var(--muted)}}
+.ibtn svg{width:17px;height:17px}
+#installBtn[hidden]{display:none}
+.sbox{position:relative;width:min(320px,34vw)}
+.sbox input{width:100%;height:36px;padding:0 10px 0 32px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px}
+.sbox input:focus{outline:2px solid var(--term);outline-offset:-1px}
+.sbox>svg{position:absolute;left:9px;top:10px;width:16px;height:16px;color:var(--muted)}
+.results{position:absolute;top:42px;right:0;left:0;max-height:60vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 30px -12px rgba(0,0,0,.3);padding:4px;display:none}
+.results.on{display:block}
+.results a{display:block;padding:7px 10px;border-radius:4px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.5}
+.results a small{display:block;color:var(--muted);font-size:12px}
+.results a:hover,.results a.cur{background:var(--line2)}
+.results .none{padding:10px;color:var(--muted);font-size:14px}
+#sToggle{display:none}
+
+/* 版面 */
+.layout{display:grid;grid-template-columns:var(--toc) minmax(0,1fr);max-width:1180px;margin:0 auto}
+.side{position:sticky;top:var(--hdr);height:calc(100dvh - var(--hdr));overflow:auto;padding:28px 12px 40px 20px;border-right:1px solid var(--line)}
+.side .lbl{font-size:12px;color:var(--muted);letter-spacing:.12em;margin:0 0 10px 8px}
+.tocl{list-style:none;margin:0;padding:0}
+.tocl a{display:block;padding:5px 10px;border-radius:4px;color:var(--ink2);text-decoration:none;font-size:14px;line-height:1.45}
+@media (hover:hover){.tocl a:hover{background:var(--line2);color:var(--ink)}}
+.tocl a.on{color:var(--term);font-weight:700;background:var(--line2)}
+.tocl .n{color:var(--muted);margin-right:.55em;font-weight:400}
+.tocl a.on .n{color:inherit}
+.tocl .l3 a{padding-left:24px;font-size:13px;color:var(--muted)}
+.tocl .l3 a.on{color:var(--term)}
+main{padding:36px clamp(18px,5vw,56px) 96px;min-width:0}
+main>*{max-width:var(--measure)}
+main>figure,main>.wide,main>.tblw{max-width:min(100%,56rem)}
+
+/* 封面 */
+.cover{border-top:3px solid var(--accent);border-bottom:1px solid var(--line);padding:22px 0 26px;margin-bottom:10px}
+.cover .no{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--muted)}
+.cover h1{font-family:var(--serif);font-size:clamp(26px,4.2vw,38px);line-height:1.3;margin:14px 0 6px;letter-spacing:.03em}
+.cover .subt{font-size:clamp(15px,2vw,17px);color:var(--ink2);margin:0 0 18px}
+.meta{display:grid;grid-template-columns:7em 1fr;gap:4px 14px;font-size:14px;margin:0}
+.meta dt{color:var(--muted)} .meta dd{margin:0}
+.abstract{background:var(--paper);border:1px solid var(--line);padding:14px 18px;margin:22px 0 0;font-size:15px}
+.abstract h2{all:unset;display:block;font-weight:700;font-size:14px;letter-spacing:.2em;color:var(--muted);margin-bottom:4px}
+
+
+/* 首頁 */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;margin:0;padding:0}
+main>.home{max-width:none}
+.home{position:relative;min-height:calc(100dvh - var(--hdr) - 36px);display:grid;grid-template-columns:minmax(220px,360px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding:8px 0 36px;border-bottom:1px solid var(--line)}
+.home .logo{width:100%;aspect-ratio:1;background:url({{img:logo}}) center/contain no-repeat;filter:drop-shadow(0 18px 28px rgba(40,60,30,.18))}
+.home .eyebrow{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.home .eyebrow b{color:var(--brand);font-weight:700}
+.home h1{font-family:var(--serif);font-size:clamp(28px,4.4vw,44px);line-height:1.25;margin:12px 0 8px;letter-spacing:.03em}
+.home .subt{font-size:clamp(15px,1.8vw,17px);color:var(--ink2);margin:0 0 18px}
+.home .rule{height:3px;width:64px;background:linear-gradient(90deg,var(--brand) 0 70%,var(--gold) 70%);margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:6px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid var(--brand)}
+.btn.pri{background:var(--brand);color:#fff}
+[data-theme=dark] .btn.pri{color:#10170f}
+.btn.pri:hover{background:var(--brand2)}
+.btn.sec{background:transparent;color:var(--brand)}
+.btn.sec:hover{background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 0;max-width:none!important}
+.entry{display:block;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:4px;padding:12px 14px 13px;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+@media (hover:hover){.entry:hover{border-color:var(--brand);transform:translateY(-1px)}}
+.entry .en{font-size:12px;color:var(--muted)}
+.entry b{display:block;font-size:15.5px;margin:1px 0 2px}
+.entry span{display:block;font-size:13.5px;color:var(--ink2);line-height:1.55}
+main>.abstract{margin-top:28px}
+@media (max-width:1023px){.home{grid-template-columns:minmax(180px,280px) minmax(0,1fr);min-height:auto;padding-top:12px}.entries{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:639px){
+  .home{grid-template-columns:1fr;gap:12px;text-align:left;padding-bottom:28px}
+  .home .logo{width:min(52vw,210px);margin:4px auto 6px}
+  .home .eyebrow b{display:none}
+  .actions .btn{flex:1}
+  .entries{grid-template-columns:1fr 1fr;gap:8px}
+  .entry{padding:10px 11px}
+  .entry span{display:none}
+}
+
+/* 章節 */
+h2{font-family:var(--serif);font-size:clamp(21px,2.6vw,25px);line-height:1.4;margin:56px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:30px 0 8px}
+h2 .n,h3 .n{color:var(--muted);font-family:var(--sans);font-weight:700;margin-right:.5em}
+p{margin:0 0 14px}
+ul,ol{padding-left:1.4em;margin:0 0 14px}
+li{margin:3px 0}
+
+.note{border-left:3px solid var(--key);background:var(--paper);padding:10px 14px;margin:14px 0 18px;font-size:15px}
+.note.plain{border-left-color:var(--line)}
+.note>b:first-child{margin-right:.4em}
+
+/* 圖 */
+figure{margin:18px 0 26px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#efe9dc;cursor:zoom-in}
+figure.narrow img{max-width:520px}
+figure.phone img{max-width:620px;border:0;background:none}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+figcaption b{color:var(--ink2);margin-right:.5em}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(10,8,6,.86);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* 表 */
+.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 6px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+th{background:var(--line2);font-weight:700;color:var(--ink2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.tcap{font-size:13.5px;color:var(--muted);margin:16px 0 0}
+.tcap b{color:var(--ink2);margin-right:.5em}
+td.nw{white-space:nowrap}
+
+/* 步驟 */
+ol.steps{counter-reset:s;list-style:none;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding-left:2.4em;margin:0 0 14px}
+ol.steps>li::before{content:counter(s) ".";position:absolute;left:0;top:0;font-weight:700;color:var(--muted)}
+
+/* 互動：變更影響 */
+.impact{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:12px 0 18px}
+.impact label{font-size:14px;color:var(--ink2)}
+select{font:inherit;font-size:14px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:13px;padding:3px 9px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}
+.chip.src{border-color:var(--ink2);color:var(--ink);font-weight:700}
+.chip.hit{border-color:var(--key);color:var(--key);font-weight:700}
+#impactTxt{font-size:14px;margin-top:10px}
+
+details.faq{border-bottom:1px solid var(--line);padding:2px 0}
+details.faq summary{cursor:pointer;padding:10px 0;font-weight:700;list-style-position:outside}
+details.faq>div{padding:0 0 12px;font-size:15px;color:var(--ink2)}
+
+.lv{display:inline-block;font-size:12.5px;font-weight:700;padding:0 6px;border:1px solid;border-radius:3px;white-space:nowrap}
+.lv.r{color:var(--key)} .lv.y{color:#a26a00} .lv.b{color:var(--term)}
+[data-theme=dark] .lv.y{color:#e2b04f}
+
+.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%{background:var(--hl)}100%{background:transparent}}
+footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+
+/* 浮標目錄（手機、平板） */
+.fab{display:none;position:fixed;z-index:50;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));
+  height:48px;padding:0 16px 0 14px;border-radius:24px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  box-shadow:0 8px 24px -8px rgba(0,0,0,.35);font:inherit;font-size:14px;font-weight:700;align-items:center;gap:8px;cursor:pointer}
+.fab svg{width:18px;height:18px}
+.fab .cur{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;color:var(--muted);font-size:13px}
+.fab .ring{width:22px;height:22px}
+.fab .ring circle{fill:none;stroke-width:3}
+#ring{stroke:var(--brand)}
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet{position:fixed;z-index:70;background:var(--paper);border:1px solid var(--line);box-shadow:0 -10px 30px -10px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;transition:transform .22s ease}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700}
+.sheet .body{overflow:auto;padding:8px 8px calc(16px + env(safe-area-inset-bottom))}
+.sheet .tocl a{font-size:15px;padding:9px 12px}
+.sheet .tocl .l3 a{font-size:14px;padding:7px 12px 7px 28px}
+.open .scrim{opacity:1;pointer-events:auto}
+
+/* 平板（640–1023）：右側抽屜 */
+@media (max-width:1023px){
+  .layout{grid-template-columns:1fr}
+  .side{display:none}
+  .fab{display:inline-flex}
+  .sheet{top:0;right:0;bottom:0;width:min(360px,86vw);border-radius:0;transform:translateX(105%)}
+  .open .sheet{transform:none}
+  main{padding-top:28px}
+  main>*{max-width:100%}
+}
+/* 手機（<640）：底部面板 */
+@media (max-width:639px){
+  body{font-size:15.5px}
+  :root{--hdr:52px}
+  .hdr .series .code{display:none}
+  .hdr .series{font-size:13.5px}
+  .sbox{display:none;position:fixed;top:var(--hdr);left:0;right:0;width:auto;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .sbox.on{display:block}
+  .sbox>svg{left:21px;top:18px}
+  .results{left:12px;right:12px;top:52px}
+  #sToggle{display:inline-flex}
+  #installBtn .lbl{display:none}
+  .sheet{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-radius:14px 14px 0 0;transform:translateY(105%)}
+  .sheet header::before{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;border-radius:2px;background:var(--line);transform:translateX(-50%)}
+  .sheet header{position:relative;padding-top:16px}
+  .fab .cur{display:none}
+  main{padding:22px 16px 110px}
+  h2{margin-top:44px}
+  .meta{grid-template-columns:5.5em 1fr}
+  pre{font-size:12.5px}
+  /* 技能表：改為卡片 */
+  table.cards thead{display:none}
+  table.cards,table.cards tbody,table.cards tr,table.cards td{display:block;width:100%}
+  table.cards tr{border-bottom:1px solid var(--line);padding:10px 12px}
+  table.cards td{border:0;padding:2px 0;display:grid;grid-template-columns:3.6em 1fr;column-gap:8px}
+  table.cards td::before{content:attr(data-l);color:var(--muted);font-size:13px;padding-top:2px}
+  table.cards td:first-child{display:block;margin-bottom:4px}
+  table.cards td:first-child::before{display:none}
+}
+/* 桌機寬螢幕 */
+@media (min-width:1280px){ :root{--toc:270px} }
+
+@media print{
+  .hdr,.side,.fab,.sheet,.scrim,.impact,.lb{display:none!important}
+  .layout{display:block} body{background:#fff;font-size:11pt}
+  main{padding:0} main>*{max-width:100%}
+  details.faq>div{display:block} h2{break-after:avoid} figure,table{break-inside:avoid}
+  a{color:var(--link)} a[href^=http]::after{content:" (" attr(href) ")";font-size:9pt}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a class="series" href="#home" aria-label="回到首頁"><span class="mk" aria-hidden="true"></span>AI土建工程應用•操作手冊<span class="code">IDA-OM-2026-01</span></a>
+  <div class="sp"></div>
+  <div class="sbox" id="sbox">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="搜尋本文（/）" autocomplete="off" aria-label="搜尋本文">
+    <div class="results" id="results" role="listbox"></div>
+  </div>
+  <button class="ibtn" id="sToggle" aria-label="搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <button class="ibtn" id="themeBtn" aria-label="切換深淺色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <button class="ibtn" id="installBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg><span class="lbl">安裝</span></button>
+</header>
+
+<div class="layout">
+<aside class="side" aria-label="目錄"><div class="lbl">目錄</div><ul class="tocl" id="tocSide"></ul></aside>
+
+<main id="main">
+
+<section class="home" aria-labelledby="home">
+  <h2 id="home" class="vh">首頁</h2>
+  <div class="logo" role="img" aria-label="Interior Design Agent 標誌"></div>
+  <div>
+    <div class="eyebrow"><b>AI土建工程應用•操作手冊</b><span>手冊編號 IDA-OM-2026-01</span><span>版次 1.0</span><span>2026 年 12 月</span></div>
+    <h1>室內設計 Agent<br>使用說明書</h1>
+    <div class="rule"></div>
+    <p class="subt">interior-design-agent 外掛：十五項技能的架構、安裝與操作</p>
+    <dl class="meta">
+      <dt>適用對象</dt><dd>室內設計師、工務人員、估算人員</dd>
+      <dt>執行環境</dt><dd>Claude Code；Python 3.8 以上</dd>
+      <dt>示範案例</dt><dd>台北市 28 坪兩房住宅（虛擬案例）</dd>
+    </dl>
+    <div class="actions">
+      <a class="btn pri" href="#s1">開始閱讀</a>
+      <button class="btn sec" id="homeInstall" type="button">安裝到裝置</button>
+    </div>
+  </div>
+</section>
+
+<nav class="entries" aria-label="主要章節">
+  <a class="entry" href="#s2"><span class="en">第 2 章</span><b>安裝</b><span>環境需求與載入外掛的步驟</span></a>
+  <a class="entry" href="#s3"><span class="en">第 3 章</span><b>架構與工作流程</b><span>階段順序、閘門與資料流向</span></a>
+  <a class="entry" href="#s4"><span class="en">第 4 章</span><b>技能說明</b><span>15 個技能的職責與產出</span></a>
+  <a class="entry" href="#s5"><span class="en">第 5 章</span><b>操作範例</b><span>新案、局部修改、超預算、送審</span></a>
+  <a class="entry" href="#s7"><span class="en">第 7 章</span><b>輔助腳本</b><span>建立專案、計算預算、一致性檢查</span></a>
+  <a class="entry" href="#s8"><span class="en">第 8 章</span><b>變更管理</b><span>修改後哪些階段需要重做</span></a>
+</nav>
+
+<div class="abstract">
+  <h2>摘要</h2>
+  本文說明 interior-design-agent 的組成與使用方式。這個外掛在 <b class="t">Claude Code</b> 中提供 15 個<b class="t">技能（Skill）</b>，依室內設計的作業階段分工，從需求、現況、平面一路到校審與交付，並由<b class="t">總控</b>技能管理階段與版本。各技能共用同一份<b class="t">統一專案模型</b>；預算與一致性檢查由程式計算，不靠模型推估。完整專案從總控開始；只修改單一項目時，可以直接調用對應技能。
+</div>
+
+<h2 id="s1"><span class="n">1</span>概述</h2>
+<h3 id="s1-1"><span class="n">1.1</span>目的與範圍</h3>
+<p>本外掛把住宅室內設計從需求訪談到交付的作業拆成獨立段落，每段由一個技能負責，並規定輸入、產出與交接方式。目的是讓每次修改都有依據可查：改了哪裡、影響哪些圖表、費用差多少。</p>
+<p>適用範圍為住宅室內裝修設計。<b class="k">結構計算、機電技師簽證、消防審查不在本外掛的處理範圍內</b>，涉及時會在產出中標註「需技師確認」。</p>
+
+<h3 id="s1-2"><span class="n">1.2</span>系統組成</h3>
+<p class="tcap"><b>表 1</b>外掛檔案結構</p>
+<div class="tblw"><table>
+<thead><tr><th>元件</th><th>位置</th><th>說明</th></tr></thead>
+<tbody>
+<tr><td class="nw">技能</td><td><code>skills/interior-*/SKILL.md</code></td><td>15 份，每份規定一個階段的流程、產出格式與交接對象</td></tr>
+<tr><td class="nw">共用規範</td><td><code>shared/PROJECT_MODEL.md</code></td><td>專案資料夾結構、編碼規則、交接協定、依賴表</td></tr>
+<tr><td class="nw">輔助腳本</td><td><code>scripts/</code></td><td>建立專案、計算預算、一致性檢查（只用 Python 標準函式庫）</td></tr>
+<tr><td class="nw">示範專案</td><td><code>examples/sample-apartment/</code></td><td>已填好資料的兩房案例，可直接執行腳本</td></tr>
+<tr><td class="nw">說明書</td><td><code>docs/manual/</code></td><td>本文件，可安裝為 PWA 離線閱讀</td></tr>
+</tbody></table></div>
+
+<h3 id="s1-3"><span class="n">1.3</span>名詞定義</h3>
+<p class="tcap"><b>表 2</b>本文使用的專業名詞</p>
+<div class="tblw"><table>
+<thead><tr><th>名詞</th><th>定義</th></tr></thead>
+<tbody>
+<tr><td class="nw"><b class="t">技能（Skill）</b></td><td>Claude Code 可載入的一份工作指示，描述何時使用、如何執行、產出什麼。</td></tr>
+<tr><td class="nw"><b class="t">總控</b></td><td>interior-orchestrator。管理階段順序、版本、交接，並在變更時判斷受影響範圍。</td></tr>
+<tr><td class="nw"><b class="t">閘門</b></td><td>進入下一階段前必須成立的條件，例如任務書須經業主確認。</td></tr>
+<tr><td class="nw"><b class="t">統一專案模型</b></td><td>一個專案資料夾，內含 <code>project.json</code> 與各階段 CSV 表；所有技能只讀寫這份資料。</td></tr>
+<tr><td class="nw"><b class="t">空間主檔</b></td><td><code>03_layout/rooms.csv</code>。全案唯一定義空間編號（room_id）的地方。</td></tr>
+<tr><td class="nw"><b class="t">編碼</b></td><td>每個材料、燈具、櫃體、點位、家具的唯一代號，例如 F-FL-01、J-03。</td></tr>
+<tr><td class="nw"><b class="t">交接</b></td><td>技能完成時寫入 <code>project.json</code> 的紀錄，說明交給誰、注意什麼。</td></tr>
+<tr><td class="nw"><b class="t">stale</b></td><td>階段狀態之一。上游資料已修改，此階段的產出需要重做。</td></tr>
+<tr><td class="nw"><b class="t">BOQ</b></td><td>Bill of Quantities，工程量清單：項目、數量、單價、金額。</td></tr>
+<tr><td class="nw"><b class="t">MEP</b></td><td>機電：空調、新風、給排水、電氣。</td></tr>
+<tr><td class="nw"><b class="t">FF&amp;E</b></td><td>Furniture, Fixtures &amp; Equipment，家具、燈飾、窗簾、地毯、飾品等軟裝。</td></tr>
+<tr><td class="nw"><b class="t">PWA</b></td><td>Progressive Web App。可安裝到裝置、可離線使用的網頁。</td></tr>
+</tbody></table></div>
+
+<h2 id="s2"><span class="n">2</span>安裝</h2>
+<h3 id="s2-1"><span class="n">2.1</span>環境需求</h3>
+<ul>
+<li><b class="t">Claude Code</b>（CLI、桌面版或 IDE 外掛皆可），說明見 <a href="https://code.claude.com/docs" target="_blank" rel="noopener">https://code.claude.com/docs</a></li>
+<li><b class="t">Python 3.8</b> 以上，下載見 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">https://www.python.org/downloads/</a>。不需要另外安裝套件。</li>
+</ul>
+<h3 id="s2-2"><span class="n">2.2</span>安裝步驟</h3>
+<ol class="steps">
+<li>解壓縮 <code>interior-design-agent.zip</code>。</li>
+<li>以外掛方式啟動 Claude Code：
+<pre>claude --plugin-dir ./interior-design-agent</pre></li>
+<li>輸入「列出 interior 開頭的技能」，應出現 15 個技能（圖 1）。</li>
+</ol>
+<figure>
+  <img src="{{img:f1}}" width="1600" height="824" alt="終端機畫面：載入外掛並列出 15 個技能" loading="lazy">
+  <figcaption><b>圖 1</b>載入外掛後列出的技能清單</figcaption>
+</figure>
+<h3 id="s2-3"><span class="n">2.3</span>另一種安裝方式</h3>
+<p>也可以把技能直接複製到個人技能目錄：</p>
+<pre>cp -r interior-design-agent/skills/* ~/.claude/skills/</pre>
+<div class="note"><b class="k">注意</b>用這種方式時，<code>${CLAUDE_PLUGIN_ROOT}</code> 不會自動帶入。<b class="k">必須把各 SKILL.md 內的這個變數改成 scripts 資料夾的實際路徑</b>，否則腳本無法執行。</div>
+
+<h2 id="s3"><span class="n">3</span>架構與工作流程</h2>
+<p>圖 2 是技能之間的關係。前期四個階段依序進行；概念確定後，材料、照明、定制、軟裝可同時展開；<b class="t">機電</b>要等照明和定制的點位需求出來後才能收斂；接著出圖、算預算、校審、交付。<b class="t">表現</b>（效果圖）是可選階段，只用來確認方向。</p>
+<figure class="wide">
+  <img src="{{img:f2}}" width="1600" height="670" alt="工作流程圖" loading="lazy">
+  <figcaption><b>圖 2</b>技能工作流程與統一專案模型</figcaption>
+</figure>
+<p>每個階段都有一道<b class="t">閘門</b>（表 3）。條件未成立時，總控會說明缺什麼並詢問使用者，不會直接往下做。</p>
+<p class="tcap"><b>表 3</b>各階段閘門</p>
+<div class="tblw"><table>
+<thead><tr><th>階段</th><th>技能</th><th>進入下一步前必須成立</th></tr></thead>
+<tbody id="gateBody"></tbody></table></div>
+
+<h2 id="s4"><span class="n">4</span>技能說明</h2>
+<p>表 4 列出 15 個技能的職責、主要產出，以及會觸發該技能的典型說法。使用時不必指定技能名稱，用一般說法描述需求即可。</p>
+<p class="tcap"><b>表 4</b>技能一覽</p>
+<div class="tblw"><table class="cards">
+<thead><tr><th>技能</th><th>職責</th><th>主要產出</th><th>典型說法</th></tr></thead>
+<tbody id="skillBody"></tbody></table></div>
+
+<h2 id="s5"><span class="n">5</span>操作範例</h2>
+<h3 id="s5-1"><span class="n">5.1</span>新案</h3>
+<p>描述案件基本條件後，總控會先建立專案資料夾，並顯示<b class="t">進度看板</b>，然後由需求技能開始訪談（圖 3）。需求技能每次最多問五題，依缺漏追問。任務書要你明確確認後，才會進入現況階段。</p>
+<figure>
+  <img src="{{img:f3}}" width="1600" height="990" alt="終端機畫面：新案的進度看板與訪談問題" loading="lazy">
+  <figcaption><b>圖 3</b>新案啟動：建立專案、進度看板、第一輪訪談</figcaption>
+</figure>
+
+<h3 id="s5-2"><span class="n">5.2</span>局部修改：主臥衣櫃</h3>
+<p>這是最常見的情況：只改一件東西，不需要經過總控。以示範專案為例，將主臥衣櫃 J-03 從寬 2400 改為 3000，並加裝充電插座。</p>
+<ol class="steps">
+<li>說「主臥衣櫃加寬到 3 米，裡面要充電插座」。定制技能修改 <code>joinery.csv</code> 中 J-03 那一列：寬度、數量（8 尺改 10 尺）、<code>power=Y</code>。</li>
+<li>執行一致性檢查。因為還沒有對應的插座點位，結果出現一項<b class="k">阻擋</b>級問題，並回傳代碼 1（圖 4）。</li>
+<li>機電技能新增點位 M-E-07，<code>linked_code</code> 填 J-03。再檢查一次，阻擋問題消失。</li>
+<li>預算技能比較 v1 與 v2，算出追加金額（圖 5）。這筆變更同時記入 <code>project.json</code> 與 <code>changes.csv</code>。</li>
+</ol>
+<figure>
+  <img src="{{img:f4}}" width="1600" height="703" alt="終端機畫面：一致性檢查發現阻擋問題" loading="lazy">
+  <figcaption><b>圖 4</b>一致性檢查：衣櫃需要電源，但沒有對應的機電點位</figcaption>
+</figure>
+<figure>
+  <img src="{{img:f5}}" width="1600" height="703" alt="終端機畫面：變更追加減計算" loading="lazy">
+  <figcaption><b>圖 5</b>變更追加減：衣櫃 +16,000、插座 +1,800，直接工程差額 +17,800</figcaption>
+</figure>
+<div class="note plain">圖 4、圖 5 的內容是腳本在示範專案上的實際輸出。</div>
+
+<h3 id="s5-3"><span class="n">5.3</span>超出預算</h3>
+<p>預算技能會提出三個降本方案，每案列出節省金額、對品質／維護／工期的影響，以及涉及的編碼。<b class="k">預算技能不會自行刪減項目</b>，要由你選擇方案後，再交給相關技能修改。</p>
+
+<h3 id="s5-4"><span class="n">5.4</span>效果圖</h3>
+<p>表現技能只依已確定的幾何、材料、家具出圖，畫面中每個元素都要能對應到編碼。例如要求「客廳加一盞水晶吊燈」，若燈具表沒有這盞燈，它會先請照明技能新增燈具；迴路與預算也會跟著更新，之後才出圖。</p>
+
+<h3 id="s5-5"><span class="n">5.5</span>送審與交付</h3>
+<p>說「送審前檢查一次」即由校審技能執行：先跑自動檢查，再人工核對淨距、尺寸鏈、法規等項目。每個問題都會指定負責的技能。<b class="k">有未解決的阻擋級問題時，交付技能會拒絕產出交付包。</b></p>
+
+<h2 id="s6"><span class="n">6</span>專案資料與編碼</h2>
+<p>建立專案後的資料夾結構如圖 6。每個階段一個資料夾，表格都是 CSV，可以用 Excel 或 Numbers 直接開啟編修。</p>
+<figure class="narrow">
+  <img src="{{img:f7}}" width="1336" height="1866" alt="終端機畫面：專案資料夾結構" loading="lazy">
+  <figcaption><b>圖 6</b>以 init_project.py 建立的專案資料夾</figcaption>
+</figure>
+<p class="tcap"><b>表 5</b>編碼規則</p>
+<div class="tblw"><table>
+<thead><tr><th>前綴</th><th>對象</th><th>範例</th><th>建立者</th></tr></thead>
+<tbody>
+<tr><td><code>R</code></td><td>空間</td><td>R01 客廳</td><td>layout</td></tr>
+<tr><td><code>F</code></td><td>飾面材料（FL 地、WL 牆、CL 頂、SK 踢腳）</td><td>F-FL-01</td><td>finishes</td></tr>
+<tr><td><code>L</code></td><td>燈具</td><td>L-01</td><td>lighting</td></tr>
+<tr><td><code>J</code></td><td>定制櫃體、木作</td><td>J-01</td><td>joinery</td></tr>
+<tr><td><code>M</code></td><td>機電點位（E 電、P 給排水、H 空調新風）</td><td>M-E-01</td><td>mep</td></tr>
+<tr><td><code>FF</code></td><td>家具軟裝</td><td>FF-01</td><td>ffe</td></tr>
+<tr><td><code>D</code></td><td>圖紙</td><td>D-A-101</td><td>drawings</td></tr>
+<tr><td><code>W</code></td><td>其他工項（保護、拆除、清潔）</td><td>W-01</td><td>cost</td></tr>
+</tbody></table></div>
+<ul>
+<li>每張表第一欄為 <code>code</code>，<b class="k">不可重複</b>；凡與空間有關的列都有 <code>room_id</code>，且必須存在於空間主檔。</li>
+<li>單位：長度 mm、面積 m²、金額新台幣。坪數 = m² × 0.3025。</li>
+<li>階段狀態：<code>todo</code> → <code>doing</code> → <code>done</code>；上游修改後改為 <code>stale</code>。</li>
+<li>升版時機：業主確認平面、送審前、交付前、交付後的任何變更。舊版的 BOQ、校審報告、發圖紀錄都保留，不覆蓋。</li>
+</ul>
+
+<h2 id="s7"><span class="n">7</span>輔助腳本</h2>
+<p>技能會自行呼叫這些腳本，也可以在終端機手動執行。</p>
+<h3 id="s7-1"><span class="n">7.1</span>建立專案</h3>
+<pre>python3 scripts/init_project.py ./我的專案 --name "信義區兩房" --client "王先生"</pre>
+<p>目標資料夾已有 <code>project.json</code> 時不會覆蓋。</p>
+<h3 id="s7-2"><span class="n">7.2</span>計算預算</h3>
+<pre>python3 scripts/cost_calc.py ./我的專案 --version v1
+<span class="c"># 費率可調：--mgmt 0.05 管理費　--tax 0.05 營業稅　--contingency 0.08 預備金</span>
+python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span class="c"># 變更追加減</span></pre>
+<p class="tcap"><b>表 6</b>數量與單價的取得方式</p>
+<div class="tblw"><table>
+<thead><tr><th>資料表</th><th>數量</th><th>單價來源</th></tr></thead>
+<tbody>
+<tr><td>材料 finishes</td><td>area_m2 ×（1 + loss_rate）</td><td><code>unit_prices.csv</code> 同編碼</td></tr>
+<tr><td>照明 lighting</td><td>qty</td><td>同編碼</td></tr>
+<tr><td>定制 joinery</td><td>qty（單位：尺、m、座、式）</td><td>同編碼</td></tr>
+<tr><td>機電 mep</td><td>每點 1</td><td>同編碼，或系統單價 <code>MEP-電</code>、<code>MEP-給排水</code>、<code>MEP-空調</code></td></tr>
+<tr><td>軟裝 ffe</td><td>qty</td><td>同編碼，或軟裝表的 unit_price 欄</td></tr>
+<tr><td>其他工項</td><td><code>unit_prices.csv</code> 中 W- 開頭的項目</td><td>同列</td></tr>
+</tbody></table></div>
+<p>沒有單價的項目不計入金額，並在報告末尾列出。報告也會列出估算單價占小計的比例；<b class="k">比例偏高時，總價只能當作粗估</b>。</p>
+<h3 id="s7-3"><span class="n">7.3</span>一致性檢查</h3>
+<pre>python3 scripts/check_project.py ./我的專案</pre>
+<p>檢查項目：編碼唯一、room_id 存在、每個空間有地／牆／頂／踢腳、每個空間有燈具且燈具有迴路、需要電的櫃體有機電點位、照明迴路有開關、櫃高不超過天花、圖紙引用的編碼存在、所有項目都有單價，以及是否有待重做的階段。有阻擋級問題時回傳 1，可接到自動化流程。</p>
+
+<h2 id="s8"><span class="n">8</span>變更管理</h2>
+<p>修改上游資料後，受影響的下游階段要重做。總控會列出受影響的階段，經你同意後標為 <code>stale</code>，再依序重跑。下方可以查詢改動某一階段後，有哪些階段受影響（已包含連帶影響）。</p>
+<div class="impact">
+  <label for="impactSel">修改的階段</label><select id="impactSel"></select>
+  <div class="chips" id="chips"></div>
+  <div id="impactTxt"></div>
+</div>
+<p class="tcap"><b>表 7</b>直接依賴關係</p>
+<div class="tblw"><table><thead><tr><th>修改</th><th>直接影響</th></tr></thead><tbody id="depBody"></tbody></table></div>
+
+<h2 id="s9"><span class="n">9</span>校審分級</h2>
+<p class="tcap"><b>表 8</b>問題等級</p>
+<div class="tblw"><table>
+<thead><tr><th>等級</th><th>定義</th><th>處理</th><th>例</th></tr></thead>
+<tbody>
+<tr><td><span class="lv r">阻擋</span></td><td>造成施工錯誤、安全問題或無法報價</td><td><b class="k">修正後才能交付</b></td><td>櫃體要電卻無插座點位；櫃高超過天花；編碼重複</td></tr>
+<tr><td><span class="lv y">重要</span></td><td>影響品質或費用</td><td>交付前處理，或由業主簽認</td><td>空間缺踢腳；項目無單價；階段待重做</td></tr>
+<tr><td><span class="lv b">建議</span></td><td>可改善</td><td>視情況</td><td>檢修口未註明尺寸；變更未結案</td></tr>
+</tbody></table></div>
+<p>淨距、動線、尺寸鏈閉合、法規與管委會規定等需要判斷的項目，由校審技能以人工方式核對。</p>
+
+<h2 id="s10"><span class="n">10</span>常見問題</h2>
+<div id="faq"></div>
+
+<h2 id="s11"><span class="n">11</span>限制與注意事項</h2>
+<div class="note"><b class="k">機電</b>只做室內設計層級的整合與點位規劃，<b class="k">不能取代技師簽證設計</b>。電箱容量、瓦斯、結構穿孔一律標示「需技師確認」。</div>
+<div class="note"><b class="k">單價</b>示範專案的單價都是估算值。<b class="k">正式報價前須換成實際報價</b>（<code>12_cost/unit_prices.csv</code>）。</div>
+<div class="note"><b class="k">圖紙</b>沒有 CAD 時只輸出 SVG 示意圖或繪圖指示書，<b class="k">不是正式施工圖</b>。</div>
+<div class="note"><b class="k">結構</b>結構牆、剪力牆、梁柱一律保留；看不清楚的尺寸標示「待現場確認」，不會推測。</div>
+<div class="note"><b class="k">尺度數值</b>技能內建的淨距、照度等數值以住宅為主。商業空間請另外提供適用的法規與規範。</div>
+
+<h2 id="sA"><span class="n">附錄 A</span>說明書的安裝與離線閱讀</h2>
+<p>本說明書是 <b class="t">PWA</b>，安裝後在桌面或主畫面以本手冊的標誌圖示顯示。所有圖片都已內嵌在頁面中，只要開啟過一次，之後離線也能閱讀。版面會依裝置調整：電腦與筆電在左側顯示目錄；手機與平板改用右下角的浮標目錄，點開後可跳到任一章節，浮標上的圓環表示閱讀進度（圖 7）。</p>
+<figure class="phone">
+  <img src="{{img:f6}}" width="1166" height="924" alt="手機畫面：內文與浮標目錄" loading="lazy">
+  <figcaption><b>圖 7</b>手機版：內文（左）與展開的浮標目錄（右）</figcaption>
+</figure>
+<p class="tcap"><b>表 9</b>各平台安裝方式</p>
+<div class="tblw"><table>
+<thead><tr><th>平台</th><th>瀏覽器</th><th>操作</th></tr></thead>
+<tbody>
+<tr><td>Windows、macOS</td><td>Chrome、Edge</td><td>頁首「安裝」按鈕，或網址列右側的安裝圖示</td></tr>
+<tr><td>Android</td><td>Chrome</td><td>頁首「安裝」按鈕，或選單 →「加到主畫面」</td></tr>
+<tr><td>iPhone、iPad</td><td>Safari</td><td>分享 →「加入主畫面」</td></tr>
+</tbody></table></div>
+<div class="note"><b class="k">注意</b>安裝與離線功能需要透過 http(s) 開啟（例如 <code>python3 -m http.server</code>，或部署到 GitHub Pages）。直接雙擊 <code>index.html</code> 仍可閱讀，但無法安裝。</div>
+
+<footer><span>AI土建工程應用•操作手冊　IDA-OM-2026-01</span><span>室內設計 Agent 使用說明書　版次 1.0</span></footer>
+</main>
+</div>
+
+<button class="fab" id="fab" aria-haspopup="dialog" aria-controls="sheet">
+  <svg class="ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" stroke="var(--line)"/><circle id="ring" cx="12" cy="12" r="9.5" stroke-dasharray="59.7" stroke-dashoffset="59.7" transform="rotate(-90 12 12)"/></svg>
+  目錄<span class="cur" id="fabCur"></span>
+</button>
+<div id="ov"><div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="目錄">
+  <header><span>目錄</span><button class="ibtn" id="closeSheet" aria-label="關閉">關閉</button></header>
+  <div class="body"><ul class="tocl" id="tocSheet"></ul><p style="margin:10px 12px 0"><a href="#main" id="toTop">回到頁首</a></p></div>
+</div></div>
+<div class="lb" id="lb" role="dialog" aria-label="放大圖片"><img alt=""></div>
+
+<script>
+const S=[
+ ['orchestrator','總控','組織階段、版本、輸入和交接','project.json、進度看板','從頭規劃一個案子；現在做到哪；改了平面要更新哪些','一次只推進一道閘門'],
+ ['brief','需求','使用需求、功能優先級、預算範圍、任務書','brief.md','整理裝修需求；寫設計任務書','任務書經業主確認；預算範圍與必要空間已定'],
+ ['survey','現況','原始圖紙、測量、照片、保留構件','survey.md、existing.csv','這面牆能不能拆；梁下高度多少','有可用尺寸；保留構件清單完成'],
+ ['layout','平面','分區、家具、收納、動線，記錄取捨','layout.md、rooms.csv','給我兩個平面方案比較；收納夠不夠','空間主檔完成；方案選定並記錄取捨'],
+ ['concept','概念','空間概念、色彩和材料方向','concept.md、palette.csv','這個家要什麼感覺；定色彩計畫','色彩與材料方向經確認'],
+ ['visualization','表現','依已定的幾何、材料、家具做空間表現','prompts.md、renders/','出客廳效果圖；寫生圖提示詞','畫面元素都能對應到編碼（可選階段）'],
+ ['finishes','材料','牆地頂材料、鋪裝、踢腳、交接收口','finishes.csv','客廳地板用什麼；木地板和磁磚怎麼收邊','每個空間的地、牆、頂、踢腳都有編碼'],
+ ['lighting','照明','燈位、燈具、控制分組、活動場景','lighting.csv','客廳燈怎麼配；要一個觀影模式','每個空間至少一條迴路；情境已定'],
+ ['joinery','定制','櫃體、木作、五金、電源與檢修','joinery.csv','衣櫃加寬到 3 米；電視櫃要插座','每件櫃體的尺寸、五金、電源、檢修已定'],
+ ['mep','機電','空調、新風、給排水、電氣與安裝空間','mep_points.csv','冷氣要多大；廚房要哪些專用迴路','燈具與櫃體需要的點位都有對應'],
+ ['drawings','圖紙','從統一模型出平面、立剖、節點和圖集','register.csv、圖檔','出一套施工圖；畫衣櫃立面','圖紙目錄完整，編碼與表一致'],
+ ['ffe','軟裝','家具、燈飾、窗簾、地毯、飾品規格與採購','ffe.csv','挑一張三人沙發；窗簾要多寬','家具尺寸與平面一致；搬運路徑可行'],
+ ['cost','預算','工程量、損耗、金額與變更費用','boq_vX.csv、cost_vX.md','算總預算；這次變更要追加多少','BOQ 涵蓋所有編碼；總價在預算內或已說明'],
+ ['review','校審','核對空間、圖紙、清單、預算','review_vX.md','送審前檢查；對圖對表','沒有阻擋級問題'],
+ ['delivery','交付','圖紙清單、交底、送樣、變更與交付紀錄','transmittal、handover、samples.csv、changes.csv','整理交付包；開變更單','圖紙清單、交底、送樣、變更紀錄齊全'],
+];
+const DEP={brief:['survey','layout','concept','visualization','finishes','lighting','joinery','mep','drawings','ffe','cost','review','delivery'],
+ survey:['layout','mep','cost'],layout:['concept','visualization','finishes','lighting','joinery','mep','drawings','ffe','cost'],
+ concept:['visualization','finishes','lighting','ffe'],finishes:['visualization','drawings','cost'],lighting:['mep','drawings','cost'],
+ joinery:['mep','drawings','cost'],mep:['drawings','cost'],ffe:['visualization','cost'],drawings:['review'],cost:['review'],review:['delivery']};
+const FAQ=[
+ ['一定要從總控開始嗎？','不一定。完整專案建議從總控開始，由它管理階段與交接。只改一個衣櫃或一組燈時，直接描述需求即可，對應技能會處理，並通知受影響的下游技能。'],
+ ['沒有原始平面圖可以用嗎？','可以。手繪尺寸、丈量數據或現場照片都能用。看不清楚的尺寸會標示「待現場確認」，不會推測。'],
+ ['可以接 CAD 或 SketchUp 嗎？','有 CAD 或 BIM 工具時，圖紙技能會輸出圖層與標註規範；沒有時改出 SVG 示意圖或繪圖指示書。所有圖面都以專案資料表為準。'],
+ ['單價在哪裡改？','編輯 <code>12_cost/unit_prices.csv</code>，以編碼對應單價。機電可用 <code>MEP-電</code> 這類系統單價；拆除、保護等工項以 W- 開頭。改完後重跑 cost_calc.py。'],
+ ['舊版本會被覆蓋嗎？','不會。BOQ、校審報告、發圖紀錄都以版本號另存，例如 boq_v1.csv、boq_v2.csv，可以隨時比較。'],
+ ['檢查結果出現 stale 怎麼處理？','代表上游資料改過，這個階段的產出可能已過時。請總控「依依賴表更新」即可。'],
+ ['系統櫃可以用「尺」計價嗎？','可以。joinery.csv 的 unit 欄可填 尺（約 303 mm 寬）、m、座或式，預算會依此計算。'],
+ ['CSV 可以用 Excel 編輯嗎？','可以。存檔時請選「CSV UTF-8」，否則中文可能變成亂碼。'],
+];
+const byId=Object.fromEntries(S.map(s=>[s[0],s]));
+const $=s=>document.querySelector(s);
+
+// 表 3、表 4、表 7
+$('#gateBody').innerHTML=S.filter(s=>s[0]!=='orchestrator').map(s=>`<tr><td class="nw">${s[1]}</td><td><code>interior-${s[0]}</code></td><td>${s[5]}</td></tr>`).join('');
+$('#skillBody').innerHTML=S.map(s=>`<tr><td><b class="t">${s[1]}</b><br><code>interior-${s[0]}</code></td><td data-l="職責">${s[2]}</td><td data-l="產出">${s[3]}</td><td data-l="說法"><span>${s[4].split('；').map(x=>'「'+x+'」').join('<br>')}</span></td></tr>`).join('');
+$('#depBody').innerHTML=Object.entries(DEP).map(([k,v])=>`<tr><td class="nw">${byId[k][1]}</td><td>${v.map(x=>byId[x][1]).join('、')}</td></tr>`).join('');
+$('#faq').innerHTML=FAQ.map(([q,a])=>`<details class="faq"><summary>${q}</summary><div>${a}</div></details>`).join('');
+
+// 變更影響
+function affected(src){const o=new Set,st=[...(DEP[src]||[])];while(st.length){const x=st.pop();if(!o.has(x)){o.add(x);(DEP[x]||[]).forEach(y=>st.push(y))}}return S.map(s=>s[0]).filter(x=>o.has(x))}
+const sel=$('#impactSel');
+S.slice(1).forEach(s=>sel.add(new Option(s[1],s[0])));
+function runImpact(){const a=affected(sel.value);
+ $('#chips').innerHTML=S.slice(1).map(s=>`<span class="chip ${s[0]===sel.value?'src':a.includes(s[0])?'hit':''}">${s[1]}</span>`).join('');
+ $('#impactTxt').innerHTML=a.length?`需重做 <b class="k">${a.length}</b> 個階段：${a.map(x=>byId[x][1]).join('、')}`:'無下游階段受影響。'}
+sel.onchange=runImpact;sel.value='joinery';runImpact();
+
+// 目錄
+const heads=[...document.querySelectorAll('main h2[id],main h3[id]')];
+const tocHTML=heads.map(h=>`<li class="${h.tagName==='H3'?'l3':''}"><a href="#${h.id}" data-id="${h.id}">${h.innerHTML}</a></li>`).join('');
+$('#tocSide').innerHTML=tocHTML;
+$('#tocSheet').innerHTML=heads.filter(h=>h.tagName==='H2').map(h=>`<li><a href="#${h.id}" data-id="${h.id}">${h.innerHTML}</a></li>`).join('')
+ ;
+let curId='';
+function onScroll(){
+ const y=scrollY+innerHeight*0.25;let cur=heads[0];
+ for(const h of heads){if(h.offsetTop<=y)cur=h;else break}
+ if(cur&&cur.id!==curId){curId=cur.id;
+  document.querySelectorAll('.tocl a').forEach(a=>a.classList.toggle('on',a.dataset.id===curId));
+  const h2=cur.tagName==='H2'?cur:heads.slice(0,heads.indexOf(cur)+1).reverse().find(h=>h.tagName==='H2');
+  document.querySelectorAll('#tocSheet a').forEach(a=>a.classList.toggle('on',h2&&a.dataset.id===h2.id));
+  $('#fabCur').textContent=h2?h2.textContent.replace(/^[\dA-Z附錄\s]+/,''):'';
+  const act=$('#tocSide a.on');if(act&&act.scrollIntoViewIfNeeded)act.scrollIntoViewIfNeeded(false);
+ }
+ const max=document.documentElement.scrollHeight-innerHeight;
+ $('#ring').style.strokeDashoffset=59.7*(1-Math.min(1,scrollY/Math.max(1,max)));
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+// 浮標面板
+const ov=$('#ov'),fab=$('#fab');
+function openSheet(){ov.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>{const a=$('#tocSheet a.on')||$('#tocSheet a');a&&a.focus({preventScroll:true});a&&a.scrollIntoView({block:'center'})},50)}
+function closeSheet(){ov.classList.remove('open');document.body.style.overflow='';fab.focus({preventScroll:true})}
+fab.onclick=openSheet;$('#scrim').onclick=closeSheet;$('#closeSheet').onclick=closeSheet;
+$('#sheet').addEventListener('click',e=>{if(e.target.closest('a'))closeSheet()});
+
+// 搜尋
+const q=$('#q'),res=$('#results');
+const idx=[...document.querySelectorAll('main p,main li,main td,main dd,main figcaption,main summary,main .note,main h2,main h3,main details>div')]
+ .filter(e=>!e.closest('.impact')&&!e.classList.contains('vh')).map(e=>{const sec=heads.filter(h=>h.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING).pop();return {e,t:e.textContent.replace(/\s+/g,' ').trim(),sec}}).filter(x=>x.t);
+let sel_i=-1,hits=[];
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+q.addEventListener('input',()=>{
+ const v=q.value.trim().toLowerCase();sel_i=-1;
+ if(!v){res.classList.remove('on');return}
+ const seen=new Set;hits=idx.filter(x=>x.t.toLowerCase().includes(v)).filter(x=>{if(seen.has(x.e))return false;seen.add(x.e);return true}).slice(0,12);
+ res.innerHTML=hits.length?hits.map((h,i)=>{const p=h.t.toLowerCase().indexOf(v),s=Math.max(0,p-18);
+   const snip=esc(h.t.slice(s,p))+'<mark>'+esc(h.t.slice(p,p+v.length))+'</mark>'+esc(h.t.slice(p+v.length,p+v.length+40));
+   return `<a href="#" data-i="${i}"><small>${h.sec?esc(h.sec.textContent):'封面'}</small>${s?'…':''}${snip}</a>`}).join(''):'<div class="none">找不到相符內容</div>';
+ res.classList.add('on');
+});
+function go(i){const h=hits[i];if(!h)return;const d=h.e.closest('details');if(d)d.open=true;
+ h.e.scrollIntoView({block:'center'});h.e.classList.remove('flash');void h.e.offsetWidth;h.e.classList.add('flash');res.classList.remove('on');$('#sbox').classList.remove('on')}
+res.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(+a.dataset.i)}});
+q.addEventListener('keydown',e=>{const as=[...res.querySelectorAll('a')];
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel_i=(sel_i+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as.forEach((a,i)=>a.classList.toggle('cur',i===sel_i))}
+ if(e.key==='Enter'){e.preventDefault();go(sel_i<0?0:sel_i)}});
+document.addEventListener('click',e=>{if(!e.target.closest('#sbox')&&!e.target.closest('#sToggle'))res.classList.remove('on')});
+$('#sToggle').onclick=()=>{const b=$('#sbox');b.classList.toggle('on');if(b.classList.contains('on'))q.focus()};
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&document.activeElement!==q){e.preventDefault();if(innerWidth<640)$('#sbox').classList.add('on');q.focus()}
+ if(e.key==='Escape'){if(ov.classList.contains('open'))closeSheet();$('#lb').classList.remove('on');res.classList.remove('on');$('#sbox').classList.remove('on')}});
+
+// 圖片放大
+document.querySelectorAll('figure img').forEach(img=>img.onclick=()=>{const lb=$('#lb');lb.querySelector('img').src=img.src;lb.querySelector('img').alt=img.alt;lb.classList.add('on')});
+$('#lb').onclick=()=>$('#lb').classList.remove('on');
+
+// 深淺色
+const root=document.documentElement;
+root.dataset.theme=localStorage.getItem('ida-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+$('#themeBtn').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('ida-theme',root.dataset.theme)};
+
+// PWA
+let deferred;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installBtn').hidden=false});
+$('#homeInstall').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('#installBtn').hidden=true}else{location.hash='#sA'}};
+$('#installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('#installBtn').hidden=true};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "name": "信義區 28 坪兩房示範案",
+  "client": "王先生",
+  "address": "台北市（示範）",
+  "version": "v2",
+  "stage": "review",
+  "stages": {
+    "brief": "done",
+    "survey": "done",
+    "layout": "done",
+    "concept": "done",
+    "visualization": "todo",
+    "finishes": "done",
+    "lighting": "done",
+    "joinery": "done",
+    "mep": "done",
+    "drawings": "todo",
+    "ffe": "done",
+    "cost": "done",
+    "review": "todo",
+    "delivery": "todo"
+  },
+  "decisions": [],
+  "changes": [
+    {
+      "id": "CR-01",
+      "date": "2026-12-19",
+      "item": "主臥衣櫃 J-03",
+      "from": "W2400 無電源",
+      "to": "W3000 + 充電插座 M-E-07",
+      "cost_delta": 17800,
+      "status": "open"
+    }
+  ],
+  "handoffs": [
+    {
+      "from": "interior-joinery",
+      "to": "interior-mep",
+      "date": "2026-12-19",
+      "note": "J-03 需 1 組櫃內插座"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+<!doctype html><meta charset=utf-8><style>
+body{margin:0;background:#fff;font-family:"WenQuanYi Zen Hei",sans-serif}
+.wrap{padding:24px;display:inline-block;background:#efe9dc}
+.term{background:#1f1c19;border-radius:8px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bar{background:#34302b;height:32px;display:flex;align-items:center;padding:0 12px;gap:7px;color:#b9ae9c;font-size:13px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#5c554c;display:inline-block}
+.bar span{margin-left:10px}
+pre{margin:0;padding:18px 22px 22px;color:#e9e1d1;font:14.5px/1.6 "WenQuanYi Zen Hei Mono",monospace;white-space:pre}
+.p{color:#9fc28a} .u{color:#f0d79a} .g{color:#8fb6e8} .r{color:#ff7b5c;font-weight:bold} .y{color:#f0b85a} .b{color:#8fb6e8} .c{color:#8c8172}
+.dwrap{background:#fbf8f1;padding:20px;display:inline-block}
+.dia rect{fill:#fff;stroke:#5b4a3a;stroke-width:1.4}
+.dia .opt rect{fill:#ece6da;stroke-dasharray:5 4}
+.dia .orc rect{fill:#f3ede0;stroke:#2346b0;stroke-width:2}
+.dia .db rect{fill:#f6f1e6;stroke:#7c4a1d;stroke-width:1.6;stroke-dasharray:2 0}
+.dia .t{font:bold 17px "WenQuanYi Zen Hei";text-anchor:middle;fill:#2a2019}
+.dia .s{font:12.5px "WenQuanYi Zen Hei Mono";text-anchor:middle;fill:#6d5d4c}
+.dia .lg{font:13px "WenQuanYi Zen Hei";fill:#6d5d4c}
+.dia .a{fill:none;stroke:#5b4a3a;stroke-width:1.4}
+.dia .d{stroke-dasharray:5 4} .dia .d2{fill:none;stroke:#7c4a1d;stroke-width:1.4;stroke-dasharray:2 4}
+</style>
+<div class=wrap id=f1><div class="term" style="width:860px"><div class="bar"><i></i><i></i><i></i><span>終端機</span></div><pre><span class=p>~/projects $</span> unzip -q interior-design-agent.zip
+<span class=p>~/projects $</span> claude --plugin-dir ./interior-design-agent
+
+<span class=u>&gt; 列出 interior 開頭的技能</span>
+
+  已載入外掛 interior-design-agent 1.0.0，共 15 個技能：
+
+  interior-orchestrator   總控      interior-joinery    定制
+  interior-brief          需求      interior-mep        機電
+  interior-survey         現況      interior-drawings   圖紙
+  interior-layout         平面      interior-ffe        軟裝
+  interior-concept        概念      interior-cost       預算
+  interior-visualization  表現      interior-review     校審
+  interior-finishes       材料      interior-delivery   交付
+  interior-lighting       照明
+</pre></div></div><br><div class=dwrap id=f2><svg xmlns="http://www.w3.org/2000/svg" width="1290" height="510" viewBox="0 0 1290 510" class="dia">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b4a3a"/></marker></defs>
+<g class=""><rect x="30" y="120" width="110" height="52" rx="4"/><text x="85.0" y="142.0" class="t">需求</text><text x="85.0" y="162.0" class="s">brief</text></g><g class=""><rect x="180" y="120" width="110" height="52" rx="4"/><text x="235.0" y="142.0" class="t">現況</text><text x="235.0" y="162.0" class="s">survey</text></g><path d="M140,146 L178,146" class="a" marker-end="url(#m)"/><g class=""><rect x="330" y="120" width="110" height="52" rx="4"/><text x="385.0" y="142.0" class="t">平面</text><text x="385.0" y="162.0" class="s">layout</text></g><path d="M290,146 L328,146" class="a" marker-end="url(#m)"/><g class=""><rect x="480" y="120" width="110" height="52" rx="4"/><text x="535.0" y="142.0" class="t">概念</text><text x="535.0" y="162.0" class="s">concept</text></g><path d="M440,146 L478,146" class="a" marker-end="url(#m)"/><g class="opt"><rect x="630" y="40" width="110" height="52" rx="4"/><text x="685.0" y="62.0" class="t">表現</text><text x="685.0" y="82.0" class="s">visualization</text></g><path d="M590,136 C610,100 600,66 628,66" class="a d" marker-end="url(#m)"/><g class=""><rect x="630" y="200" width="110" height="52" rx="4"/><text x="685.0" y="222.0" class="t">材料</text><text x="685.0" y="242.0" class="s">finishes</text></g><path d="M590,156 C612,160 600,226 628,226" class="a" marker-end="url(#m)"/><g class=""><rect x="630" y="270" width="110" height="52" rx="4"/><text x="685.0" y="292.0" class="t">照明</text><text x="685.0" y="312.0" class="s">lighting</text></g><path d="M590,156 C612,160 600,296 628,296" class="a" marker-end="url(#m)"/><g class=""><rect x="630" y="340" width="110" height="52" rx="4"/><text x="685.0" y="362.0" class="t">定制</text><text x="685.0" y="382.0" class="s">joinery</text></g><path d="M590,156 C612,160 600,366 628,366" class="a" marker-end="url(#m)"/><g class=""><rect x="630" y="410" width="110" height="52" rx="4"/><text x="685.0" y="432.0" class="t">軟裝</text><text x="685.0" y="452.0" class="s">ffe</text></g><path d="M590,156 C612,160 600,436 628,436" class="a" marker-end="url(#m)"/><g class=""><rect x="800" y="270" width="110" height="52" rx="4"/><text x="855.0" y="292.0" class="t">機電</text><text x="855.0" y="312.0" class="s">mep</text></g><path d="M740,226 L798,284" class="a" marker-end="url(#m)"/><path d="M740,296 L798,296" class="a" marker-end="url(#m)"/><path d="M740,366 L798,308" class="a" marker-end="url(#m)"/><g class=""><rect x="970" y="270" width="110" height="52" rx="4"/><text x="1025.0" y="292.0" class="t">圖紙</text><text x="1025.0" y="312.0" class="s">drawings</text></g><path d="M910,296 L968,296" class="a" marker-end="url(#m)"/><g class=""><rect x="1140" y="270" width="110" height="52" rx="4"/><text x="1195.0" y="292.0" class="t">預算</text><text x="1195.0" y="312.0" class="s">cost</text></g><path d="M1080,296 L1138,296" class="a" marker-end="url(#m)"/><path d="M740,436 C900,470 1100,470 1190,324" class="a" marker-end="url(#m)"/><g class=""><rect x="1140" y="140" width="110" height="52" rx="4"/><text x="1195.0" y="162.0" class="t">校審</text><text x="1195.0" y="182.0" class="s">review</text></g><path d="M1195,268 L1195,194" class="a" marker-end="url(#m)"/><g class=""><rect x="1140" y="40" width="110" height="52" rx="4"/><text x="1195.0" y="62.0" class="t">交付</text><text x="1195.0" y="82.0" class="s">delivery</text></g><path d="M1195,138 L1195,94" class="a" marker-end="url(#m)"/><rect x="20" y="20" width="560" height="0" /><g class="orc"><rect x="30" y="30" width="460" height="56" rx="4"/><text x="260" y="54" class="t">總控 interior-orchestrator</text><text x="260" y="74" class="s">階段閘門、版本、交接、變更影響</text></g><path d="M260,86 L260,118" class="a d" marker-end="url(#m)"/><g class="db"><rect x="30" y="300" width="460" height="150" rx="4"/><text x="260" y="330" class="t">統一專案模型</text><text x="260" y="356" class="s">project.json ・ rooms.csv（空間主檔）</text><text x="260" y="378" class="s">finishes / lighting / joinery / mep / ffe .csv</text><text x="260" y="400" class="s">register.csv ・ unit_prices.csv ・ boq_vX.csv</text><text x="260" y="428" class="s">各技能只讀寫這一份資料，以編碼互相引用</text></g><text x="630" y="490" class="lg">實線：主要流程　虛線：調度／可選　灰底：可選階段</text></svg></div><br>
+<div class=wrap id=f3><div class="term" style="width:860px"><div class="bar"><i></i><i></i><i></i><span>終端機</span></div><pre><span class=u>&gt; 我要裝修 28 坪兩房，夫妻加一個 3 歲小孩，預算 150 萬，從頭規劃。</span>
+
+  <span class=g>[interior-orchestrator]</span> 已建立專案資料夾 ./信義區兩房
+  $ python3 scripts/init_project.py ./信義區兩房 --name "信義區兩房"
+
+  進度看板  v1
+  +--------------+---------+--------------------------------+
+  | 階段         | 狀態    | 下一步                         |
+  +--------------+---------+--------------------------------+
+  | 需求         | doing   | 訪談：使用者、收納、預算分項   |
+  | 現況         | todo    | 需要原始平面圖或丈量數據       |
+  | 平面         | todo    |                                |
+  | 其餘 11 項   | todo    |                                |
+  +--------------+---------+--------------------------------+
+
+  <span class=g>[interior-brief]</span> 先確認三件事：
+  1. 小孩房是否預留日後改為書房？
+  2. 每週在家工作幾天？
+  3. 是否常大火快炒？（影響開放式廚房與排煙）
+</pre></div></div><br><div class=wrap id=f4><div class="term" style="width:860px"><div class="bar"><i></i><i></i><i></i><span>終端機</span></div><pre><span class=p>~/projects $</span> python3 scripts/check_project.py ./信義區兩房
+
+# 一致性檢查：信義區 28 坪兩房示範案 v2
+阻擋 1 / 重要 0 / 建議 1
+
+| 等級 | 負責技能 | 問題 |
+|---|---|---|
+| <span class=r>阻擋</span> | interior-mep | J-03 衣櫃 需要電源，但機電點位未連結 |
+| <span class=b>建議</span> | interior-orchestrator | 1 筆變更尚未關閉 |
+
+<span class=p>~/projects $</span> echo $?
+<span class=r>1</span>
+</pre></div></div><br><div class=wrap id=f5><div class="term" style="width:860px"><div class="bar"><i></i><i></i><i></i><span>終端機</span></div><pre><span class=p>~/projects $</span> python3 scripts/cost_calc.py ./信義區兩房 --version v2 --compare v1
+
+## 變更追加減 v1 → v2
+
+| 編碼 | 項目 | 原金額 | 新金額 | 差額 |
+|---|---|---:|---:|---:|
+| J-03 | 衣櫃 | 64,000 | 80,000 | <span class=y>+16,000</span> |
+| M-E-07 | 電 櫃內充電插座 | 0 | 1,800 | <span class=y>+1,800</span> |
+| | **直接工程差額** | | | **<span class=y>+17,800</span>** |
+
+已輸出：12_cost/boq_v2.csv
+已輸出：12_cost/cost_v2.md
+</pre></div></div><br><div class=wrap id=f7><div class="term" style="width:620px"><div class="bar"><i></i><i></i><i></i><span>終端機</span></div><pre><span class=p>~/projects $</span> python3 scripts/init_project.py ./我的專案 --name "我的專案"
+已建立專案：./我的專案
+<span class=p>~/projects $</span> find 我的專案 -maxdepth 2 | sort
+
+我的專案/
+    01_brief/
+    02_survey/
+        existing.csv
+        photos/
+    03_layout/
+        options/
+        rooms.csv   <span class=c># 空間主檔</span>
+    04_concept/
+        palette.csv
+    05_visualization/
+        renders/
+    06_finishes/
+        finishes.csv
+    07_lighting/
+        lighting.csv
+    08_joinery/
+        joinery.csv
+    09_mep/
+        mep_points.csv
+    10_drawings/
+        register.csv
+    11_ffe/
+        ffe.csv
+    12_cost/
+        unit_prices.csv
+    13_review/
+    14_delivery/
+        changes.csv
+        samples.csv
+    project.json   <span class=c># 階段、版本、決策、變更、交接</span>
+</pre></div></div>

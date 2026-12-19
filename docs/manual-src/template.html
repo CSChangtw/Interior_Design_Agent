@@ -108,6 +108,7 @@ main>.home{max-width:none}
 .home .subt{font-size:clamp(15px,1.8vw,17px);color:var(--ink2);margin:0 0 18px}
 .home .rule{height:3px;width:64px;background:linear-gradient(90deg,var(--brand) 0 70%,var(--gold) 70%);margin:0 0 18px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.related{font-size:13.5px;color:var(--muted);margin:12px 0 0;word-break:break-all}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:6px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid var(--brand)}
 .btn.pri{background:var(--brand);color:#fff}
 [data-theme=dark] .btn.pri{color:#10170f}
@@ -127,6 +128,7 @@ main>.abstract{margin-top:28px}
   .home .logo{width:min(52vw,210px);margin:4px auto 6px}
   .home .eyebrow b{display:none}
   .actions .btn{flex:1}
+  .actions .rep{flex-basis:100%}
   .entries{grid-template-columns:1fr 1fr;gap:8px}
   .entry{padding:10px 11px}
   .entry span{display:none}
@@ -297,7 +299,9 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
     <div class="actions">
       <a class="btn pri" href="#s1">開始閱讀</a>
       <button class="btn sec" id="homeInstall" type="button">安裝到裝置</button>
+      <a class="btn sec rep" href="https://cschangtw.github.io/Interior_Design_Agent/docs/report/" target="_blank" rel="noopener">技術報告</a>
     </div>
+    <p class="related">設計依據與驗證結果見技術報告《室內設計 Agent 規劃設計》（IDA-TR-2026-01）：<a href="https://cschangtw.github.io/Interior_Design_Agent/docs/report/" target="_blank" rel="noopener">https://cschangtw.github.io/Interior_Design_Agent/docs/report/</a></p>
   </div>
 </section>
 
@@ -724,7 +728,7 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 </tbody></table></div>
 <div class="note"><b class="k">注意</b>安裝與離線功能需要透過 http(s) 開啟（例如 <code>python3 -m http.server</code>，或部署到 GitHub Pages）。直接雙擊 <code>index.html</code> 仍可閱讀，但無法安裝。</div>
 
-<footer><span>AI土建工程應用•操作手冊　IDA-OM-2026-01</span><span>室內設計 Agent 使用說明書　版次 1.5　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
+<footer><span>AI土建工程應用•操作手冊　IDA-OM-2026-01</span><span>室內設計 Agent 使用說明書　版次 1.5　<a href="https://cschangtw.github.io/Interior_Design_Agent/docs/report/" target="_blank" rel="noopener">技術報告</a>　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
 </main>
 </div>
 

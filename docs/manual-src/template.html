@@ -285,7 +285,7 @@ footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-si
   <h2 id="home" class="vh">首頁</h2>
   <div class="logo" role="img" aria-label="Interior Design Agent 標誌"></div>
   <div>
-    <div class="eyebrow"><b>AI土建工程應用•操作手冊</b><span>手冊編號 IDA-OM-2026-01</span><span>版次 1.4</span><span>2026 年 12 月</span></div>
+    <div class="eyebrow"><b>AI土建工程應用•操作手冊</b><span>手冊編號 IDA-OM-2026-01</span><span>版次 1.5</span><span>2026 年 12 月</span></div>
     <h1>室內設計 Agent<br>使用說明書</h1>
     <div class="rule"></div>
     <p class="subt">interior-design-agent 外掛：十五項技能的架構、安裝與操作</p>
@@ -561,7 +561,7 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 <div class="note"><b class="k">尺度數值</b>技能內建的淨距、照度等數值以住宅為主。商業空間請另外提供適用的法規與規範。</div>
 
 <h2 id="s12"><span class="n">12</span>MCP 與設計軟體接入</h2>
-<p>本章說明 AI 如何與 AutoCAD、SketchUp、Revit 等設計軟體交換資料，列出接入時一律遵守的原則，並以已完成的 AutoCAD 接入為例說明操作。給 AI 讀的同一份規則在 <code>shared/SOFTWARE_INTEGRATION.md</code>，技能在接觸外部軟體前會先讀它。</p>
+<p>本章說明 AI 如何與 AutoCAD、SketchUp、Revit 等設計軟體交換資料，列出接入時一律遵守的原則，並以已完成的 AutoCAD 接入為例說明操作；最後一節說明本說明書（PWA）的安裝與離線閱讀。給 AI 讀的同一份規則在 <code>shared/SOFTWARE_INTEGRATION.md</code>，技能在接觸外部軟體前會先讀它。</p>
 
 <h3 id="s12-1"><span class="n">12.1</span>MCP 是什麼</h3>
 <p><b class="t">MCP</b>（Model Context Protocol）是讓 AI 呼叫外部程式的標準介面。軟體端提供一個 <b class="t">MCP 伺服器</b>，把「開圖、畫線、讀面積」這類功能包成工具；AI 用戶端（Claude Code、Codex、Gemini CLI 等）依技能規則呼叫這些工具，並讀回結果。</p>
@@ -708,7 +708,7 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 <li>更新本章表 11 與 <code>shared/SOFTWARE_INTEGRATION.md</code>。</li>
 </ol>
 
-<h2 id="sA"><span class="n">附錄 A</span>說明書的安裝與離線閱讀</h2>
+<h3 id="s12-8"><span class="n">12.8</span>說明書的安裝與離線閱讀</h3>
 <p>本說明書是 <b class="t">PWA</b>，安裝後在桌面或主畫面以本手冊的標誌圖示顯示。所有圖片都已內嵌在頁面中，只要開啟過一次，之後離線也能閱讀。版面會依裝置調整：電腦與筆電在左側顯示目錄；手機與平板改用右下角的浮標目錄，點開後可跳到任一章節，浮標上的圓環表示閱讀進度（圖 9）。</p>
 <figure class="phone">
   <img src="{{img:f6}}" width="1166" height="924" alt="手機畫面：內文與浮標目錄" loading="lazy">
@@ -724,7 +724,7 @@ python3 scripts/cost_calc.py ./我的專案 --version v2 --compare v1   <span cl
 </tbody></table></div>
 <div class="note"><b class="k">注意</b>安裝與離線功能需要透過 http(s) 開啟（例如 <code>python3 -m http.server</code>，或部署到 GitHub Pages）。直接雙擊 <code>index.html</code> 仍可閱讀，但無法安裝。</div>
 
-<footer><span>AI土建工程應用•操作手冊　IDA-OM-2026-01</span><span>室內設計 Agent 使用說明書　版次 1.4　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
+<footer><span>AI土建工程應用•操作手冊　IDA-OM-2026-01</span><span>室內設計 Agent 使用說明書　版次 1.5　<a href="https://github.com/CSChangtw/Interior_Design_Agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></span></footer>
 </main>
 </div>
 
@@ -858,7 +858,7 @@ $('#themeBtn').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'ligh
 // PWA
 let deferred;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installBtn').hidden=false});
-$('#homeInstall').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('#installBtn').hidden=true}else{location.hash='#sA'}};
+$('#homeInstall').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('#installBtn').hidden=true}else{location.hash='#s12-8'}};
 $('#installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('#installBtn').hidden=true};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

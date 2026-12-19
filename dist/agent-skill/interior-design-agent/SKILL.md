@@ -30,7 +30,7 @@ description: 室內設計 Agent。住宅室內設計從需求、現況、平面�
 | 校審 | `references/review.md` | 室內設計校審與一致性檢查 |
 | 交付 | `references/delivery.md` | 室內設計交付與施工交底 |
 
-所有段落共用同一個專案資料夾，結構、編碼、交接與依賴表見 `references/PROJECT_MODEL.md`。
+所有段落共用同一個專案資料夾，結構、編碼、交接與依賴表見 `references/PROJECT_MODEL.md`。與 AutoCAD、SketchUp、Revit 等設計軟體交換資料時，依 `references/SOFTWARE_INTEGRATION.md`。
 
 ## 腳本（在可執行 Python 的環境使用）
 - 建立專案：`python3 scripts/init_project.py <資料夾> --name "<案名>"`

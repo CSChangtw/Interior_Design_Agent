@@ -7,6 +7,8 @@ description: 室內裝修預算與工程量清單（BOQ）。當使用者要估�
 
 > 路徑：`${CLAUDE_PLUGIN_ROOT}` 指外掛根目錄，即本檔所在資料夾往上兩層（`skills/<技能>/SKILL.md` → 根目錄）。Claude Code 會自動代入；其他平台請換成實際路徑。
 
+> 外部軟體：與設計軟體交換資料（MCP 或交換檔）時，依 `${CLAUDE_PLUGIN_ROOT}/shared/SOFTWARE_INTEGRATION.md` 的原則：統一模型為準、預設只讀、寫入後回讀驗證、物件名稱帶編碼。
+
 ## 輸入
 `finishes.csv`、`lighting.csv`、`joinery.csv`、`mep_points.csv`、`ffe.csv`、`12_cost/unit_prices.csv`、brief 預算範圍。
 

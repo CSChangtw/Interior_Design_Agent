@@ -42,10 +42,18 @@ def skill(k):
     return desc, body
 
 
-def localize(body, scripts_prefix, model_path):
+def localize(body, scripts_prefix, model_path, sw_path=None):
     body = body.replace("${CLAUDE_PLUGIN_ROOT}/scripts/", scripts_prefix)
     body = body.replace("${CLAUDE_PLUGIN_ROOT}/shared/PROJECT_MODEL.md", model_path)
+    body = body.replace("${CLAUDE_PLUGIN_ROOT}/shared/SOFTWARE_INTEGRATION.md",
+                        sw_path or f"{model_path} 末尾的「設計軟體接入原則」")
     return body
+
+
+def model_with_integration():
+    """網頁版知識檔數量有限：把軟體接入原則附在資料模型之後。"""
+    return (read(os.path.join(ROOT, "shared", "PROJECT_MODEL.md")).rstrip() + "\n\n---\n\n"
+            + read(os.path.join(ROOT, "shared", "SOFTWARE_INTEGRATION.md")))
 
 
 def handbook(scripts_prefix, model_path, title):
@@ -92,7 +100,7 @@ description: 室內設計 Agent。住宅室內設計從需求、現況、平面�
 |---|---|---|
 {chr(10).join(rows)}
 
-所有段落共用同一個專案資料夾，結構、編碼、交接與依賴表見 `references/PROJECT_MODEL.md`。
+所有段落共用同一個專案資料夾，結構、編碼、交接與依賴表見 `references/PROJECT_MODEL.md`。與 AutoCAD、SketchUp、Revit 等設計軟體交換資料時，依 `references/SOFTWARE_INTEGRATION.md`。
 
 ## 腳本（在可執行 Python 的環境使用）
 - 建立專案：`python3 scripts/init_project.py <資料夾> --name "<案名>"`
@@ -109,10 +117,11 @@ description: 室內設計 Agent。住宅室內設計從需求、現況、平面�
 - 尺寸看不清楚標示「待現場確認」，不推測。
 """
     files = {"SKILL.md": skill_md,
-             "references/PROJECT_MODEL.md": read(os.path.join(ROOT, "shared", "PROJECT_MODEL.md"))}
+             "references/PROJECT_MODEL.md": read(os.path.join(ROOT, "shared", "PROJECT_MODEL.md")),
+             "references/SOFTWARE_INTEGRATION.md": read(os.path.join(ROOT, "shared", "SOFTWARE_INTEGRATION.md"))}
     for k in ORDER:
         desc, body = skill(k)
-        files[f"references/{k}.md"] = f"> 何時使用：{desc}\n\n" + localize(body, "scripts/", "references/PROJECT_MODEL.md")
+        files[f"references/{k}.md"] = f"> 何時使用：{desc}\n\n" + localize(body, "scripts/", "references/PROJECT_MODEL.md", "references/SOFTWARE_INTEGRATION.md")
     for s in SCRIPTS:
         files[f"scripts/{s}"] = read(os.path.join(ROOT, "scripts", s))
     files["LICENSE"] = read(os.path.join(ROOT, "LICENSE"))
@@ -155,7 +164,7 @@ def build_custom_gpt():
     kn = os.path.join(out, "knowledge")
     write(os.path.join(kn, "interior-skills-handbook.md"),
           handbook("/mnt/data/", "PROJECT_MODEL.md", "室內設計 Agent 技能手冊（ChatGPT 版）"))
-    shutil.copy(os.path.join(ROOT, "shared", "PROJECT_MODEL.md"), os.path.join(kn, "PROJECT_MODEL.md"))
+    write(os.path.join(kn, "PROJECT_MODEL.md"), model_with_integration())
     for s in SCRIPTS:
         shutil.copy(os.path.join(ROOT, "scripts", s), os.path.join(kn, s))
     sample_zip(os.path.join(kn, "sample-apartment.zip"))
@@ -171,7 +180,7 @@ def build_gem():
     kn = os.path.join(out, "knowledge")
     write(os.path.join(kn, "01-interior-skills-handbook.txt"),
           handbook("scripts/", "02-project-model.txt", "室內設計 Agent 技能手冊（Gemini 版）"))
-    shutil.copy(os.path.join(ROOT, "shared", "PROJECT_MODEL.md"), os.path.join(kn, "02-project-model.txt"))
+    write(os.path.join(kn, "02-project-model.txt"), model_with_integration())
     scripts = ["# 室內設計 Agent 腳本原始碼\n\n可執行 Python 時，將下列檔案存成同一資料夾中的同名檔案後執行；不能執行時，依程式邏輯逐項列式計算。\n"]
     for s in SCRIPTS:
         scripts.append(f"\n\n######## 檔案：scripts/{s} ########\n\n" + read(os.path.join(ROOT, "scripts", s)))

@@ -1,6 +1,6 @@
 {
   "name": "interior-design-agent",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "室內設計 Agent：15 個技能各管一段，從需求到交付；完整專案由總控進入，只改一個衣櫃也能直接調用對應技能。",
   "author": {
     "name": "CSChangtw",

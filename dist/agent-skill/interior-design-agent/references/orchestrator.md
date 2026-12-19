@@ -5,6 +5,7 @@
 
 ## 先讀
 - `references/PROJECT_MODEL.md`（資料結構、編碼、交接協定、依賴表）
+- `references/SOFTWARE_INTEGRATION.md`（與 AutoCAD、SketchUp、Revit 等設計軟體交換資料的原則）
 
 ## 啟動
 1. 找專案資料夾（含 `project.json`）。沒有就執行：

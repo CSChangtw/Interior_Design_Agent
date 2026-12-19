@@ -3,6 +3,8 @@
 # interior-cost 預算：工程量、損耗、金額與變更費用
 
 
+> 外部軟體：與設計軟體交換資料（MCP 或交換檔）時，依 `references/SOFTWARE_INTEGRATION.md` 的原則：統一模型為準、預設只讀、寫入後回讀驗證、物件名稱帶編碼。
+
 ## 輸入
 `finishes.csv`、`lighting.csv`、`joinery.csv`、`mep_points.csv`、`ffe.csv`、`12_cost/unit_prices.csv`、brief 預算範圍。
 

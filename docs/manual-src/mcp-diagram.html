@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#f7f3ea;font-family:"Noto Sans CJK TC",sans-serif;color:#2b2a26}
+.w{width:1000px;height:560px;position:relative}
+.box{position:absolute;border:2px solid #2b2a26;border-radius:8px;background:#fffdf7;padding:12px 14px;box-sizing:border-box}
+.box h4{margin:0 0 6px;font-size:19px}.box p{margin:0;font-size:14px;line-height:1.55;color:#4a473f}
+.g{border-color:#2f6b3c}.g h4{color:#2f6b3c}.b{border-color:#1f47b0}.b h4{color:#1f47b0}.o{border-color:#a0522d}.o h4{color:#a0522d}
+.lbl{position:absolute;font-size:13px;color:#5d5a52;background:#f7f3ea;padding:0 4px}
+svg{position:absolute;left:0;top:0}
+.dash{border-style:dashed}
+</style></head><body><div class="w">
+<svg width="1000" height="560"><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2b2a26"/></marker></defs>
+<g stroke="#2b2a26" stroke-width="2" fill="none">
+<path d="M330 120 H420" marker-end="url(#a)"/><path d="M420 150 H330" marker-end="url(#a)"/>
+<path d="M650 135 H730" marker-end="url(#a)"/>
+<path d="M650 330 H730" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<path d="M170 205 V280" marker-end="url(#a)"/><path d="M200 280 V205" marker-end="url(#a)"/>
+<path d="M330 360 H420" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<path d="M535 230 V290" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<path d="M860 205 V280" marker-end="url(#a)" stroke-dasharray="7 5"/>
+</g></svg>
+<div class="box g" style="left:20px;top:60px;width:310px;height:145px"><h4>AI 用戶端</h4><p>Claude Code、Codex、Gemini CLI<br>依 15 個技能的規則作業<br>每次寫入後回讀驗證</p></div>
+<div class="box b" style="left:420px;top:60px;width:230px;height:170px"><h4>MCP 伺服器</h4><p>把軟體功能包成工具<br>例：autocad（AutoCAD MCP Pro）<br>本機執行，固定版本<br>只開需要的工具組</p></div>
+<div class="box o" style="left:730px;top:60px;width:250px;height:145px"><h4>設計軟體</h4><p>AutoCAD、SketchUp、Revit、<br>3ds Max、Rhino…<br>只在新圖或副本上寫入</p></div>
+<div class="box g" style="left:20px;top:280px;width:310px;height:190px"><h4>統一專案模型（唯一資料來源）</h4><p>project.json<br>rooms.csv、joinery.csv、ffe.csv…<br>03_layout/plan.json（座標）<br>軟體裡的修改要回寫這裡才算數</p></div>
+<div class="box b dash" style="left:420px;top:290px;width:230px;height:150px"><h4>交換檔（備援）</h4><p>cad_export.py 產生<br>DXF、SVG、規格檔<br>MCP 不通時直接交付</p></div>
+<div class="box o dash" style="left:730px;top:280px;width:250px;height:120px"><h4>圖檔、模型</h4><p>DWG、PDF、SKP、IFC<br>登錄到 register.csv</p></div>
+<span class="lbl" style="left:340px;top:96px">呼叫工具</span><span class="lbl" style="left:340px;top:156px">回傳結果</span>
+<span class="lbl" style="left:205px;top:232px">讀取／回寫</span><span class="lbl" style="left:345px;top:338px">匯出</span>
+<span class="lbl" style="left:663px;top:112px">操作</span><span class="lbl" style="left:663px;top:308px">開啟</span>
+<div style="position:absolute;left:20px;top:500px;font-size:14px;color:#5d5a52">實線：AI 直接讀寫或經 MCP 即時操作　虛線：不經 MCP 的檔案交換</div>
+</div></body></html>

@@ -9,6 +9,7 @@ description: 室內設計專案總控。當使用者要「從頭做一個室內�
 
 ## 先讀
 - `${CLAUDE_PLUGIN_ROOT}/shared/PROJECT_MODEL.md`（資料結構、編碼、交接協定、依賴表）
+- `${CLAUDE_PLUGIN_ROOT}/shared/SOFTWARE_INTEGRATION.md`（與 AutoCAD、SketchUp、Revit 等設計軟體交換資料的原則）
 
 ## 啟動
 1. 找專案資料夾（含 `project.json`）。沒有就執行：

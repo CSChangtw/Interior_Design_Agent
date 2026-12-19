@@ -3,6 +3,8 @@
 # interior-survey 現況：原始圖紙、測量、照片、保留構件
 
 
+> 外部軟體：與設計軟體交換資料（MCP 或交換檔）時，依 `references/SOFTWARE_INTEGRATION.md` 的原則：統一模型為準、預設只讀、寫入後回讀驗證、物件名稱帶編碼。
+
 ## 輸入
 原始圖（PDF/圖片/CAD 匯出）、丈量紀錄、照片、`01_brief/brief.md`。
 

@@ -88,8 +88,9 @@ python3 scripts/cad_export.py examples/sample-apartment
 
 - 匯出的是示意圖，不是施工圖；只在新圖或副本上工作，業主原始 DWG 只讀不改。
 - 不想啟用時，在 Claude Code 的 `/mcp` 停用 `autocad`。
+- SketchUp、Revit、Archicad、3ds Max、Rhino 等軟體的 MCP 現況與接入原則（統一模型為準、先有交換檔、編碼貫穿、預設只讀、寫入後回讀驗證等）整理在 `shared/SOFTWARE_INTEGRATION.md`，技能接觸外部軟體前會先讀它。
 
-詳見說明書附錄 C。
+詳見說明書第 12 章；接入其他設計軟體的原則見 `shared/SOFTWARE_INTEGRATION.md`。
 
 ## 使用範例
 
@@ -120,7 +121,7 @@ cd docs/manual && python3 -m http.server 8080   # 瀏覽器開 http://localhost:
 ```bash
 python3 docs/manual-src/build.py   # 圖片以 base64 內嵌，輸出 docs/manual/index.html
 ```
-發布新版時，請把 `docs/manual/sw.js` 裡的快取名稱（ida-manual-v6）加一號。
+發布新版時，請把 `docs/manual/sw.js` 裡的快取名稱（ida-manual-v7）加一號。
 
 ## 授權
 

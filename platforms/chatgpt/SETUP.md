@@ -28,7 +28,7 @@ ChatGPT 有兩種用法，擇一即可。
 8. 儲存，選擇分享範圍（僅自己／知道連結者／GPT 商店）。
 
 ## AutoCAD
-ChatGPT 不能連到你電腦上的 AutoCAD。GPT 會用 `cad_export.py` 產生 DXF 給你下載，在 AutoCAD 開啟後另存 DWG 即可。要讓 AI 直接操作 AutoCAD，請改用 Claude Code、Codex 或 Gemini CLI（見說明書附錄 C）。
+ChatGPT 不能連到你電腦上的 AutoCAD。GPT 會用 `cad_export.py` 產生 DXF 給你下載，在 AutoCAD 開啟後另存 DWG 即可。要讓 AI 直接操作 AutoCAD，請改用 Claude Code、Codex 或 Gemini CLI（見說明書第 12 章）。
 
 ## 專案資料怎麼保存
 ChatGPT 的對話檔案不會永久保存。每完成一個段落，GPT 會把專案資料夾壓成 zip 給你下載；下次在新對話上傳這個 zip，就能接續作業。

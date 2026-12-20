@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 檢查技術報告／操作手冊的版面與體例。需要 Playwright（require('playwright')）。
 // 用法：node check_doc.js <index.html 路徑或 http 網址> [--shots <截圖資料夾>]
-// 檢查：各裝置寬度不溢出、目錄形式（桌機左側／手機浮標）、圖片載入、主控台錯誤、
+// 檢查：分頁圖標與分享預覽、各裝置寬度不溢出、目錄形式（桌機左側／手機浮標）、圖片載入、主控台錯誤、
 //       圖表編號連續、四種文字配色有用到、頁首字樣、表情符號與 AI 腔用語。
 // 結束碼：0 全部通過；1 有錯誤。
 const path = require('path');
@@ -81,6 +81,9 @@ const errs = [], warns = [];
           a: document.querySelectorAll('main a[href^="http"]').length, code: document.querySelectorAll('main code').length,
           tw: css('main b.t', 'fontWeight'), kw: css('main b.k', 'fontWeight'),
           txt, title: document.title,
+          ogImg: (document.querySelector('meta[property="og:image"]') || {}).content || '',
+          ogTitle: (document.querySelector('meta[property="og:title"]') || {}).content || '',
+          icon: (document.querySelector('link[rel="icon"]') || {}).href || '',
         };
       });
       if (!/AI土建工程應用•(技術報告|操作手冊)/.test(d.series)) errs.push(`頁首左側應為「AI土建工程應用•技術報告」或「…•操作手冊」，現為「${d.series.trim()}」`);
@@ -98,6 +101,10 @@ const errs = [], warns = [];
       if (EMOJI.test(d.txt)) errs.push('內文含表情符號（去 AI 味）');
       const hit = AI_PHRASES.filter(w => d.txt.includes(w));
       if (hit.length) warns.push('AI 腔用語，請改寫：' + hit.join('、'));
+      if (!d.icon) errs.push('沒有分頁圖標 <link rel="icon">');
+      else if (d.icon.startsWith('data:')) warns.push('分頁圖標是 base64：瀏覽器可以用，但分享預覽抓不到，請改成 PNG 檔');
+      if (!d.ogTitle || !d.ogImg) warns.push('缺分享預覽 og:title／og:image：貼網址到 LINE、Facebook 時不會出現圖片與標題');
+      else if (!/^https:\/\//.test(d.ogImg)) errs.push('og:image 必須是 https:// 開頭的完整網址：' + d.ogImg);
       const todo = (d.txt.match(/【[^】]*】/g) || []);
       if (todo.length) warns.push(`還有 ${todo.length} 處【待填】，例如 ${todo[0]}`);
       console.log(`標題：${d.title}`);

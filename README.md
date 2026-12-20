@@ -129,7 +129,7 @@ cd docs/manual && python3 -m http.server 8080   # 瀏覽器開 http://localhost:
 ```bash
 python3 docs/manual-src/build.py   # 圖片以 base64 內嵌，輸出 docs/manual/index.html
 ```
-發布新版時，請把 `docs/manual/sw.js` 裡的快取名稱（ida-manual-v12）加一號。
+發布新版時，請把 `docs/manual/sw.js` 裡的快取名稱（ida-manual-v13）加一號。
 
 ## 設計 Agent 的技能 `meta/agent-designer`
 

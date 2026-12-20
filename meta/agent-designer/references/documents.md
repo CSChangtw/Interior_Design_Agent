@@ -10,6 +10,7 @@
 7. 編號與體例
 8. 建置與檢查
 9. 改版
+10. 圖標與分享預覽
 
 ## 1. 六項固定要求與做法
 
@@ -115,3 +116,15 @@ node <本技能>/scripts/check_doc.js docs/manual/index.html --shots <截圖資�
 ## 9. 改版
 
 改內文 → `build.py` → `check_doc.js` → 版次加一（封面、頁尾）→ 說明書 `sw.js` 快取名稱加一 → 提交 → 線上確認。
+
+## 10. 圖標與分享預覽
+
+使用者把網址貼到 LINE、Facebook、Slack、Teams 時，網址前的小圖標與預覽卡片來自頁面的 `<head>`：
+
+- **分頁圖標**：`favicon-32.png`、`favicon-64.png`、`apple-touch-icon.png`（180×180）放在網站資料夾，用 `<link rel="icon">` 指向。不要用 base64：瀏覽器能用，分享預覽抓不到。網站根目錄另放 `favicon.ico`（16、32、48）。
+- **預覽卡片**：`og:title`、`og:description`、`og:url`、`og:image`（1200×630 PNG）、`og:site_name`、`og:locale=zh_TW`、`twitter:card=summary_large_image`。**網址一律寫完整的 `https://`**，相對路徑會被忽略。
+- 分享圖用 `node <本技能>/scripts/share_card.js` 產生：左邊標誌、右邊系列名稱與編號、標題、副標、網址。標題太長時用 `<br>` 指定斷行。放在 `docs/share/`。
+- **轉址頁也要有完整標籤**：分享預覽的爬蟲不會跟著 `<meta http-equiv="refresh">` 轉址，所以 repo 根目錄與 `docs/` 的轉址頁要放同一組圖標與 og 標籤。
+- **GitHub repo 網址**（github.com/…）：網址前的小圖標固定是 GitHub 的，無法更改；預覽圖可以換成自訂的 1280×640 圖（`share_card.js --size github`），但只能由 repo 擁有者在網頁上設定：repo → Settings → General → Social preview → Edit → Upload an image。圖檔放在 `.github/social-preview.png` 方便日後取用。
+- LINE、Facebook 會快取預覽，改完後舊的可能還會出現幾天；Facebook 可用分享偵錯工具重新抓取。
+- `check_doc.js` 會檢查：有分頁圖標、不是 base64、有 og:title 與 og:image、og:image 是完整網址。

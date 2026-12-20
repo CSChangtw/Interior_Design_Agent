@@ -194,13 +194,26 @@ def main():
 <meta name="description" content="【一句話描述】">
 <meta name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="【本頁完整網址】">
+<!-- 分享預覽：LINE、Facebook、Slack 等貼上網址時顯示的標題、說明與圖片；網址都要寫完整的 https:// -->
+<meta property="og:type" content="{'website' if a.kind == 'manual' else 'article'}">
+<meta property="og:site_name" content="{a.series_prefix}">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="{a.title}｜{series_line}">
+<meta property="og:description" content="【一句話描述】">
+<meta property="og:url" content="【本頁完整網址】">
+<meta property="og:image" content="【分享圖完整網址，1200×630 PNG】">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{a.title}">
+<meta name="twitter:card" content="summary_large_image">
 """
     if manual:
-        head += ('<link rel="manifest" href="manifest.webmanifest">\n'
-                 '<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">\n'
-                 '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n')
-    else:
-        head += '<link rel="icon" href="{{img:mark}}">\n'
+        head += '<link rel="manifest" href="manifest.webmanifest">\n'
     store = re.sub(r"[^a-z0-9]+", "-", a.code.lower()).strip("-") + "-theme"
     body = BODY.format(
         series_line=series_line, code=a.code, title=a.title, date=a.date, kind=KIND[a.kind],
@@ -226,9 +239,9 @@ def main():
         with open(os.path.join(sitedir, "manifest.webmanifest"), "w", encoding="utf-8") as f:
             f.write(MANIFEST % {"title": a.title, "short": a.short or a.title[:12], "series": series_line})
         created += [os.path.join(sitedir, "sw.js"), os.path.join(sitedir, "manifest.webmanifest")]
-        print("PWA 圖標需另外產生：icon-192/512.png、icon-maskable-192/512.png（四周留 10% 邊）、apple-touch-icon.png、favicon-32.png、favicon-64.png")
-    else:
-        print("頁首小圖標：把 mark.webp 或 mark.png 放進 img/")
+        print("PWA 圖標需另外產生：icon-192/512.png、icon-maskable-192/512.png（四周留 10% 邊）")
+    print("頁首小圖標：mark.webp 放進 img/。分頁與分享圖標：favicon-32.png、favicon-64.png、apple-touch-icon.png 放進輸出網站資料夾")
+    print("分享圖：node share_card.js 產生 1200×630 PNG，填入 og:image（完整網址）")
     for p in created:
         print("已建立", os.path.normpath(p))
 

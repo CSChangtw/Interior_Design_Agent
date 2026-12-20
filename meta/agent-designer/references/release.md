@@ -14,26 +14,32 @@
   - 根目錄放 `index.html` 轉址到 `docs/manual/`（`<meta http-equiv="refresh">` 加 `<link rel="canonical">` 與一個普通連結）。
   - 根目錄與 `docs/` 都放空的 `.nojekyll`，讓 GitHub 照原樣發布。
 - 網址：`https://<owner 小寫>.github.io/<repo>/`。說明書 `…/docs/manual/`，報告 `…/docs/report/`。
+- 每個頁面（含轉址頁）都要有分頁圖標與分享預覽標籤，見 documents.md 第 10 節；分享圖網址用 `curl -I` 確認回應 200 與 `image/png`。
 - 推送後等部署完成，用瀏覽器打開線上網址確認：新內容在、圖片載入、manifest 與圖示可取得、離線重新整理仍可讀（說明書）。連不到 `*.github.io` 時，依環境文件請使用者允許該網域。
 
-## 3. 授權
+## 3. GitHub repo 的分享預覽
+
+分享 github.com 網址時，網址前的圖標固定是 GitHub 的，無法改。可以換的是預覽大圖：用 `share_card.js --size github` 產生 1280×640 圖，存到 `.github/social-preview.png`，請使用者到 repo → Settings → General → Social preview 上傳（沒有 API，只能在網頁上做）。
+
+## 4. 授權
 
 - 選授權是使用者的決定。使用者沒指定時不要自行加；說明沒有授權檔時別人在法律上沒有重用的權利，請使用者選。
 - 選 MIT 時：根目錄 `LICENSE`（標準條文，`Copyright (c) <年> <持有人>`）；Claude Code 與 Codex 的 plugin.json 寫 `"license": "MIT"`；網頁安裝包附 LICENSE；README 加「授權」一節；文件頁尾連到 LICENSE。
 - README 與文件註明示範資料是估算值、專業簽證不在範圍內。
 
-## 4. 每次發布的清單
+## 5. 每次發布的清單
 
 1. 版本號同步：`.claude-plugin/plugin.json`、`marketplace.json`、`.codex-plugin/plugin.json`、`gemini-extension.json`。
 2. 文件版次（封面、頁尾）與 README 對應段落。
 3. 說明書 `sw.js` 的 `CACHE` 名稱加一。
 4. `python3 platforms/build_packages.py` 重建 `dist/`。
 5. `build.py` 重建兩份文件。
-6. 檢查：`lint_skills.py`、`check_project.py examples/<示範案>`、`claude plugin validate`、`check_doc.js` 兩份文件。
-7. 提交、推送、線上確認。
-8. 打包給使用者：`git archive --format=zip HEAD` 產生完整專案 zip；說明書 PWA 另打一包（`docs/manual/` 全部檔案）。用檔案傳送工具交付。
+6. 分享預覽：轉址頁與文件的 og 標籤一致，分享圖已更新。
+7. 檢查：`lint_skills.py`、`check_project.py examples/<示範案>`、`claude plugin validate`、`check_doc.js` 兩份文件。
+8. 提交、推送、線上確認。
+9. 打包給使用者：`git archive --format=zip HEAD` 產生完整專案 zip；說明書 PWA 另打一包（`docs/manual/` 全部檔案）。用檔案傳送工具交付。
 
-## 5. 清查（使用者要求找 bug 時）
+## 6. 清查（使用者要求找 bug 時）
 
 逐檔讀過所有程式，不只跑測試。常見問題：
 

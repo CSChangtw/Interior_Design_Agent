@@ -108,9 +108,9 @@ python3 <本技能>/scripts/new_doc.py report docs/report-src --title "X Agent �
 ```
 
 骨架已內建版面、配色、目錄、搜尋、深色模式、放大圖；說明書另有 PWA（manifest、service worker、安裝按鈕）。
-填好內文與圖片後執行各自的 `build.py`，再用 `node <本技能>/scripts/check_doc.js docs/manual/index.html` 檢查：五種寬度不溢出、目錄形式正確、圖片都是 base64、圖表編號連續、沒有表情符號。
+填好內文與圖片後執行各自的 `build.py`，再用 `node <本技能>/scripts/check_doc.js docs/manual/index.html` 檢查：分頁圖標與分享預覽、五種寬度不溢出、目錄形式正確、圖片都是 base64、圖表編號連續、沒有表情符號。
 
-兩份文件的首頁要互相連結（按鈕與頁尾各一處）。文件編號與版次是暫定的，交付時告訴使用者可以換成他們自己的編號規則。
+兩份文件的首頁要互相連結（按鈕與頁尾各一處）。每個頁面都要有分頁圖標與分享預覽（og 標籤與 1200×630 分享圖，用 `scripts/share_card.js` 產生），使用者把網址貼到 LINE、Facebook 時才會出現圖標、標題與圖片；做法見 `references/documents.md` 第 10 節。文件編號與版次是暫定的，交付時告訴使用者可以換成他們自己的編號規則。
 
 ## 8. 跨平台
 
